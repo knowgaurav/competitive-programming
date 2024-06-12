@@ -16,8 +16,9 @@ next_review: null
 
 [Study home](../../../Study_Home.md) · [Dynamic Programming](../README.md)
 
-Align two strings by counting deletions, insertions and shared characters in a shortest diff.
+Store the selected transition for each pair of indices to print deletions, insertions and unchanged characters.
 
 ## Source files
 
-- [Diff length](approaches/length-only.cpp) · 2024-06-12
+- [Diff length](approaches/length-only.cpp) · 2024-06-12 09:29 IST
+- [Revisited · Reconstruct the diff](solution.cpp) · 2024-06-12 09:51 IST
