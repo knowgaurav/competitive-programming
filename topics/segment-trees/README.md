@@ -1,0 +1,19 @@
+---
+title: Segment Trees roadmap
+type: topic
+topic: segment_trees
+tags:
+- dsa/type/topic
+---
+
+# Segment Trees
+
+[Study home](../../Study_Home.md) · [Study plan](../../docs/study-plan.md)
+
+Choose the aggregate for a node first. Test a single element, a full-range query and two overlapping updates.
+
+## Problem directory
+
+| Order | Exercise | Group |
+| ---: | --- | --- |
+| 1 | [Point Updates and Range Sums](point-updates-and-range-sums/problem.md) | Segment trees |
