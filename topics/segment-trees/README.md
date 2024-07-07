@@ -18,3 +18,4 @@ Choose the aggregate for a node first. Test a single element, a full-range query
 | ---: | --- | --- |
 | 1 | [Point Updates and Range Sums](point-updates-and-range-sums/problem.md) | Segment trees |
 | 2 | [Range Updates and Point Queries](range-updates-and-point-queries/problem.md) | Segment trees |
+| 3 | [Even and Odd Queries](even-and-odd-queries/problem.md) | Segment trees |
