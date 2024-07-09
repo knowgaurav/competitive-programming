@@ -20,3 +20,4 @@ Choose the aggregate for a node first. Test a single element, a full-range query
 | 2 | [Range Updates and Point Queries](range-updates-and-point-queries/problem.md) | Segment trees |
 | 3 | [Even and Odd Queries](even-and-odd-queries/problem.md) | Segment trees |
 | 4 | [First Available Capacity](first-available-capacity/problem.md) | Segment trees |
+| 5 | [Subarray Sum Queries](subarray-sum-queries/problem.md) | Segment trees |
