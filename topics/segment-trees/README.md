@@ -21,3 +21,4 @@ Choose the aggregate for a node first. Test a single element, a full-range query
 | 3 | [Even and Odd Queries](even-and-odd-queries/problem.md) | Segment trees |
 | 4 | [First Available Capacity](first-available-capacity/problem.md) | Segment trees |
 | 5 | [Subarray Sum Queries](subarray-sum-queries/problem.md) | Segment trees |
+| 6 | [Bracket Queries](bracket-queries/problem.md) | Segment trees |
