@@ -16,8 +16,9 @@ next_review: null
 
 [Study home](../../../Study_Home.md) · [Segment Trees](../README.md)
 
-Represent an addition on a closed range by two boundary changes. A prefix query recovers the increment at one position.
+A second implementation stores the boundary changes in a scalar sum tree and combines the prefix with the original value.
 
 ## Source files
 
-- [Node-based difference tree](approaches/node-based-difference-tree.cpp) · 2024-07-06
+- [Node-based difference tree](approaches/node-based-difference-tree.cpp) · 2024-07-06 12:24 IST
+- [Revisited · Scalar difference tree](solution.cpp) · 2024-07-12 10:24 IST
