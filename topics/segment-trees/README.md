@@ -22,3 +22,4 @@ Choose the aggregate for a node first. Test a single element, a full-range query
 | 4 | [First Available Capacity](first-available-capacity/problem.md) | Segment trees |
 | 5 | [Subarray Sum Queries](subarray-sum-queries/problem.md) | Segment trees |
 | 6 | [Bracket Queries](bracket-queries/problem.md) | Segment trees |
+| 7 | [Range XOR Queries](range-xor-queries/problem.md) | Segment trees |
