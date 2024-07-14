@@ -23,3 +23,4 @@ Choose the aggregate for a node first. Test a single element, a full-range query
 | 5 | [Subarray Sum Queries](subarray-sum-queries/problem.md) | Segment trees |
 | 6 | [Bracket Queries](bracket-queries/problem.md) | Segment trees |
 | 7 | [Range XOR Queries](range-xor-queries/problem.md) | Segment trees |
+| 8 | [Range Assignment and Range Sum](range-assignment-and-sum/problem.md) | Segment trees |
