@@ -18,3 +18,4 @@ Draw the two halves and identify what crosses the midpoint. Compare a full count
 | ---: | --- | --- |
 | 1 | [Karatsuba Multiplication](karatsuba-multiplication/problem.md) | Divide and conquer |
 | 2 | [Count Inversions](count-inversions/problem.md) | Divide and conquer |
+| 3 | [Bubble Sort Swap Parity](bubble-sort-swap-parity/problem.md) | Divide and conquer |
