@@ -1,4 +1,4 @@
-# Sudoku Solver — Quick FAANG Interview Notes
+# Sudoku Solver — Quick FAANG & Uber Interview Notes
 
 ## 1. Summary & Core Pattern
 
@@ -8,8 +8,9 @@
 
 ---
 
-## 2. FAANG Interviewer Question Variations
+## 2. FAANG & Uber Interviewer Question Variations
 
+- 🚗 **Uber (Driver Dispatch Zone Schedule Validation)**: "Schedule driver shifts 1–9 across a $9 \times 9$ regional grid where no row zone, column route, or 3x3 dispatch hub contains duplicate driver shift assignments."
 - 🏢 **Meta (Access Control Grid Provisioning)**: "Assign server roles 1–9 across a $9 \times 9$ cluster matrix where no row, column, or rack availability zone can host duplicate roles."
 - 🔍 **Google (Constraint Satisfaction Scheduling)**: "Schedule 9 time slots across 9 departments such that cross-departmental and team-level conflicts are eliminated."
 - 📦 **Amazon (Warehouse Location Slotting)**: "Allocate product IDs 1–9 to a grid of storage bins ensuring row, column, and block uniqueness policies."

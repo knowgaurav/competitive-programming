@@ -1,4 +1,4 @@
-# Combination Sum I — Quick FAANG Interview Notes
+# Combination Sum I — Quick FAANG & Uber Interview Notes
 
 ## 1. Summary & Core Pattern
 
@@ -8,10 +8,11 @@
 
 ---
 
-## 2. FAANG Interviewer Question Variations
+## 2. FAANG & Uber Interviewer Question Variations
 
-Interviewers disguise this question in real-world scenarios:
+Interviewers disguise this question in real-world system scenarios:
 
+- 🚗 **Uber (Ride Pass & Fare Promo Combinations)**: "Given a list of fixed ride discount voucher values `[1, 2, 5]` dollars, return all distinct voucher combinations that add up to an exact fare credit of `$N`. Multiple vouchers of the same denomination can be applied."
 - 🏢 **Meta (Coin Change)**: "Given coin denominations `[1, 2, 5]`, return all unique ways to make change for `$N`."
 - 🔍 **Google (CPU Allocation)**: "Pick server sizes `[2, 3, 7] vCPU` to hit an exact total CPU load of `C`."
 - 📦 **Amazon (Ad Budgeting)**: "Select package prices `[p1, p2]` repeatedly to exhaust a fixed ad budget `$B`."
@@ -45,7 +46,7 @@ Interviewers disguise this question in real-world scenarios:
 > **A:** Enables early pruning! When `curr_sum + nums[i] > target`, we can `break` out of the loop immediately instead of checking larger numbers.
 
 **Q: How do you prevent duplicate answers like `[2, 3]` and `[3, 2]`?**
-> **A:** We pass loop index `i` as the next start level `generate_subsets(i, ...)`. This forces combinations to stay in non-decreasing order without using a expensive `std::set`.
+> **A:** We pass loop index `i` as the next start level `generate_subsets(i, ...)`. This forces combinations to stay in non-decreasing order without using an expensive `std::set`.
 
 **Q: Will this crash if `target = 100,000` and `candidates = [1]`?**
 > **A:** Yes, recursion stack depth reaches $10^5$, causing a **Stack Overflow** (`SIGSEGV`). Use iterative BFS or DP tabulation for deep targets.

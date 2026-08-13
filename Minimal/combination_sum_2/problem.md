@@ -1,4 +1,4 @@
-# Combination Sum III — Quick FAANG Interview Notes
+# Combination Sum III — Quick FAANG & Uber Interview Notes
 
 ## 1. Summary & Core Pattern
 
@@ -8,8 +8,9 @@
 
 ---
 
-## 2. FAANG Interviewer Question Variations
+## 2. FAANG & Uber Interviewer Question Variations
 
+- 🚗 **Uber (Driver Shift Pool Allocation)**: "Pick exactly $k$ distinct driver shift lengths (1 to 9 hours) to total an exact coverage target of $n$ hours for a regional dispatch zone."
 - 🏢 **Meta (Pin Code Generator)**: "Find all $k$-digit security tokens using unique digits 1–9 whose digits sum to $n$."
 - 🔍 **Google (Resource Partitioning)**: "Distribute workload $n$ across exactly $k$ unique worker pools sized 1 to 9."
 - 📦 **Amazon (Coupon Bundles)**: "Pick $k$ distinct discount tier cards (values 1–9) totaling $n$ dollars."

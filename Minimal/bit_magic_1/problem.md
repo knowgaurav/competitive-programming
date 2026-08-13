@@ -1,10 +1,11 @@
-# Bit Magic 1 - Bitset Simulation & Flag Operations
+# Bit Magic 1 - Bitset Simulation & Flag Operations — Quick FAANG & Uber Interview Notes
 
 ## Problem Summary & Core Pattern
 - **Problem**: Perform 9 stateful query operations on a 60-bit integer bitmask (`test`, `set`, `clear`, `flip`, `all`, `any`, `none`, `count`, `val`).
 - **Core Pattern**: **Bitmasking & Bitwise Operations** (`&`, `|`, `^`, `~`, `<<`).
 
-## FAANG Interviewer Phrasings (Real-world Stories)
+## FAANG & Uber Interviewer Phrasings (Real-world Stories)
+- **Uber**: "Build a high-performance vehicle feature status service for up to 60 vehicle capabilities (e.g. WiFi, child seat, wheelchair access, dashcam, EV charger). Support instant status toggling, driver option checks, and batch availability validation."
 - **Meta**: "Design a real-world feature flag service managing up to 60 feature toggles per user. Support point queries, flag assignment/revocation/inversion, batch validation, and integer serialization."
 - **Google**: "You are monitoring 60 cluster nodes stored as a 64-bit mask. Implement functions to query node health, toggle node power states, verify full/partial cluster availability, and count active nodes."
 - **Amazon**: "Build a lightweight state machine for an IoT device with 60 configuration switches, optimizing bitwise state checks and operations for low memory latency."

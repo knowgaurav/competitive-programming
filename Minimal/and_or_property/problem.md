@@ -1,4 +1,4 @@
-# Bitwise AND & OR Sum Property ($A + B = (A \text{ AND } B) + (A \text{ OR } B)$) — Quick FAANG Interview Notes
+# Bitwise AND & OR Sum Property ($A + B = (A \text{ AND } B) + (A \text{ OR } B)$) — Quick FAANG & Uber Interview Notes
 
 ## 1. Summary & Core Pattern
 
@@ -8,8 +8,9 @@
 
 ---
 
-## 2. FAANG Interviewer Question Variations
+## 2. FAANG & Uber Interviewer Question Variations
 
+- 🚗 **Uber (Driver Shift Bitmask Audit)**: "An Uber telemetry service logs driver active hours as bitmasks. Given only the overlap mask ($A \text{ AND } B$) and combined duty mask ($A \text{ OR } B$) of two drivers, compute total logged hours without unpacking individual shifts."
 - 🏢 **Meta (Data Stream Telemetry Reconciliation)**: "Given only the intersection mask (AND) and union mask (OR) of two user feature sets, find the total combined bit capacity (Sum) without reconstructing original sets."
 - 🔍 **Google (Lossy Packet Recovery)**: "A network stream transmitted $A \text{ AND } B$ and $A \text{ OR } B$. Compute the exact sum of payload sizes $A + B$ to verify checksum integrity."
 - 📦 **Amazon (Inventory Bin Merge)**: "Two warehouse bin capacities $A$ and $B$ report overlapping items ($A \text{ AND } B$) and total unique items ($A \text{ OR } B$). Compute total item count $A + B$."

@@ -1,4 +1,4 @@
-# Valid Palindrome II (At Most One Deletion) — Quick FAANG Interview Notes
+# Valid Palindrome II (At Most One Deletion) — Quick FAANG & Uber Interview Notes
 
 ## 1. Summary & Core Pattern
 
@@ -8,8 +8,9 @@
 
 ---
 
-## 2. FAANG Interviewer Question Variations
+## 2. FAANG & Uber Interviewer Question Variations
 
+- 🚗 **Uber (Route Code Validation & GPS Sensor Noise)**: "Validate if a route direction string (e.g. `L-R-U-U-R-L`) can form a symmetric round-trip route by ignoring at most 1 faulty GPS reading."
 - 🏢 **Meta (Typo Resilient Matcher)**: "Check if a user input string matches a palindromic search tag allowing up to 1 corrupted keypress."
 - 🔍 **Google (DNA Sequence Analysis)**: "Determine if a nucleotide sequence can form a symmetric palindrome after removing 1 point mutation."
 - 📦 **Amazon (Barcode Scan Repair)**: "Verify if a damaged digital barcode string is valid by skipping 1 misread character."
