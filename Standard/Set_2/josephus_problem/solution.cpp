@@ -80,7 +80,7 @@ inline void init() {
 int N, K;
 
 int josephus(int n, int k){
-    if(n==0) return 1;
+    if(n==1) return 0; // 1 person left mapped to index 0
     return (josephus(n-1, k)+k)%n;
 }
 
