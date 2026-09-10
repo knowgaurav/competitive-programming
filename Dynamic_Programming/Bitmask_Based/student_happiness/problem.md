@@ -12,7 +12,7 @@
 
 ---
 
-## FAANG & Uber Interviewer Phrasings (Real-world Stories)
+## Big Tech Interviewer Phrasings (Real-world Stories)
 - 🚗 **Uber (Driver Incentive Tier Allocation)**: "Uber dispatch has $M$ active fleet drivers during peak hours and $N$ exclusive regional priority incentive tiers ($N \le 10$, e.g., Airport Express, Downtown VIP, Stadium Surge). Driver $i$ generates platform utility $\text{happy}[i][j]$ when granted tier $j$. Each tier can be held by at most one driver, and a driver can claim at most one tier. Maximize total platform incentive utility."
 - 🏢 **Meta (High-Priority Content Policy Specialist Assignment)**: "Meta's Trust & Safety division manages $M$ integrity reviewers and $N$ critical policy focus roles ($N \le 10$, e.g., election integrity, CSAM triage, real-time threat response). Specialist $i$'s performance rating in role $j$ is $\text{score}[i][j]$. Determine the optimal one-to-one assignment maximizing collective moderation accuracy."
 - 🔍 **Google (Borg Cluster Accelerator Slot Scheduling)**: "Google Borg scheduler manages $M$ incoming batch workloads and $N$ specialized hardware coprocessor slots ($N \le 10$, e.g., TPUv5 pods, H100 partitions). Workload $i$ scheduled on accelerator $j$ yields throughput $\text{gain}[i][j]$. Each slot can host at most one workload, and workloads can run unaccelerated (0 gain). Maximize total cluster compute throughput."
@@ -102,7 +102,7 @@ int maxHappinessBottomUp(int M, int N, const vector<vector<int>>& happy) {
 ### Trade-off Comparison Matrix
 | Approach | Time Complexity | Auxiliary Space | Max $N$ Supported | Best Use Case |
 |---|---|---|---|---|
-| **Top-Down Bitmask DP** | $\mathcal{O}(M \cdot N \cdot 2^N)$ | $\mathcal{O}(M \cdot 2^N)$ | $N \le 12$ | **FAANG Standard**: Simple to write, visits only reachable states |
+| **Top-Down Bitmask DP** | $\mathcal{O}(M \cdot N \cdot 2^N)$ | $\mathcal{O}(M \cdot 2^N)$ | $N \le 12$ | **Big Tech Standard**: Simple to write, visits only reachable states |
 | **Bottom-Up 1D Bitmask DP** | $\mathcal{O}(M \cdot N \cdot 2^N)$ | $\mathcal{O}(2^N)$ | $N \le 16$ | Memory-constrained environments; eliminates recursion call stack |
 | **Hungarian Algorithm (Kuhn-Munkres)** | $\mathcal{O}(\max(M, N)^3)$ | $\mathcal{O}(M \cdot N)$ | $N, M \le 500$ | Large $N$ where $2^N$ explodes; standard polynomial matching |
 | **Brute Force Backtracking** | $\mathcal{O}((N + 1)^M)$ | $\mathcal{O}(M)$ | $M, N \le 6$ | Small constraint validation / testing generator |

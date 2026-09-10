@@ -12,7 +12,7 @@
 
 ---
 
-## FAANG & Uber Interviewer Phrasings (Real-world Stories)
+## Big Tech Interviewer Phrasings (Real-world Stories)
 - 🚗 **Uber (Deadlock & Transfer Loop Detection in Multi-Leg Relay Dispatch)**: "In an Uber Freight or urban relay pooling network, container loads or vehicle legs are swapped between regional transfer depots ($N \le 19$). Circular swap dependencies of length $\ge 3$ lead to systemic transfer deadlock loops or arbitrage cycles. Count all distinct simple closed relay loops in the hub connectivity topology."
 - 🏢 **Meta (Circular Social Co-Endorsement / Fraud Engagement Rings)**: "Meta's Integrity team detects small, coordinated bot clusters ($N \le 19$) that circularly like, share, and cross-promote each other's content without external user interaction. Count all distinct simple closed engagement loops of size $\ge 3$ to assess cluster ring density."
 - 🔍 **Google (Distributed Deadlock Detection in Distributed Lock Manager / Spanner Transactions)**: "Google Cloud Spanner maintains a transaction wait-for graph. A simple cycle among mutually blocked transactions represents an isolated circular deadlock condition. For an active contention subgraph of size $N \le 19$, compute the total count of distinct simple deadlock cycles."
@@ -106,7 +106,7 @@ long long countSimpleCyclesBottomUp(int N, const vector<vector<int>>& adj) {
 | Approach | Time Complexity | Auxiliary Space | Max $N$ Supported | Best Use Case |
 |---|---|---|---|---|
 | **Top-Down Bitmask DP** | $\mathcal{O}(N^2 \cdot 2^N)$ | $\mathcal{O}(N \cdot 2^N)$ | $N \le 20$ | Intuitive to write, visits only reachable states |
-| **Bottom-Up Bitmask DP** | $\mathcal{O}(M \cdot 2^N)$ | $\mathcal{O}(N \cdot 2^N)$ | $N \le 21$ | **FAANG Standard**: Fast cache locality, single pass over masks |
+| **Bottom-Up Bitmask DP** | $\mathcal{O}(M \cdot 2^N)$ | $\mathcal{O}(N \cdot 2^N)$ | $N \le 21$ | **Big Tech Standard**: Fast cache locality, single pass over masks |
 | **Johnson's Algorithm** | $\mathcal{O}((V + E)(C + 1))$ | $\mathcal{O}(V + E)$ | $N \le 10^5$ (if $C$ small) | Sparse graphs with few cycles where $2^N$ is impossible |
 | **DFS Backtracking (Unmemoized)** | $\mathcal{O}(N!)$ | $\mathcal{O}(N)$ | $N \le 10$ | Small brute-force verification generator |
 

@@ -13,7 +13,7 @@
 
 ---
 
-## FAANG & Uber Interviewer Phrasings (Real-world Stories)
+## Big Tech Interviewer Phrasings (Real-world Stories)
 - 🚗 **Uber (Multi-Round Surge Batch Pairing)**: "Uber dispatch bundles $2N$ pending rider pickups into $N$ sequential dispatch windows (rounds $1 \dots N$). In round $k$, a chosen driver-rider pair $(i, j)$ earns an escalating surge multiplier $k \times |t_i - t_j| \times \gcd(\text{fare}_i, \text{fare}_j)$. Determine the optimal sequence of pairings to maximize total platform dispatch surge yield."
 - 🏢 **Meta (Phased Campaign Pairing in Priority Ad Auctions)**: "Meta's ad marketplace pairs $2N$ unallocated advertiser campaigns across $N$ sequential bidding tiers. In tier $k \in [1, N]$, pairing campaigns $i$ and $j$ earns a priority quality score $k \times |\text{bid}_i - \text{bid}_j| \times \gcd(\text{budget}_i, \text{budget}_j)$. Determine the pairing schedule that maximizes auction utility."
 - 🔍 **Google (Heterogeneous Batch Task Matching on Pipeline Stages)**: "Google Borg scheduler pairs $2N$ heterogeneous background tasks into $N$ pipeline execution slots. Slot $k$ multiplies task synergy by $k \times |\text{mem}_i - \text{mem}_j| \times \gcd(\text{cpu}_i, \text{cpu}_j)$. Compute the maximum throughput configuration."
@@ -110,7 +110,7 @@ long long maxScoreBottomUp(int N, const vector<long long>& A) {
 | Approach | Time Complexity | Auxiliary Space | Max $N$ Supported | Best Use Case |
 |---|---|---|---|---|
 | **Top-Down Bitmask DP** | $\mathcal{O}(2^{2N} \cdot N^2 \log(\max A))$ | $\mathcal{O}(2^{2N})$ | $N \le 10$ | Natural recursive structure; visits only reachable even masks |
-| **Bottom-Up DP + Precomputed Costs** | $\mathcal{O}(N^2 \log(\max A) + 2^{2N} \cdot N^2)$ | $\mathcal{O}(2^{2N})$ | $N \le 10$ | **FAANG Standard**: Fastest execution, no recursion overhead |
+| **Bottom-Up DP + Precomputed Costs** | $\mathcal{O}(N^2 \log(\max A) + 2^{2N} \cdot N^2)$ | $\mathcal{O}(2^{2N})$ | $N \le 10$ | **Big Tech Standard**: Fastest execution, no recursion overhead |
 | **Edmonds' Blossom Algorithm** | $\mathcal{O}((2N)^3)$ | $\mathcal{O}(N^2)$ | $N \le 200$ | Only applicable when round multipliers are uniform ($k = 1$) |
 | **Brute Force Permutations** | $\mathcal{O}((2N)!)$ | $\mathcal{O}(N)$ | $N \le 4$ | Verification generator on small test cases |
 
