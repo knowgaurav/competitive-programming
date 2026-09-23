@@ -80,14 +80,16 @@ if (r1 >= N || c1 >= M || r2 >= N || c2 < 0 || c2 >= M ||
 
 ## 5. Rapid Revision Flashcard (30-Second Interview Pitch)
 
-> [!TIP]
-> **Cherry Pickup Elevator Pitch (Say out loud in interview):**
-> 1. **Equivalence**: The round trip $(0,0) \to (N-1,N-1) \to (0,0)$ is mathematically identical to **two walkers** leaving $(0,0)$ together and reaching $(N-1,N-1)$ simultaneously.
-> 2. **State Reduction**: Both take 1 step per clock tick, so $r_1 + c_1 = r_2 + c_2 = k$. Deriving $c_2 = r_1 + c_1 - r_2$ collapses 4D state space $(r_1, c_1, r_2, c_2)$ to 3D $\mathcal{O}(N^3)$ (`(r1, c1, r2)`).
-> 3. **Transitions**: 4 joint simultaneous moves: `(D,D)`, `(D,R)`, `(R,D)`, `(R,R)`.
-> 4. **Scoring**: If $r_1 == r_2$, both occupy the same cell, so credit $grid[r_1][c_1]$ once. Otherwise, credit $grid[r_1][c_1] + grid[r_2][c_2]$.
-> 5. **Sentinel**: Return $-10^9$ on thorns (`-1`) and boundary violations (never $-1$, avoiding $1 + (-1) = 0$).
-> 6. **Escalation**: For $K > 2$ simultaneous agents, DP blows up to $\mathcal{O}(N^{K+1})$ $\implies$ model as **Min-Cost Max-Flow (MCMF)**.
+![Flashcard: 30-Second Rapid Interview Pitch](./assets/diagram5_interview_flashcard.svg)
+
+| # | Pillar | Core Concept & Invariant | What to Say Out Loud to Interviewer |
+| :-: | :--- | :--- | :--- |
+| **1** | **Path Inversion** | Time-reversal symmetry | *"The round trip $(0,0) \to (N-1,N-1) \to (0,0)$ is mathematically identical to two walkers leaving $(0,0)$ simultaneously moving Right and Down."* |
+| **2** | **State Space Reduction** | Manhattan distance invariant | *"Both take 1 step per clock tick, so $r_1 + c_1 = r_2 + c_2 = k$. Deriving $c_2 = r_1 + c_1 - r_2$ shrinks the 4D state space to 3D $\mathcal{O}(N^3)$."* |
+| **3** | **Joint Transitions** | 4 coupled combinations | *"At each step, we explore 4 joint moves: `(D,D)`, `(D,R)`, `(R,D)`, `(R,R)` and take the maximum."* |
+| **4** | **Collision Scoring** | Cell deduplication | *"If $r_1 == r_2$ (which forces $c_1 == c_2$), both occupy the same cell, so credit the cherry once. Otherwise add both."* |
+| **5** | **Guard Sentinel** | $-\infty$ dead-end clamping | *"Return $-10^9$ for obstacles/bounds. We never use $-1$ because $1 + (-1) = 0$ would trick DP into thinking a thorn is a valid path with 0 cherries."* |
+| **6** | **Escalation** | $K$-agents $\implies$ MCMF | *"For $K > 2$ simultaneous agents, DP blows up to $\mathcal{O}(N^{K+1})$, so we transform the grid into a Min-Cost Max-Flow (MCMF) network."* |
 
 ---
 
