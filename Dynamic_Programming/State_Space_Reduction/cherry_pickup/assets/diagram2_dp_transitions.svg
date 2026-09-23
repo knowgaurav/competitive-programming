@@ -1,93 +1,108 @@
-<!-- Generated from Excalidraw Elements -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<!-- Generated Diagram 2: DP Transitions -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 860" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
-    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.08"/>
+    <filter id="shadow2" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
     </filter>
-    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#1e1e1e" />
-    </marker>
-    <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#4a9eed" />
-    </marker>
-    <marker id="arrowhead-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#22c55e" />
-    </marker>
-    <marker id="arrowhead-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b" />
-    </marker>
-    <marker id="arrowhead-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#8b5cf6" />
-    </marker>
-    <marker id="arrowhead-teal" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#06b6d4" />
-    </marker>
-    <marker id="arrowhead-muted" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af" />
-    </marker>
+    <marker id="arr2-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#2563eb" /></marker>
+    <marker id="arr2-teal" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0d9488" /></marker>
+    <marker id="arr2-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0284c7" /></marker>
+    <marker id="arr2-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#16a34a" /></marker>
+    <marker id="arr2-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d97706" /></marker>
   </defs>
-  <g fill="#1e1e1e" font-size="22" font-weight="700">
-    <text x="170" y="38.7">DP Transitions: 4 Joint Moves &amp; Pruning</text>
+
+  <rect x="15" y="15" width="910" height="830" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow2)" />
+
+  <!-- Header -->
+  <rect x="40" y="38" width="240" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+  <text x="160" y="63" fill="#5b21b6" font-size="15" font-weight="700" text-anchor="middle">⚡ RECURSIVE TRANSITIONS</text>
+  <text x="305" y="64" fill="#0f172a" font-size="23" font-weight="800">DP Transitions: 4 Joint Moves &amp; Guard Sentinels</text>
+  <line x1="40" y1="94" x2="900" y2="94" stroke="#e2e8f0" stroke-width="1.5" />
+
+  <!-- Guards Alert Box (Prominent & Red) -->
+  <g filter="url(#shadow2)">
+    <rect x="40" y="112" width="860" height="90" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+    <text x="60" y="142" fill="#991b1b" font-size="17" font-weight="800">🛑 GUARDS &amp; SENTINELS: Return -10⁹ (Negative Infinity)</text>
+    <text x="60" y="168" fill="#0f172a" font-size="15" font-weight="500">• Condition: Out-of-bounds OR grid[r1][c1] == -1 (thorn) OR grid[r2][c2] == -1</text>
+    <text x="60" y="190" fill="#b91c1c" font-size="15" font-weight="700">• FATAL TRAP: Never use -1! 1 + (-1) = 0 mistakes deadly thorns for valid 0-cherry routes!</text>
   </g>
-  <g fill="#6b7280" font-size="15" font-weight="500">
-    <text x="210" y="64.75">Recursive State: helper(r1, c1, r2) [c2 = r1+c1-r2]</text>
+
+  <!-- Current State Box -->
+  <g filter="url(#shadow2)">
+    <rect x="270" y="228" width="400" height="85" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5" />
+    <text x="470" y="258" fill="#5b21b6" font-size="18" font-weight="800" text-anchor="middle">Current State: dp(r1, c1, r2)</text>
+    <text x="470" y="282" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">c2 = r1 + c1 - r2  |  cherries = (r1==r2 ? g1 : g1+g2)</text>
   </g>
-  <rect x="40" y="85" width="720" height="65" rx="10" fill="#ffc9c9" stroke="#ef4444" stroke-width="1" opacity="0.4"  />
-  <g fill="#b91c1c" font-size="16" font-weight="500">
-    <text x="55" y="108.6">GUARDS &amp; SENTINELS: Return -1e9 (Negative Infinity)</text>
+
+  <!-- 4 Transition Arrows -->
+  <path d="M 330 315 L 140 375" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr2-blue)" stroke-linecap="round" />
+  <path d="M 420 315 L 350 375" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr2-teal)" stroke-linecap="round" />
+  <path d="M 520 315 L 590 375" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr2-cyan)" stroke-linecap="round" />
+  <path d="M 610 315 L 800 375" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr2-green)" stroke-linecap="round" />
+
+  <!-- 4 Joint Branch Cards -->
+  <!-- Branch 1 -->
+  <g filter="url(#shadow2)">
+    <rect x="40" y="380" width="200" height="155" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
+    <rect x="40" y="380" width="200" height="38" rx="10" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
+    <text x="140" y="405" fill="#1e40af" font-size="16" font-weight="700" text-anchor="middle">1. Down, Down</text>
+    <text x="55" y="445" fill="#0f172a" font-size="14" font-weight="600">Walker 1: Down (+1, 0)</text>
+    <text x="55" y="470" fill="#0f172a" font-size="14" font-weight="600">Walker 2: Down (+1, 0)</text>
+    <rect x="48" y="490" width="184" height="34" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
+    <text x="140" y="512" fill="#1e40af" font-size="13" font-weight="700" text-anchor="middle">helper(r1+1, c1, r2+1)</text>
   </g>
-  <g fill="#7f1d1d" font-size="14" font-weight="500">
-    <text x="55" y="131.9">Out of bounds OR grid[r1][c1] == -1 (thorn) OR grid[r2][c2] == -1. Never use -1 sentinel!</text>
+
+  <!-- Branch 2 -->
+  <g filter="url(#shadow2)">
+    <rect x="260" y="380" width="200" height="155" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="2" />
+    <rect x="260" y="380" width="200" height="38" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
+    <text x="360" y="405" fill="#115e59" font-size="16" font-weight="700" text-anchor="middle">2. Down, Right</text>
+    <text x="275" y="445" fill="#0f172a" font-size="14" font-weight="600">Walker 1: Down (+1, 0)</text>
+    <text x="275" y="470" fill="#0f172a" font-size="14" font-weight="600">Walker 2: Right (0, +1)</text>
+    <rect x="268" y="490" width="184" height="34" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1" />
+    <text x="360" y="512" fill="#115e59" font-size="13" font-weight="700" text-anchor="middle">helper(r1+1, c1, r2)</text>
   </g>
-  <rect x="280" y="175" width="240" height="65" rx="10" fill="#d0bfff" stroke="#8b5cf6" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#8b5cf6" font-size="15" font-weight="600" text-anchor="middle">
-    <text x="400" y="200">Current State: dp(r1, c1, r2)</text>
-    <text x="400" y="220.25">cherries = (r1==r2 ? g1 : g1+g2)</text>
+
+  <!-- Branch 3 -->
+  <g filter="url(#shadow2)">
+    <rect x="480" y="380" width="200" height="155" rx="10" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
+    <rect x="480" y="380" width="200" height="38" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+    <text x="580" y="405" fill="#0369a1" font-size="16" font-weight="700" text-anchor="middle">3. Right, Down</text>
+    <text x="495" y="445" fill="#0f172a" font-size="14" font-weight="600">Walker 1: Right (0, +1)</text>
+    <text x="495" y="470" fill="#0f172a" font-size="14" font-weight="600">Walker 2: Down (+1, 0)</text>
+    <rect x="488" y="490" width="184" height="34" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1" />
+    <text x="580" y="512" fill="#0369a1" font-size="13" font-weight="700" text-anchor="middle">helper(r1, c1+1, r2+1)</text>
   </g>
-  <rect x="40" y="285" width="160" height="70" rx="10" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#4a9eed" font-size="14" font-weight="600" text-anchor="middle">
-    <text x="120" y="313">Branch 1: (D, D)</text>
-    <text x="120" y="331.9">(r1+1, c1, r2+1)</text>
+
+  <!-- Branch 4 -->
+  <g filter="url(#shadow2)">
+    <rect x="700" y="380" width="200" height="155" rx="10" fill="#f8fafc" stroke="#16a34a" stroke-width="2" />
+    <rect x="700" y="380" width="200" height="38" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
+    <text x="800" y="405" fill="#15803d" font-size="16" font-weight="700" text-anchor="middle">4. Right, Right</text>
+    <text x="715" y="445" fill="#0f172a" font-size="14" font-weight="600">Walker 1: Right (0, +1)</text>
+    <text x="715" y="470" fill="#0f172a" font-size="14" font-weight="600">Walker 2: Right (0, +1)</text>
+    <rect x="708" y="490" width="184" height="34" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" />
+    <text x="800" y="512" fill="#15803d" font-size="13" font-weight="700" text-anchor="middle">helper(r1, c1+1, r2)</text>
   </g>
-  <path d="M 310 240 L 130 285" fill="none" stroke="#4a9eed" stroke-width="2" marker-end="url(#arrowhead-blue)" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="195" y="241.5" width="50" height="19" rx="3" fill="#ffffff" opacity="0.9"/>
-  <text x="220" y="254.5" fill="#4a9eed" font-size="13" font-weight="600" text-anchor="middle">D, D</text>
-  <rect x="220" y="285" width="160" height="70" rx="10" fill="#c3fae8" stroke="#06b6d4" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#06b6d4" font-size="14" font-weight="600" text-anchor="middle">
-    <text x="300" y="313">Branch 2: (D, R)</text>
-    <text x="300" y="331.9">(r1+1, c1, r2)</text>
+
+  <!-- Arrows from Branches to Max -->
+  <path d="M 140 535 L 360 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
+  <path d="M 360 535 L 420 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
+  <path d="M 580 535 L 520 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
+  <path d="M 800 535 L 580 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
+
+  <!-- Aggregation Box -->
+  <g filter="url(#shadow2)">
+    <rect x="250" y="605" width="440" height="60" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+    <text x="470" y="641" fill="#92400e" font-size="18" font-weight="800" text-anchor="middle">best_next = max( Branch 1, Branch 2, Branch 3, Branch 4 )</text>
   </g>
-  <path d="M 370 240 L 300 285" fill="none" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrowhead-teal)" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="310" y="241.5" width="50" height="19" rx="3" fill="#ffffff" opacity="0.9"/>
-  <text x="335" y="254.5" fill="#06b6d4" font-size="13" font-weight="600" text-anchor="middle">D, R</text>
-  <rect x="400" y="285" width="160" height="70" rx="10" fill="#c3fae8" stroke="#06b6d4" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#06b6d4" font-size="14" font-weight="600" text-anchor="middle">
-    <text x="480" y="313">Branch 3: (R, D)</text>
-    <text x="480" y="331.9">(r1, c1+1, r2+1)</text>
-  </g>
-  <path d="M 430 240 L 500 285" fill="none" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrowhead-teal)" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="440" y="241.5" width="50" height="19" rx="3" fill="#ffffff" opacity="0.9"/>
-  <text x="465" y="254.5" fill="#06b6d4" font-size="13" font-weight="600" text-anchor="middle">R, D</text>
-  <rect x="580" y="285" width="160" height="70" rx="10" fill="#b2f2bb" stroke="#22c55e" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#22c55e" font-size="14" font-weight="600" text-anchor="middle">
-    <text x="660" y="313">Branch 4: (R, R)</text>
-    <text x="660" y="331.9">(r1, c1+1, r2)</text>
-  </g>
-  <path d="M 490 240 L 670 285" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-green)" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="555" y="241.5" width="50" height="19" rx="3" fill="#ffffff" opacity="0.9"/>
-  <text x="580" y="254.5" fill="#22c55e" font-size="13" font-weight="600" text-anchor="middle">R, R</text>
-  <rect x="260" y="395" width="280" height="55" rx="10" fill="#fff3bf" stroke="#f59e0b" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#f59e0b" font-size="16" font-weight="600" text-anchor="middle">
-    <text x="400" y="425.3">best_next = max( B1, B2, B3, B4 )</text>
-  </g>
-  <path d="M 120 355 L 270 395" fill="none" stroke="#9ca3af" stroke-width="1" marker-end="url(#arrowhead-muted)" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 300 355 L 350 395" fill="none" stroke="#9ca3af" stroke-width="1" marker-end="url(#arrowhead-muted)" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 480 355 L 430 395" fill="none" stroke="#9ca3af" stroke-width="1" marker-end="url(#arrowhead-muted)" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 660 355 L 510 395" fill="none" stroke="#9ca3af" stroke-width="1" marker-end="url(#arrowhead-muted)" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="160" y="480" width="480" height="70" rx="10" fill="#dbe4ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#4a9eed" font-size="15" font-weight="600" text-anchor="middle">
-    <text x="400" y="497.375">dp[r1][c1][r2] = cherries + best_next;</text>
-    <text x="400" y="517.625">Base Case: At (N-1, M-1) return grid[r1][c1];</text>
-    <text x="400" y="537.875">Final Result: max(0, helper(0, 0, 0))</text>
+
+  <!-- Bottom Synthesis Box -->
+  <g filter="url(#shadow2)">
+    <rect x="40" y="695" width="860" height="130" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
+    <text x="65" y="730" fill="#1e40af" font-size="17" font-weight="700">⚡ Result Formulation &amp; Termination Conditions:</text>
+    <text x="65" y="760" fill="#0f172a" font-size="16" font-weight="600">• Memoized Return: <tspan fill="#7c3aed">dp[r1][c1][r2] = cherries + best_next</tspan></text>
+    <text x="65" y="788" fill="#0f172a" font-size="15">• Base Case: When (r1 == N-1 &amp;&amp; c1 == M-1), return grid[r1][c1] (Goal reached)</text>
+    <text x="65" y="812" fill="#0f172a" font-size="15">• Final Clamping: <tspan font-weight="700">max(0, helper(0, 0, 0))</tspan> ensures unreachable grids return 0 instead of -10⁹</text>
   </g>
 </svg>
