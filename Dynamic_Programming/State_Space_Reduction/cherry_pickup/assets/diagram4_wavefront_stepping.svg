@@ -1,26 +1,25 @@
 <!-- Generated Diagram 4: Wavefront Stepping -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 880" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 900" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
     <filter id="shadow4" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
     </filter>
   </defs>
 
-  <rect x="15" y="15" width="910" height="850" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow4)" />
+  <rect x="15" y="15" width="910" height="870" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow4)" />
 
   <!-- Header -->
-  <rect x="40" y="38" width="260" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="170" y="63" fill="#92400e" font-size="15" font-weight="700" text-anchor="middle">⚡ GRID WAVEFRONT ANIMATION</text>
-  <text x="325" y="64" fill="#0f172a" font-size="23" font-weight="800">Wavefront Diagonal Stepping &amp; Space Compression</text>
-  <line x1="40" y1="94" x2="900" y2="94" stroke="#e2e8f0" stroke-width="1.5" />
+  <rect x="40" y="36" width="260" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="170" y="61" fill="#92400e" font-size="15" font-weight="700" text-anchor="middle">⚡ GRID WAVEFRONT ANIMATION</text>
+  <text x="320" y="62" fill="#0f172a" font-size="22" font-weight="800">Wavefront Diagonal Stepping &amp; Space Reduction</text>
+  <line x1="40" y1="92" x2="900" y2="92" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- Left: 4x4 Grid with Large 75x75 Cells -->
+  <!-- Left: 4x4 Grid with Large 72x72 Cells -->
   <g filter="url(#shadow4)">
-    <rect x="40" y="112" width="415" height="540" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
-    <rect x="40" y="112" width="415" height="42" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-    <text x="56" y="139" fill="#0f172a" font-size="17" font-weight="800">4×4 Grid: Snapshot at Clock Step k = 3</text>
+    <rect x="40" y="110" width="415" height="545" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+    <rect x="40" y="110" width="415" height="42" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+    <text x="56" y="137" fill="#0f172a" font-size="17" font-weight="800">4×4 Grid: Snapshot at Clock Step k = 3</text>
 
-    <!-- Grid Cells (72x72) -->
     <!-- Row 0 -->
     <rect x="65" y="175" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
     <text x="102" y="208" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(0,0)</text>
@@ -93,53 +92,53 @@
 
     <!-- Wavefront Diagonal k=3 Line -->
     <line x1="375" y1="160" x2="55" y2="480" stroke="#d97706" stroke-width="3.5" stroke-dasharray="8,6" />
-    <rect x="160" y="525" width="220" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+    <rect x="155" y="525" width="230" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
     <text x="270" y="546" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">⚡ Diagonal Wavefront k = 3</text>
 
     <!-- Legend -->
-    <rect x="60" y="575" width="375" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="75" y="598" fill="#1e40af" font-size="13" font-weight="700">• W1 at (1,2) [Blue]  → 1 + 2 = 3</text>
-    <text x="75" y="620" fill="#5b21b6" font-size="13" font-weight="700">• W2 at (2,1) [Purple] → 2 + 1 = 3</text>
+    <rect x="60" y="575" width="375" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="75" y="600" fill="#1e40af" font-size="13" font-weight="700">• W1 at (1,2) [Blue]   → 1 + 2 = 3</text>
+    <text x="75" y="624" fill="#5b21b6" font-size="13" font-weight="700">• W2 at (2,1) [Purple] → 2 + 1 = 3</text>
   </g>
 
   <!-- Right: 3 Spacious Invariant Cards -->
   <g filter="url(#shadow4)">
-    <rect x="485" y="112" width="415" height="540" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
-    <rect x="485" y="112" width="415" height="42" rx="12" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
-    <text x="501" y="139" fill="#1e40af" font-size="17" font-weight="800">Wavefront Principles &amp; Space Reduction</text>
+    <rect x="485" y="110" width="415" height="545" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
+    <rect x="485" y="110" width="415" height="42" rx="12" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
+    <text x="501" y="137" fill="#1e40af" font-size="17" font-weight="800">Wavefront Principles &amp; Space Reduction</text>
 
     <!-- Card A: Invariant -->
-    <rect x="505" y="172" width="375" height="135" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
-    <text x="525" y="200" fill="#92400e" font-size="16" font-weight="800">1. The Wavefront Invariant</text>
-    <text x="525" y="228" fill="#0f172a" font-size="15">• Both walkers take exactly 1 step per tick k.</text>
-    <text x="525" y="254" fill="#0f172a" font-size="15">• Manhattan Distance = <tspan font-weight="700">r + c = k</tspan></text>
-    <text x="525" y="280" fill="#7c3aed" font-size="15" font-weight="700">  → r1 + c1 = r2 + c2 = k</text>
-    <text x="525" y="302" fill="#0f172a" font-size="14">Forces <tspan font-weight="700" fill="#2563eb">c2 = r1 + c1 - r2</tspan> without tracking c2!</text>
+    <rect x="505" y="170" width="375" height="140" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+    <text x="525" y="198" fill="#92400e" font-size="16" font-weight="800">1. The Wavefront Invariant</text>
+    <text x="525" y="226" fill="#0f172a" font-size="15">• Both take 1 step per clock tick k</text>
+    <text x="525" y="250" fill="#0f172a" font-size="15">• Manhattan Distance = <tspan font-weight="700">r + c = k</tspan></text>
+    <text x="525" y="276" fill="#7c3aed" font-size="15" font-weight="700">  → r1 + c1 = r2 + c2 = k</text>
+    <text x="525" y="298" fill="#0f172a" font-size="14">• Derives <tspan font-weight="700" fill="#2563eb">c2 = r1 + c1 - r2</tspan> without tracking c2</text>
 
     <!-- Card B: Space Optimization -->
     <rect x="505" y="325" width="375" height="155" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
     <text x="525" y="353" fill="#15803d" font-size="16" font-weight="800">2. Space Optimization: O(N³) → O(N²)</text>
-    <text x="525" y="380" fill="#0f172a" font-size="15">• In bottom-up DP, states at step k depend</text>
-    <text x="525" y="404" fill="#0f172a" font-size="15">  <tspan font-weight="700">strictly on step k - 1</tspan> (previous diagonal).</text>
-    <text x="525" y="432" fill="#0f172a" font-size="15">• No need for full 3D table <tspan font-weight="600">dp[k][r1][r2]</tspan>.</text>
-    <text x="525" y="458" fill="#15803d" font-size="15" font-weight="700">• Roll a 2D array dp[r1][r2] → O(N²) space!</text>
+    <text x="525" y="380" fill="#0f172a" font-size="15">• States at step k depend</text>
+    <text x="525" y="402" fill="#0f172a" font-size="15">  <tspan font-weight="700">strictly on step k - 1</tspan> (previous diagonal)</text>
+    <text x="525" y="428" fill="#0f172a" font-size="15">• No need for 3D table <tspan font-weight="600">dp[k][r1][r2]</tspan></text>
+    <text x="525" y="454" fill="#15803d" font-size="15" font-weight="700">• Roll a 2D array dp[r1][r2] → O(N²) space!</text>
 
     <!-- Card C: Boundary Conditions -->
-    <rect x="505" y="498" width="375" height="135" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
-    <text x="525" y="525" fill="#1e40af" font-size="16" font-weight="800">3. Boundary Collision Rules</text>
-    <text x="525" y="552" fill="#0f172a" font-size="15">• <tspan font-weight="700">k = 0:</tspan> Both at (0,0) (Collision → pick 1 cherry)</text>
-    <text x="525" y="578" fill="#0f172a" font-size="15">• <tspan font-weight="700">k = 2N - 2:</tspan> Both reach (N-1, N-1) target</text>
-    <text x="525" y="604" fill="#0f172a" font-size="15">• Collision happens iff <tspan font-weight="700" fill="#2563eb">r1 == r2</tspan> (forces c1 == c2)</text>
+    <rect x="505" y="495" width="375" height="140" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+    <text x="525" y="522" fill="#1e40af" font-size="16" font-weight="800">3. Boundary Collision Rules</text>
+    <text x="525" y="550" fill="#0f172a" font-size="15">• <tspan font-weight="700">k = 0:</tspan> Both at (0,0) (Collision → pick 1 cherry)</text>
+    <text x="525" y="574" fill="#0f172a" font-size="15">• <tspan font-weight="700">k = 2N - 2:</tspan> Both reach (N-1, N-1) target</text>
+    <text x="525" y="598" fill="#0f172a" font-size="15">• Collision happens iff <tspan font-weight="700" fill="#2563eb">r1 == r2</tspan> (forces c1 == c2)</text>
   </g>
 
-  <!-- Bottom Synthesis Bar -->
+  <!-- Bottom Synthesis Bar (WRAPPED, ZERO OVERFLOW) -->
   <g filter="url(#shadow4)">
-    <rect x="40" y="675" width="860" height="150" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+    <rect x="40" y="675" width="860" height="175" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
     <rect x="40" y="675" width="860" height="40" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="2" />
     <text x="56" y="702" fill="#92400e" font-size="17" font-weight="800">🔑 KEY TAKEAWAYS FOR REVISION</text>
 
-    <text x="60" y="740" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Diagonal Wavefronts:</tspan> The grid diagonal r + c = k acts as a shared clock synchronizing both walkers.</text>
-    <text x="60" y="770" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Collision Condition:</tspan> Two cells (r1, c1) and (r2, c2) on the same diagonal overlap if and only if r1 == r2.</text>
-    <text x="60" y="800" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Memory Compaction:</tspan> Iterating k from 1 to 2N-2 compresses 3D memory into a rolling O(N²) matrix.</text>
+    <text x="60" y="742" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Diagonal Wavefronts:</tspan> The diagonal r + c = k acts as a shared clock synchronizing both walkers.</text>
+    <text x="60" y="776" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Collision Detection:</tspan> Walkers on the same diagonal overlap if and only if r1 == r2 (which guarantees c1 == c2).</text>
+    <text x="60" y="810" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Memory Compaction:</tspan> Iterating k from 1 to 2N-2 compresses 3D memory into an in-place rolling O(N²) matrix.</text>
   </g>
 </svg>

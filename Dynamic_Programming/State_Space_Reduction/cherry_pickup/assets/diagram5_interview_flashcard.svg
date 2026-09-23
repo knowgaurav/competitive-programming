@@ -1,26 +1,21 @@
-<!-- Generated Professional Revision Flashcard -->
+<!-- Generated Diagram 5: Revision Flashcard -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 980" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
-    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+    <filter id="shadow5" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
     </filter>
   </defs>
 
-  <!-- Main Canvas Card -->
-  <rect x="15" y="15" width="850" height="950" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#card-shadow)" />
+  <rect x="15" y="15" width="850" height="950" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow5)" />
 
-  <!-- Header Section -->
+  <!-- Header -->
   <rect x="40" y="38" width="220" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
   <text x="150" y="63" fill="#92400e" font-size="15" font-weight="700" text-anchor="middle">⚡ REVISION FLASHCARD</text>
-  <text x="285" y="64" fill="#0f172a" font-size="23" font-weight="800">Cherry Pickup: 30-Second Interview Pitch</text>
-
-  <!-- Divider -->
+  <text x="285" y="64" fill="#0f172a" font-size="22" font-weight="800">Cherry Pickup: 30-Second Interview Pitch</text>
   <line x1="40" y1="94" x2="840" y2="94" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- Grid of 6 High-Impact Cards (2 columns x 3 rows) -->
-
-  <!-- Card 1: Path Inversion -->
-  <g filter="url(#card-shadow)">
+  <!-- Card 1 -->
+  <g filter="url(#shadow5)">
     <rect x="40" y="112" width="385" height="180" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
     <rect x="40" y="112" width="385" height="42" rx="10" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
     <text x="56" y="139" fill="#1e40af" font-size="17" font-weight="700">🔄 1. Path Inversion Equivalence</text>
@@ -32,8 +27,8 @@
     </text>
   </g>
 
-  <!-- Card 2: State Space Compression -->
-  <g filter="url(#card-shadow)">
+  <!-- Card 2 -->
+  <g filter="url(#shadow5)">
     <rect x="455" y="112" width="385" height="180" rx="10" fill="#f8fafc" stroke="#7c3aed" stroke-width="2" />
     <rect x="455" y="112" width="385" height="42" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
     <text x="471" y="139" fill="#5b21b6" font-size="17" font-weight="700">📐 2. State Space Compression</text>
@@ -45,8 +40,8 @@
     </text>
   </g>
 
-  <!-- Card 3: 4 Joint Moves -->
-  <g filter="url(#card-shadow)">
+  <!-- Card 3 -->
+  <g filter="url(#shadow5)">
     <rect x="40" y="316" width="385" height="180" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="2" />
     <rect x="40" y="316" width="385" height="42" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
     <text x="56" y="343" fill="#115e59" font-size="17" font-weight="700">🔀 3. Four Joint Moves (Branching)</text>
@@ -58,8 +53,8 @@
     </text>
   </g>
 
-  <!-- Card 4: Collision Deduplication -->
-  <g filter="url(#card-shadow)">
+  <!-- Card 4 -->
+  <g filter="url(#shadow5)">
     <rect x="455" y="316" width="385" height="180" rx="10" fill="#f8fafc" stroke="#16a34a" stroke-width="2" />
     <rect x="455" y="316" width="385" height="42" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
     <text x="471" y="343" fill="#166534" font-size="17" font-weight="700">🍒 4. Scoring Deduplication Rule</text>
@@ -71,8 +66,8 @@
     </text>
   </g>
 
-  <!-- Card 5: Guard Sentinel -->
-  <g filter="url(#card-shadow)">
+  <!-- Card 5 -->
+  <g filter="url(#shadow5)">
     <rect x="40" y="520" width="385" height="180" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="2" />
     <rect x="40" y="520" width="385" height="42" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
     <text x="56" y="547" fill="#991b1b" font-size="17" font-weight="700">🛑 5. Sentinel: -10⁹ (Never -1!)</text>
@@ -84,8 +79,8 @@
     </text>
   </g>
 
-  <!-- Card 6: Follow-up Escalations -->
-  <g filter="url(#card-shadow)">
+  <!-- Card 6 -->
+  <g filter="url(#shadow5)">
     <rect x="455" y="520" width="385" height="180" rx="10" fill="#f8fafc" stroke="#d97706" stroke-width="2" />
     <rect x="455" y="520" width="385" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
     <text x="471" y="547" fill="#92400e" font-size="17" font-weight="700">🚀 6. Follow-up Escalations</text>
@@ -97,15 +92,13 @@
     </text>
   </g>
 
-  <!-- High-Contrast Keywords & Formulas Section -->
-  <g filter="url(#card-shadow)">
+  <!-- Keywords Section (High Contrast, Wide & Padded) -->
+  <g filter="url(#shadow5)">
     <rect x="40" y="724" width="800" height="205" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
-    
-    <!-- Header of keywords -->
     <rect x="40" y="724" width="800" height="42" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
     <text x="56" y="752" fill="#92400e" font-size="18" font-weight="800">🔑 ESSENTIAL INTERVIEW KEYWORDS &amp; FORMULAS</text>
 
-    <!-- Row 1 of Keyword Pills -->
+    <!-- Row 1 -->
     <rect x="60" y="785" width="235" height="52" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
     <text x="177" y="817" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">2-Agent Wavefront DP</text>
 
@@ -115,7 +108,7 @@
     <rect x="585" y="785" width="235" height="52" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
     <text x="702" y="817" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">Sentinel: -10⁹ (Never -1)</text>
 
-    <!-- Row 2 of Keyword Pills -->
+    <!-- Row 2 -->
     <rect x="60" y="852" width="235" height="52" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
     <text x="177" y="884" fill="#0f172a" font-size="16" font-weight="700" text-anchor="middle">Collision: r1 == r2</text>
 

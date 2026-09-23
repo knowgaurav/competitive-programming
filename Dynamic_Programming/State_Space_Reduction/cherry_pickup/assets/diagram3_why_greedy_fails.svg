@@ -1,96 +1,110 @@
 <!-- Generated Diagram 3: Why Greedy Fails -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 860" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 910" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
     <filter id="shadow3" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
     </filter>
   </defs>
 
-  <rect x="15" y="15" width="910" height="830" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow3)" />
+  <rect x="15" y="15" width="910" height="880" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow3)" />
 
   <!-- Header -->
-  <rect x="40" y="38" width="250" height="38" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-  <text x="165" y="63" fill="#991b1b" font-size="15" font-weight="700" text-anchor="middle">⚡ ALGORITHM COMPARISON</text>
-  <text x="315" y="64" fill="#0f172a" font-size="23" font-weight="800">Why Greedy 2-Pass Fails vs Simultaneous Wavefront DP</text>
-  <line x1="40" y1="94" x2="900" y2="94" stroke="#e2e8f0" stroke-width="1.5" />
+  <rect x="40" y="36" width="240" height="38" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="160" y="61" fill="#991b1b" font-size="15" font-weight="700" text-anchor="middle">⚡ ALGORITHM COMPARISON</text>
+  <text x="295" y="62" fill="#0f172a" font-size="22" font-weight="800">Why Greedy Fails vs Simultaneous DP</text>
+  <line x1="40" y1="92" x2="900" y2="92" stroke="#e2e8f0" stroke-width="1.5" />
 
   <!-- Left: Greedy 2-Pass Failure -->
   <g filter="url(#shadow3)">
-    <rect x="40" y="112" width="415" height="380" rx="12" fill="#fff5f5" stroke="#ef4444" stroke-width="2.5" />
-    <rect x="40" y="112" width="415" height="42" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5" />
-    <text x="56" y="139" fill="#991b1b" font-size="17" font-weight="800">❌ Greedy 2-Pass (Fails!)</text>
+    <rect x="40" y="110" width="415" height="395" rx="12" fill="#fff5f5" stroke="#ef4444" stroke-width="2.5" />
+    <rect x="40" y="110" width="415" height="42" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5" />
+    <text x="56" y="137" fill="#991b1b" font-size="17" font-weight="800">❌ Greedy 2-Pass (Fails!)</text>
 
     <!-- Step 1 -->
-    <rect x="60" y="172" width="375" height="68" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
-    <text x="75" y="198" fill="#991b1b" font-size="15" font-weight="700">Pass 1: Find Greedy Best Path to Target</text>
-    <text x="75" y="222" fill="#0f172a" font-size="14">Collects 5 cherries on diagonal, sets cells to 0.</text>
+    <rect x="60" y="170" width="375" height="74" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
+    <text x="75" y="196" fill="#991b1b" font-size="15" font-weight="700">Pass 1: Greedy Forward Path</text>
+    <text x="75" y="218" fill="#0f172a" font-size="14">Hogs 5 cherries along central diagonal,</text>
+    <text x="75" y="236" fill="#0f172a" font-size="14">wiping cells to 0.</text>
 
     <!-- Step 2 -->
-    <rect x="60" y="254" width="375" height="68" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
-    <text x="75" y="280" fill="#991b1b" font-size="15" font-weight="700">Pass 2: Return Trip Back to Start</text>
-    <text x="75" y="304" fill="#0f172a" font-size="14">Starved of cherries! Harvests 0 cherries.</text>
+    <rect x="60" y="258" width="375" height="74" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
+    <text x="75" y="284" fill="#991b1b" font-size="15" font-weight="700">Pass 2: Return Trip Back</text>
+    <text x="75" y="306" fill="#0f172a" font-size="14">Starved of cherries! Blocked by walls.</text>
+    <text x="75" y="324" fill="#0f172a" font-size="14">Harvests 0 cherries on return.</text>
 
     <!-- Total -->
-    <rect x="60" y="336" width="375" height="55" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
-    <text x="247" y="370" fill="#991b1b" font-size="16" font-weight="800" text-anchor="middle">Total Collected = 5 + 0 = 5  (SUBOPTIMAL!)</text>
+    <rect x="60" y="346" width="375" height="52" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
+    <text x="247" y="378" fill="#991b1b" font-size="16" font-weight="800" text-anchor="middle">Total Collected = 5 + 0 = 5 (Suboptimal)</text>
 
     <!-- Verdict -->
-    <rect x="60" y="405" width="375" height="70" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.5" />
-    <text x="75" y="432" fill="#991b1b" font-size="14" font-weight="700">Why It Fails:</text>
-    <text x="75" y="456" fill="#0f172a" font-size="14">Local greedy forward choice destroys optimal substructure!</text>
+    <rect x="60" y="412" width="375" height="78" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.5" />
+    <text x="75" y="438" fill="#991b1b" font-size="14" font-weight="700">Fatal Flaw:</text>
+    <text x="75" y="460" fill="#0f172a" font-size="14">Local greedy forward choice destroys optimal</text>
+    <text x="75" y="478" fill="#0f172a" font-size="14">substructure! Coupled paths require joint search.</text>
   </g>
 
   <!-- Right: Simultaneous DP Success -->
   <g filter="url(#shadow3)">
-    <rect x="485" y="112" width="415" height="380" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" />
-    <rect x="485" y="112" width="415" height="42" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
-    <text x="501" y="139" fill="#15803d" font-size="17" font-weight="800">✅ Simultaneous DP (Optimal!)</text>
+    <rect x="485" y="110" width="415" height="395" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" />
+    <rect x="485" y="110" width="415" height="42" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
+    <text x="501" y="137" fill="#15803d" font-size="17" font-weight="800">✅ Simultaneous DP (Optimal!)</text>
 
     <!-- Step 1 -->
-    <rect x="505" y="172" width="375" height="68" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
-    <text x="520" y="198" fill="#15803d" font-size="15" font-weight="700">Wavefront: Both Advance Together</text>
-    <text x="520" y="222" fill="#0f172a" font-size="14">Both walkers explore all 4 joint choices at step k.</text>
+    <rect x="505" y="170" width="375" height="74" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+    <text x="520" y="196" fill="#15803d" font-size="15" font-weight="700">Wavefront: Both Advance Together</text>
+    <text x="520" y="218" fill="#0f172a" font-size="14">Both walkers explore all 4 joint choices</text>
+    <text x="520" y="236" fill="#0f172a" font-size="14">simultaneously at clock step k.</text>
 
     <!-- Step 2 -->
-    <rect x="505" y="254" width="375" height="68" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
-    <text x="520" y="280" fill="#15803d" font-size="15" font-weight="700">Cooperative Path Splitting</text>
-    <text x="520" y="304" fill="#0f172a" font-size="14">Walker 1 takes Upper loop (4), Walker 2 takes Lower loop (4).</text>
+    <rect x="505" y="258" width="375" height="74" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+    <text x="520" y="284" fill="#15803d" font-size="15" font-weight="700">Cooperative Path Splitting</text>
+    <text x="520" y="306" fill="#0f172a" font-size="14">Walker 1 takes Upper loop (4 cherries),</text>
+    <text x="520" y="324" fill="#0f172a" font-size="14">Walker 2 takes Lower loop (4 cherries).</text>
 
     <!-- Total -->
-    <rect x="505" y="336" width="375" height="55" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
-    <text x="692" y="370" fill="#15803d" font-size="16" font-weight="800" text-anchor="middle">Total Collected = 4 + 4 = 8  (MAXIMUM!)</text>
+    <rect x="505" y="346" width="375" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+    <text x="692" y="378" fill="#15803d" font-size="16" font-weight="800" text-anchor="middle">Total Collected = 4 + 4 = 8 (MAXIMUM!)</text>
 
     <!-- Verdict -->
-    <rect x="505" y="405" width="375" height="70" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
-    <text x="520" y="432" fill="#15803d" font-size="14" font-weight="700">Why It Succeeds:</text>
-    <text x="520" y="456" fill="#0f172a" font-size="14">Joint state space (r1, c1, r2) finds globally cooperative routes.</text>
+    <rect x="505" y="412" width="375" height="78" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+    <text x="520" y="438" fill="#15803d" font-size="14" font-weight="700">Why It Succeeds:</text>
+    <text x="520" y="460" fill="#0f172a" font-size="14">Joint state space (r1, c1, r2) optimizes the</text>
+    <text x="520" y="478" fill="#0f172a" font-size="14">combined round-trip total cooperatively!</text>
   </g>
 
-  <!-- Bottom: Big Tech Interview Phrasings (Spacious & Clean) -->
+  <!-- Bottom: Big Tech Interview Phrasings (WRAPPED WITH ZERO OVERFLOW) -->
   <g filter="url(#shadow3)">
-    <rect x="40" y="515" width="860" height="310" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2" />
-    <rect x="40" y="515" width="860" height="42" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
-    <text x="56" y="542" fill="#0f172a" font-size="17" font-weight="800">💼 Big Tech Interview Storylines &amp; Real-World Metaphors</text>
+    <rect x="40" y="525" width="860" height="350" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+    <rect x="40" y="525" width="860" height="42" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
+    <text x="56" y="552" fill="#0f172a" font-size="17" font-weight="800">💼 Big Tech Interview Storylines &amp; Real-World Metaphors</text>
 
-    <!-- 4 Cards -->
-    <rect x="60" y="575" width="395" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="75" y="605" fill="#1e40af" font-size="16" font-weight="700">🚗 Uber (Commuter Loop &amp; Fare Pooling)</text>
-    <text x="75" y="632" fill="#0f172a" font-size="14">Driver takes morning commuters from garage (0,0) to financial hub</text>
-    <text x="75" y="654" fill="#0f172a" font-size="14">and evening commuters back. Never double-charge shared routes.</text>
+    <!-- 4 Clean Cards with 3 short lines each -->
+    <!-- Uber -->
+    <rect x="60" y="585" width="395" height="125" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="75" y="612" fill="#1e40af" font-size="16" font-weight="700">🚗 Uber (Commuter Loop &amp; Fare Pooling)</text>
+    <text x="75" y="638" fill="#0f172a" font-size="14">• Morning: Picks riders garage (0,0) → Financial hub</text>
+    <text x="75" y="660" fill="#0f172a" font-size="14">• Evening: Returns along disjoint residential paths</text>
+    <text x="75" y="682" fill="#0f172a" font-size="14">• Shared segments credited once (no double-charging)</text>
 
-    <rect x="485" y="575" width="395" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="500" y="605" fill="#5b21b6" font-size="16" font-weight="700">🏢 Meta (Parallel Crawler Deduplication)</text>
-    <text x="500" y="632" fill="#0f172a" font-size="14">Two crawler bots index a dependency DAG moving Right/Down.</text>
-    <text x="500" y="654" fill="#0f172a" font-size="14">If both bots touch the same node, index signal is credited once.</text>
+    <!-- Meta -->
+    <rect x="485" y="585" width="395" height="125" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="500" y="612" fill="#5b21b6" font-size="16" font-weight="700">🏢 Meta (Parallel Crawler Deduplication)</text>
+    <text x="500" y="638" fill="#0f172a" font-size="14">• Two crawler bots index dependency graph DAG</text>
+    <text x="500" y="660" fill="#0f172a" font-size="14">• Move strictly Right/Down from entry to exit</text>
+    <text x="500" y="682" fill="#0f172a" font-size="14">• If both touch same node, signal credited once</text>
 
-    <rect x="60" y="700" width="395" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="75" y="730" fill="#0369a1" font-size="16" font-weight="700">🔍 Google (Autonomous Submersibles / AUVs)</text>
-    <text x="75" y="757" fill="#0f172a" font-size="14">Two submersibles harvest sensor telemetry across thermal plumes.</text>
-    <text x="75" y="779" fill="#0f172a" font-size="14">Thermal vents (-1) destroy vehicles. Coordinated paths maximize data.</text>
+    <!-- Google -->
+    <rect x="60" y="725" width="395" height="130" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="75" y="752" fill="#0369a1" font-size="16" font-weight="700">🔍 Google (Autonomous Submersibles / AUVs)</text>
+    <text x="75" y="778" fill="#0f172a" font-size="14">• Dual AUVs harvest deep-sea sensor buoys</text>
+    <text x="75" y="800" fill="#0f172a" font-size="14">• Thermal vents (-1) destroy vehicles immediately</text>
+    <text x="75" y="822" fill="#0f172a" font-size="14">• Coordinated paths maximize telemetry collection</text>
 
-    <rect x="485" y="700" width="395" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="500" y="730" fill="#92400e" font-size="16" font-weight="700">📦 Amazon (Kiva Warehouse Picking Loop)</text>
-    <text x="500" y="757" fill="#0f172a" font-size="14">Kiva robot travels outbound picking items, then returns along</text>
-    <text x="500" y="779" fill="#0f172a" font-size="14">aisles picking returns. Empty bins yield 0 cherries on return leg.</text>
+    <!-- Amazon -->
+    <rect x="485" y="725" width="395" height="130" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="500" y="752" fill="#92400e" font-size="16" font-weight="700">📦 Amazon (Kiva Warehouse Picking Loop)</text>
+    <text x="500" y="778" fill="#0f172a" font-size="14">• Outbound leg: Robot picks customer orders</text>
+    <text x="500" y="800" fill="#0f172a" font-size="14">• Inbound leg: Picks restocking items from bins</text>
+    <text x="500" y="822" fill="#0f172a" font-size="14">• Empty bins yield 0 items on return trip</text>
   </g>
 </svg>
