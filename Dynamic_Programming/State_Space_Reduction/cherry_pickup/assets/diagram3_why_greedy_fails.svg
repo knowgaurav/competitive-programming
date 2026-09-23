@@ -1,43 +1,43 @@
-<!-- Diagram 3: Large Font Why Greedy Fails -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 940" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<!-- Diagram 3: Strictly Constrained Large Font Greedy Fails -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 950" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
     </filter>
-    <marker id="arr-red" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#dc2626" /></marker>
-    <marker id="arr-blue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#2563eb" /></marker>
-    <marker id="arr-purple" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#7c3aed" /></marker>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#dc2626" /></marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb" /></marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7c3aed" /></marker>
   </defs>
 
-  <rect x="15" y="15" width="970" height="910" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)" />
+  <rect x="15" y="15" width="970" height="920" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)" />
 
-  <!-- Header -->
-  <rect x="40" y="32" width="260" height="42" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-  <text x="170" y="59" fill="#991b1b" font-size="16" font-weight="800" text-anchor="middle">❌ THE GREEDY TRAP</text>
-  <text x="320" y="62" fill="#0f172a" font-size="26" font-weight="900">Why Selfish Greedy Fails vs Dual Teamwork</text>
+  <!-- Header: 32 chars max -->
+  <rect x="40" y="32" width="220" height="42" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="150" y="59" fill="#991b1b" font-size="15" font-weight="800" text-anchor="middle">❌ THE GREEDY TRAP</text>
+  <text x="280" y="62" fill="#0f172a" font-size="24" font-weight="900">Why Greedy Fails vs Teamwork</text>
   <line x1="40" y1="92" x2="960" y2="92" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- LEFT: Greedy Failure -->
+  <!-- LEFT: Greedy Failure (width 440, max 36 chars per line) -->
   <g filter="url(#shadow)">
-    <rect x="40" y="110" width="440" height="555" rx="14" fill="#fff5f5" stroke="#f87171" stroke-width="2" />
+    <rect x="40" y="110" width="440" height="565" rx="14" fill="#fff5f5" stroke="#f87171" stroke-width="2" />
     <rect x="40" y="110" width="440" height="50" rx="14" fill="#fee2e2" stroke="#f87171" stroke-width="2" />
-    <text x="60" y="142" fill="#991b1b" font-size="20" font-weight="800">Greedy 2-Pass (Selfish &amp; Fails)</text>
+    <text x="60" y="142" fill="#991b1b" font-size="19" font-weight="800">Greedy 2-Pass (Selfish &amp; Fails)</text>
 
     <!-- 3x3 Grid -->
     <g transform="translate(68, 175)">
-      <rect x="0" y="0" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="82" y="0" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="164" y="0" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="0" y="0" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="80" y="0" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="160" y="0" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
 
-      <rect x="0" y="82" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="82" y="82" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="164" y="82" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="0" y="80" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="80" y="80" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="160" y="80" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
 
-      <rect x="0" y="164" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="82" y="164" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="164" y="164" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="0" y="160" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="80" y="160" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="160" y="160" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
 
-      <g transform="translate(108, 20) scale(1.2)">
+      <g transform="translate(104, 18) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -46,7 +46,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(190, 20) scale(1.2)">
+      <g transform="translate(184, 18) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -55,7 +55,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(20, 102) scale(1.2)">
+      <g transform="translate(18, 98) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -64,7 +64,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(20, 184) scale(1.2)">
+      <g transform="translate(18, 178) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -73,7 +73,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(102, 184) scale(1.2)">
+      <g transform="translate(98, 178) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -84,55 +84,53 @@
   </g>
 
       <!-- Center Bait -->
-      <rect x="88" y="88" width="63" height="63" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
-      <text x="120" y="112" fill="#854d0e" font-size="12" font-weight="800" text-anchor="middle">JACKPOT</text>
-      <text x="120" y="138" fill="#dc2626" font-size="20" font-weight="900" text-anchor="middle">5 🍒</text>
+      <rect x="86" y="86" width="60" height="60" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <text x="116" y="108" fill="#854d0e" font-size="11" font-weight="800" text-anchor="middle">JACKPOT</text>
+      <text x="116" y="132" fill="#dc2626" font-size="19" font-weight="900" text-anchor="middle">5 🍒</text>
 
-      <!-- Thorn -->
-      <g transform="translate(188, 105) scale(1.2)">
+      <g transform="translate(182, 102) scale(1.1)">
     <rect x="0" y="0" width="26" height="26" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.8"/>
     <line x1="7" y1="7" x2="19" y2="19" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
     <line x1="19" y1="7" x2="7" y2="19" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
   </g>
 
-      <!-- Greedy Path -->
-      <path d="M 37 37 L 37 120 L 120 120 L 120 202 L 202 202" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#arr-red)"/>
-      <text x="37" y="24" fill="#dc2626" font-size="13" font-weight="800" text-anchor="middle">Pass 1</text>
+      <path d="M 36 36 L 36 116 L 116 116 L 116 196 L 196 196" fill="none" stroke="#dc2626" stroke-width="4.5" marker-end="url(#arr-red)"/>
+      <text x="36" y="24" fill="#dc2626" font-size="12" font-weight="800" text-anchor="middle">Pass 1</text>
     </g>
 
-    <!-- Breakdown -->
-    <rect x="58" y="445" width="404" height="200" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
-    <text x="74" y="475" fill="#991b1b" font-size="17" font-weight="800">What happens in Greedy:</text>
-    <text x="74" y="504" fill="#1e293b" font-size="16">
-      <tspan x="74" dy="0">• <tspan font-weight="800" fill="#dc2626">Pass 1 (Forward):</tspan> Selfishly grabs the center</tspan>
-      <tspan x="74" dy="25">   jackpot (5 cherries) and clears it to 0.</tspan>
-      <tspan x="74" dy="28">• <tspan font-weight="800" fill="#dc2626">Pass 2 (Return):</tspan> Center is empty! Thorn blocks</tspan>
-      <tspan x="74" dy="25">   the top. Walker is starved of return cherries.</tspan>
-      <tspan x="74" dy="32" font-weight="900" fill="#dc2626" font-size="17">TOTAL: 5 + 0 = 5 🍒 (SUBOPTIMAL!)</tspan>
+    <!-- Breakdown: width 400, strictly max 36 chars per line -->
+    <rect x="60" y="445" width="400" height="210" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="76" y="474" fill="#991b1b" font-size="16" font-weight="800">What happens in Greedy:</text>
+    <text x="76" y="502" fill="#1e293b" font-size="15">
+      <tspan x="76" dy="0">• <tspan font-weight="800" fill="#dc2626">Pass 1:</tspan> Grabs center jackpot (5 🍒)</tspan>
+      <tspan x="76" dy="24">   and sets those cells to 0.</tspan>
+      <tspan x="76" dy="26">• <tspan font-weight="800" fill="#dc2626">Pass 2:</tspan> Center is empty! Thorn blocks</tspan>
+      <tspan x="76" dy="24">   top right. Gets 0 return cherries.</tspan>
+      <tspan x="76" dy="30" font-weight="900" fill="#dc2626" font-size="16">TOTAL: 5 + 0 = 5 🍒 (SUBOPTIMAL!)</tspan>
     </text>
   </g>
 
-  <!-- RIGHT: Simultaneous Dual DP -->
+  <!-- RIGHT: Simultaneous Dual DP (width 440, max 36 chars per line) -->
   <g filter="url(#shadow)">
-    <rect x="520" y="110" width="440" height="555" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" />
+    <rect x="520" y="110" width="440" height="565" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" />
     <rect x="520" y="110" width="440" height="50" rx="14" fill="#dcfce7" stroke="#4ade80" stroke-width="2" />
-    <text x="540" y="142" fill="#15803d" font-size="20" font-weight="800">Simultaneous DP (Optimal Teamwork)</text>
+    <text x="540" y="142" fill="#15803d" font-size="19" font-weight="800">Simultaneous DP (Teamwork)</text>
 
     <!-- 3x3 Grid -->
     <g transform="translate(548, 175)">
-      <rect x="0" y="0" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="82" y="0" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="164" y="0" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="0" y="0" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="80" y="0" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="160" y="0" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
 
-      <rect x="0" y="82" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="82" y="82" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="164" y="82" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="0" y="80" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="80" y="80" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="160" y="80" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
 
-      <rect x="0" y="164" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="82" y="164" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
-      <rect x="164" y="164" width="75" height="75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="0" y="160" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="80" y="160" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+      <rect x="160" y="160" width="72" height="72" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
 
-      <g transform="translate(108, 20) scale(1.2)">
+      <g transform="translate(104, 18) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -141,7 +139,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(190, 20) scale(1.2)">
+      <g transform="translate(184, 18) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -150,7 +148,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(20, 102) scale(1.2)">
+      <g transform="translate(18, 98) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -159,7 +157,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(20, 184) scale(1.2)">
+      <g transform="translate(18, 178) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -168,7 +166,7 @@
     <path d="M 17 6 Q 13 0 16 4" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
-      <g transform="translate(102, 184) scale(1.2)">
+      <g transform="translate(98, 178) scale(1.1)">
     <circle cx="8" cy="13" r="6" fill="#e11d48" />
     <circle cx="8" cy="11.5" r="2.2" fill="#fb7185" />
     <circle cx="17" cy="12" r="6" fill="#be123c" />
@@ -178,57 +176,57 @@
     <path d="M 16 4 Q 20 1 19 6" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/>
   </g>
 
-      <rect x="88" y="88" width="63" height="63" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
-      <text x="120" y="125" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">Bait (5)</text>
+      <rect x="86" y="86" width="60" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="116" y="122" fill="#64748b" font-size="13" font-weight="700" text-anchor="middle">Bait (5)</text>
 
-      <g transform="translate(188, 105) scale(1.2)">
+      <g transform="translate(182, 102) scale(1.1)">
     <rect x="0" y="0" width="26" height="26" rx="5" fill="#fee2e2" stroke="#ef4444" stroke-width="1.8"/>
     <line x1="7" y1="7" x2="19" y2="19" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
     <line x1="19" y1="7" x2="7" y2="19" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
   </g>
 
       <!-- Walker 1 (Blue) -->
-      <path d="M 37 25 L 120 25 L 202 25 L 202 202" fill="none" stroke="#2563eb" stroke-width="4.5" marker-end="url(#arr-blue)"/>
-      <text x="120" y="17" fill="#2563eb" font-size="13" font-weight="800" text-anchor="middle">Friend A (Top: 4 🍒)</text>
+      <path d="M 36 24 L 116 24 L 196 24 L 196 196" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arr-blue)"/>
+      <text x="116" y="16" fill="#2563eb" font-size="12" font-weight="800" text-anchor="middle">Friend A (Top: 4 🍒)</text>
 
       <!-- Walker 2 (Purple) -->
-      <path d="M 25 37 L 25 120 L 25 202 L 202 202" fill="none" stroke="#7c3aed" stroke-width="4.5" marker-end="url(#arr-purple)"/>
-      <text x="25" y="145" fill="#7c3aed" font-size="13" font-weight="800" text-anchor="middle" transform="rotate(-90 25 145)">Friend B (Bot: 4 🍒)</text>
+      <path d="M 24 36 L 24 116 L 24 196 L 196 196" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arr-purple)"/>
+      <text x="24" y="140" fill="#7c3aed" font-size="12" font-weight="800" text-anchor="middle" transform="rotate(-90 24 140)">Friend B (Bot: 4 🍒)</text>
     </g>
 
-    <!-- Breakdown -->
-    <rect x="538" y="445" width="404" height="200" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
-    <text x="554" y="475" fill="#15803d" font-size="17" font-weight="800">How Teamwork Wins:</text>
-    <text x="554" y="504" fill="#1e293b" font-size="16">
-      <tspan x="554" dy="0">• <tspan font-weight="800" fill="#2563eb">Friend A (Blue):</tspan> Sweeps Top route (4 cherries).</tspan>
-      <tspan x="554" dy="25">• <tspan font-weight="800" fill="#7c3aed">Friend B (Purple):</tspan> Sweeps Bottom route (4 cherries).</tspan>
-      <tspan x="554" dy="28">• They ignore the center bait completely!</tspan>
-      <tspan x="554" dy="25">• Both corridors are harvested simultaneously.</tspan>
-      <tspan x="554" dy="32" font-weight="900" fill="#15803d" font-size="17">TOTAL: 4 + 4 = 8 🍒 (OPTIMAL MAXIMUM!)</tspan>
+    <!-- Breakdown: width 400, strictly max 36 chars per line -->
+    <rect x="540" y="445" width="400" height="210" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="556" y="474" fill="#15803d" font-size="16" font-weight="800">How Teamwork Wins:</text>
+    <text x="556" y="502" fill="#1e293b" font-size="15">
+      <tspan x="556" dy="0">• <tspan font-weight="800" fill="#2563eb">Friend A:</tspan> Sweeps Top (4 cherries).</tspan>
+      <tspan x="556" dy="24">• <tspan font-weight="800" fill="#7c3aed">Friend B:</tspan> Sweeps Bot (4 cherries).</tspan>
+      <tspan x="556" dy="26">• They ignore center bait completely!</tspan>
+      <tspan x="556" dy="24">• Both paths harvested together.</tspan>
+      <tspan x="556" dy="30" font-weight="900" fill="#15803d" font-size="16">TOTAL: 4 + 4 = 8 🍒 (OPTIMAL!)</tspan>
     </text>
   </g>
 
-  <!-- BOTTOM: Real-World Storylines -->
-  <g transform="translate(40, 690)" filter="url(#shadow)">
-    <rect x="0" y="0" width="920" height="195" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
-    <text x="28" y="36" fill="#0f172a" font-size="19" font-weight="900">💼 Big Tech Real-World Interview Analogies</text>
+  <!-- BOTTOM: Real-World Storylines (width 430 each, max 38 chars per line) -->
+  <g transform="translate(40, 700)" filter="url(#shadow)">
+    <rect x="0" y="0" width="920" height="205" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <text x="28" y="34" fill="#0f172a" font-size="18" font-weight="900">💼 Big Tech Real-World Interview Analogies</text>
 
-    <!-- Uber -->
-    <rect x="28" y="55" width="430" height="115" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
-    <text x="44" y="85" fill="#1e40af" font-size="17" font-weight="800">🚗 Uber: Round-Trip Driver Dispatch</text>
-    <text x="44" y="114" fill="#1e293b" font-size="15">
-      <tspan x="44" dy="0">Morning ride to downtown + evening return ride to suburbs.</tspan>
-      <tspan x="44" dy="24">A greedy outbound trip leaves the vehicle completely stranded</tspan>
-      <tspan x="44" dy="24">with zero return passengers!</tspan>
+    <!-- Uber (width 430, x: 28) -->
+    <rect x="28" y="52" width="430" height="130" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+    <text x="44" y="80" fill="#1e40af" font-size="16" font-weight="800">🚗 Uber: Round-Trip Driver Dispatch</text>
+    <text x="44" y="106" fill="#1e293b" font-size="14">
+      <tspan x="44" dy="0">Morning ride downtown + evening commute.</tspan>
+      <tspan x="44" dy="22">A greedy outbound trip starves the driver,</tspan>
+      <tspan x="44" dy="22">leaving an empty car on the return leg!</tspan>
     </text>
 
-    <!-- Meta -->
-    <rect x="475" y="55" width="430" height="115" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
-    <text x="491" y="85" fill="#6d28d9" font-size="17" font-weight="800">🏢 Meta: Dual Web Crawler Deduplication</text>
-    <text x="491" y="114" fill="#1e293b" font-size="15">
-      <tspan x="491" dy="0">Two scraper bots crawl a dependency DAG simultaneously.</tspan>
-      <tspan x="491" dy="24">Coordinated crawling ensures unique pages are indexed</tspan>
-      <tspan x="491" dy="24">without wasting bandwidth on duplicate URLs!</tspan>
+    <!-- Meta (width 430, x: 475) -->
+    <rect x="475" y="52" width="430" height="130" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.8"/>
+    <text x="491" y="80" fill="#6d28d9" font-size="16" font-weight="800">🏢 Meta: Dual Web Crawler Indexing</text>
+    <text x="491" y="106" fill="#1e293b" font-size="14">
+      <tspan x="491" dy="0">Two crawlers crawl a graph simultaneously.</tspan>
+      <tspan x="491" dy="22">Coordinated crawling indexes unique pages</tspan>
+      <tspan x="491" dy="22">without downloading duplicate URLs!</tspan>
     </text>
   </g>
 </svg>
