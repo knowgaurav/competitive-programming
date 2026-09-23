@@ -7,7 +7,7 @@
 
 ## 1. The Core Mental Leap (Path Inversion & 4D $\to$ 3D Reduction)
 
-![Diagram 1: Core Mental Leap & State Space Reduction](./diagram1_core_mental_leap.svg)
+![Diagram 1: Core Mental Leap & State Space Reduction](./assets/diagram1_core_mental_leap.svg)
 
 ### 📌 Core Intuitions
 1. **Time-Inversion Symmetry**:
@@ -26,7 +26,7 @@
 
 ## 2. DP Transitions: 4 Joint Moves & Guard Sentinels
 
-![Diagram 2: DP Transitions & 4 Joint Moves](./diagram2_dp_transitions.svg)
+![Diagram 2: DP Transitions & 4 Joint Moves](./assets/diagram2_dp_transitions.svg)
 
 ### ⚡ 4 Simultaneous Branches
 At each state `(r1, c1, r2)`:
@@ -53,7 +53,7 @@ if (r1 >= N || c1 >= M || r2 >= N || c2 < 0 || c2 >= M ||
 
 ## 3. Why Greedy 2-Pass Fails & Interview Cheat Sheet
 
-![Diagram 3: Why Greedy Fails & FAANG Interview Cheat Sheet](./diagram3_why_greedy_fails.svg)
+![Diagram 3: Why Greedy Fails & FAANG Interview Cheat Sheet](./assets/diagram3_why_greedy_fails.svg)
 
 ### ❌ The Greedy 2-Pass Trap
 ```
