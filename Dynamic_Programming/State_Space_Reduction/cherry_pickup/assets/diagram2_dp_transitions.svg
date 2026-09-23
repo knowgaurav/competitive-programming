@@ -1,109 +1,184 @@
-<!-- Generated Diagram 2: DP Transitions -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 880" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<!-- Diagram 2: Moves & Scoring Rules -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 830" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
-    <filter id="shadow2" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
     </filter>
-    <marker id="arr2-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#2563eb" /></marker>
-    <marker id="arr2-teal" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0d9488" /></marker>
-    <marker id="arr2-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0284c7" /></marker>
-    <marker id="arr2-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#16a34a" /></marker>
-    <marker id="arr2-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d97706" /></marker>
   </defs>
 
-  <rect x="15" y="15" width="910" height="850" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow2)" />
+  <rect x="15" y="15" width="930" height="800" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)" />
 
   <!-- Header -->
-  <rect x="40" y="36" width="240" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
-  <text x="160" y="61" fill="#5b21b6" font-size="15" font-weight="700" text-anchor="middle">⚡ RECURSIVE TRANSITIONS</text>
-  <text x="295" y="62" fill="#0f172a" font-size="22" font-weight="800">DP Transitions: 4 Joint Moves &amp; Sentinels</text>
-  <line x1="40" y1="92" x2="900" y2="92" stroke="#e2e8f0" stroke-width="1.5" />
+  <rect x="40" y="35" width="230" height="38" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
+  <text x="155" y="60" fill="#6d28d9" font-size="15" font-weight="700" text-anchor="middle">🎯 DP CHOICES &amp; SCORING</text>
+  <text x="290" y="61" fill="#0f172a" font-size="22" font-weight="800">4 Simultaneous Moves &amp; The Cherry Rule</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- Guards Alert Box (Prominent & Red) -->
-  <g filter="url(#shadow2)">
-    <rect x="40" y="108" width="860" height="95" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-    <text x="60" y="136" fill="#991b1b" font-size="17" font-weight="800">🛑 GUARDS &amp; SENTINELS: Return -10⁹ (Negative Infinity)</text>
-    <text x="60" y="162" fill="#0f172a" font-size="15" font-weight="500">• Trigger: Out-of-bounds OR grid[r1][c1] == -1 (thorn) OR grid[r2][c2] == -1</text>
-    <text x="60" y="186" fill="#b91c1c" font-size="15" font-weight="700">• FATAL TRAP: Never use -1! 1 + (-1) = 0 mistakes deadly thorns for valid 0-cherry routes!</text>
+  <!-- SECTION 1: The 4 Combined Movements -->
+  <g transform="translate(40, 105)">
+    <text x="0" y="20" fill="#0f172a" font-size="16" font-weight="800">Step 1: At each second, both friends make a choice [Down or Right]</text>
+    <text x="0" y="42" fill="#64748b" font-size="13">Friend A has 2 choices, Friend B has 2 choices → Exactly 2 × 2 = 4 combinations total:</text>
+
+    <!-- 4 Choice Cards -->
+    <g transform="translate(0, 60)">
+      <!-- Choice 1 -->
+      <rect x="0" y="0" width="205" height="95" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" filter="url(#shadow)"/>
+      <rect x="10" y="10" width="30" height="24" rx="4" fill="#2563eb"/>
+      <text x="25" y="27" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">#1</text>
+      <text x="50" y="27" fill="#1e40af" font-size="14" font-weight="800">Down + Down</text>
+      <text x="12" y="55" fill="#334155" font-size="12">Friend A goes ⬇️ Down</text>
+      <text x="12" y="75" fill="#334155" font-size="12">Friend B goes ⬇️ Down</text>
+
+      <!-- Choice 2 -->
+      <rect x="225" y="0" width="205" height="95" rx="10" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" filter="url(#shadow)"/>
+      <rect x="235" y="10" width="30" height="24" rx="4" fill="#7c3aed"/>
+      <text x="250" y="27" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">#2</text>
+      <text x="275" y="27" fill="#6d28d9" font-size="14" font-weight="800">Down + Right</text>
+      <text x="237" y="55" fill="#334155" font-size="12">Friend A goes ⬇️ Down</text>
+      <text x="237" y="75" fill="#334155" font-size="12">Friend B goes ➡️ Right</text>
+
+      <!-- Choice 3 -->
+      <rect x="450" y="0" width="205" height="95" rx="10" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5" filter="url(#shadow)"/>
+      <rect x="460" y="10" width="30" height="24" rx="4" fill="#0d9488"/>
+      <text x="475" y="27" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">#3</text>
+      <text x="500" y="27" fill="#0f766e" font-size="14" font-weight="800">Right + Down</text>
+      <text x="462" y="55" fill="#334155" font-size="12">Friend A goes ➡️ Right</text>
+      <text x="462" y="75" fill="#334155" font-size="12">Friend B goes ⬇️ Down</text>
+
+      <!-- Choice 4 -->
+      <rect x="675" y="0" width="205" height="95" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" filter="url(#shadow)"/>
+      <rect x="685" y="10" width="30" height="24" rx="4" fill="#059669"/>
+      <text x="700" y="27" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">#4</text>
+      <text x="725" y="27" fill="#047857" font-size="14" font-weight="800">Right + Right</text>
+      <text x="687" y="55" fill="#334155" font-size="12">Friend A goes ➡️ Right</text>
+      <text x="687" y="75" fill="#334155" font-size="12">Friend B goes ➡️ Right</text>
+    </g>
+
+    <!-- Formula Bar -->
+    <rect x="0" y="170" width="880" height="45" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+    <text x="440" y="198" fill="#92400e" font-size="15" font-weight="800" text-anchor="middle">best_next = max( Branch 1, Branch 2, Branch 3, Branch 4 )</text>
   </g>
 
-  <!-- Current State Box -->
-  <g filter="url(#shadow2)">
-    <rect x="250" y="222" width="440" height="85" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5" />
-    <text x="470" y="252" fill="#5b21b6" font-size="18" font-weight="800" text-anchor="middle">Current State: dp(r1, c1, r2)</text>
-    <text x="470" y="278" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">c2 = r1 + c1 - r2  |  cherries = (r1==r2 ? g1 : g1+g2)</text>
+  <!-- SECTION 2: The Cherry Sharing Rule (Visual Side-by-Side) -->
+  <g transform="translate(40, 340)">
+    <text x="0" y="20" fill="#0f172a" font-size="16" font-weight="800">Step 2: How many cherries do we collect at the current step?</text>
+
+    <!-- Case A: Separate Cells -->
+    <g transform="translate(0, 40)" filter="url(#shadow)">
+      <rect x="0" y="0" width="425" height="220" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+      <rect x="0" y="0" width="425" height="40" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="16" y="26" fill="#15803d" font-size="15" font-weight="800">CASE 1: Friends on Different Cells (r1 ≠ r2)</text>
+
+      <!-- Mini Grid -->
+      <g transform="translate(25, 60)">
+        <rect x="0" y="0" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="65" y="0" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="0" y="65" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="65" y="65" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+        <!-- Walker A on (0,1) -->
+        <g transform="translate(80, 15) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+        <g transform="translate(65, 0)">
+    <circle cx="14" cy="14" r="13" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#2563eb" font-size="14" font-weight="800" text-anchor="middle">A</text>
   </g>
 
-  <!-- 4 Transition Arrows -->
-  <path d="M 320 307 L 145 368" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr2-blue)" stroke-linecap="round" />
-  <path d="M 420 307 L 360 368" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr2-teal)" stroke-linecap="round" />
-  <path d="M 520 307 L 580 368" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr2-cyan)" stroke-linecap="round" />
-  <path d="M 620 307 L 795 368" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr2-green)" stroke-linecap="round" />
+        <!-- Walker B on (1,0) -->
+        <g transform="translate(15, 80) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+        <g transform="translate(0, 65)">
+    <circle cx="14" cy="14" r="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#7c3aed" font-size="14" font-weight="800" text-anchor="middle">B</text>
+  </g>
+      </g>
 
-  <!-- 4 Joint Branch Cards -->
-  <!-- Branch 1 -->
-  <g filter="url(#shadow2)">
-    <rect x="40" y="375" width="205" height="155" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
-    <rect x="40" y="375" width="205" height="38" rx="10" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
-    <text x="142" y="400" fill="#1e40af" font-size="16" font-weight="700" text-anchor="middle">1. Down, Down</text>
-    <text x="55" y="440" fill="#0f172a" font-size="14" font-weight="600">• W1: Down (+1, 0)</text>
-    <text x="55" y="465" fill="#0f172a" font-size="14" font-weight="600">• W2: Down (+1, 0)</text>
-    <rect x="48" y="485" width="189" height="34" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1" />
-    <text x="142" y="507" fill="#1e40af" font-size="13" font-weight="700" text-anchor="middle">helper(r1+1, c1, r2+1)</text>
+      <!-- Explanation -->
+      <g transform="translate(160, 65)">
+        <text x="0" y="20" fill="#15803d" font-size="14" font-weight="800">🎉 Both Pick Their Cherries!</text>
+        <text x="0" y="45" fill="#334155" font-size="13">Friend A picks: grid[r1][c1]</text>
+        <text x="0" y="68" fill="#334155" font-size="13">Friend B picks: grid[r2][c2]</text>
+        <rect x="0" y="85" width="245" height="35" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+        <text x="122" y="108" fill="#166534" font-size="13" font-weight="800" text-anchor="middle">cherries = grid[r1][c1] + grid[r2][c2]</text>
+        <text x="0" y="142" fill="#15803d" font-size="13" font-weight="700">Total: 1 + 1 = 2 Cherries 🍒🍒</text>
+      </g>
+    </g>
+
+    <!-- Case B: Same Cell Collision -->
+    <g transform="translate(455, 40)" filter="url(#shadow)">
+      <rect x="0" y="0" width="425" height="220" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="0" y="0" width="425" height="40" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <text x="16" y="26" fill="#b45309" font-size="15" font-weight="800">CASE 2: Collision on Same Cell (r1 == r2)</text>
+
+      <!-- Mini Grid -->
+      <g transform="translate(25, 60)">
+        <rect x="0" y="0" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="65" y="0" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="0" y="65" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="65" y="65" width="55" height="55" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+        <!-- Both on (1,1) -->
+        <g transform="translate(80, 80) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+        <g transform="translate(65, 65)">
+    <circle cx="14" cy="14" r="13" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#2563eb" font-size="14" font-weight="800" text-anchor="middle">A</text>
+  </g>
+        <g transform="translate(85, 65)">
+    <circle cx="14" cy="14" r="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#7c3aed" font-size="14" font-weight="800" text-anchor="middle">B</text>
+  </g>
+      </g>
+
+      <!-- Explanation -->
+      <g transform="translate(160, 65)">
+        <text x="0" y="20" fill="#b45309" font-size="14" font-weight="800">⚠️ Only ONE Cherry Exists!</text>
+        <text x="0" y="45" fill="#334155" font-size="13">You cannot double-eat the</text>
+        <text x="0" y="65" fill="#334155" font-size="13">same cherry from the ground!</text>
+        <rect x="0" y="85" width="245" height="35" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="122" y="108" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">cherries = grid[r1][c1]</text>
+        <text x="0" y="142" fill="#b45309" font-size="13" font-weight="700">Total: Only 1 Cherry 🍒</text>
+      </g>
+    </g>
   </g>
 
-  <!-- Branch 2 -->
-  <g filter="url(#shadow2)">
-    <rect x="258" y="375" width="205" height="155" rx="10" fill="#f8fafc" stroke="#0d9488" stroke-width="2" />
-    <rect x="258" y="375" width="205" height="38" rx="10" fill="#ccfbf1" stroke="#0d9488" stroke-width="2" />
-    <text x="360" y="400" fill="#115e59" font-size="16" font-weight="700" text-anchor="middle">2. Down, Right</text>
-    <text x="273" y="440" fill="#0f172a" font-size="14" font-weight="600">• W1: Down (+1, 0)</text>
-    <text x="273" y="465" fill="#0f172a" font-size="14" font-weight="600">• W2: Right (0, +1)</text>
-    <rect x="266" y="485" width="189" height="34" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1" />
-    <text x="360" y="507" fill="#115e59" font-size="13" font-weight="700" text-anchor="middle">helper(r1+1, c1, r2)</text>
-  </g>
+  <!-- SECTION 3: The Thorn / Out of Bounds Trap (-10^9 vs -1) -->
+  <g transform="translate(40, 640)" filter="url(#shadow)">
+    <rect x="0" y="0" width="880" height="145" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2" />
+    <rect x="20" y="16" width="230" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="135" y="36" fill="#991b1b" font-size="13" font-weight="800" text-anchor="middle">🛑 CRITICAL CODING TRAP</text>
+    <text x="270" y="37" fill="#0f172a" font-size="17" font-weight="800">Why the Obstacle Sentinel MUST be -10⁹ (Never -1)</text>
 
-  <!-- Branch 3 -->
-  <g filter="url(#shadow2)">
-    <rect x="476" y="375" width="205" height="155" rx="10" fill="#f8fafc" stroke="#0284c7" stroke-width="2" />
-    <rect x="476" y="375" width="205" height="38" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
-    <text x="578" y="400" fill="#0369a1" font-size="16" font-weight="700" text-anchor="middle">3. Right, Down</text>
-    <text x="491" y="440" fill="#0f172a" font-size="14" font-weight="600">• W1: Right (0, +1)</text>
-    <text x="491" y="465" fill="#0f172a" font-size="14" font-weight="600">• W2: Down (+1, 0)</text>
-    <rect x="484" y="485" width="189" height="34" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1" />
-    <text x="578" y="507" fill="#0369a1" font-size="13" font-weight="700" text-anchor="middle">helper(r1, c1+1, r2+1)</text>
-  </g>
+    <!-- Side-by-side Bad vs Good -->
+    <rect x="20" y="60" width="410" height="70" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="32" y="82" fill="#dc2626" font-size="13" font-weight="800">❌ If you return -1 for thorns:</text>
+    <text x="32" y="102" fill="#334155" font-size="12">Cherry (+1) + Thorn (-1) = 0 cherries!</text>
+    <text x="32" y="118" fill="#dc2626" font-size="11" font-weight="700">DP mistakes a lethal dead-end for a valid path yielding 0!</text>
 
-  <!-- Branch 4 -->
-  <g filter="url(#shadow2)">
-    <rect x="695" y="375" width="205" height="155" rx="10" fill="#f8fafc" stroke="#16a34a" stroke-width="2" />
-    <rect x="695" y="375" width="205" height="38" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-    <text x="797" y="400" fill="#15803d" font-size="16" font-weight="700" text-anchor="middle">4. Right, Right</text>
-    <text x="710" y="440" fill="#0f172a" font-size="14" font-weight="600">• W1: Right (0, +1)</text>
-    <text x="710" y="465" fill="#0f172a" font-size="14" font-weight="600">• W2: Right (0, +1)</text>
-    <rect x="703" y="485" width="189" height="34" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1" />
-    <text x="797" y="507" fill="#15803d" font-size="13" font-weight="700" text-anchor="middle">helper(r1, c1+1, r2)</text>
-  </g>
-
-  <!-- Arrows from Branches to Max -->
-  <path d="M 142 530 L 360 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
-  <path d="M 360 530 L 420 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
-  <path d="M 578 530 L 520 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
-  <path d="M 797 530 L 580 600" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr2-amber)" />
-
-  <!-- Aggregation Box (WIDE, NO OVERFLOW) -->
-  <g filter="url(#shadow2)">
-    <rect x="160" y="605" width="620" height="75" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
-    <text x="470" y="636" fill="#92400e" font-size="18" font-weight="800" text-anchor="middle">best_next = max( Branch 1, Branch 2, Branch 3, Branch 4 )</text>
-    <text x="470" y="662" fill="#713f12" font-size="14" font-weight="600" text-anchor="middle">(D, D)  •  (D, R)  •  (R, D)  •  (R, R)</text>
-  </g>
-
-  <!-- Bottom Synthesis Box -->
-  <g filter="url(#shadow2)">
-    <rect x="40" y="705" width="860" height="140" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
-    <text x="65" y="738" fill="#1e40af" font-size="17" font-weight="700">⚡ Result Formulation &amp; Termination Conditions:</text>
-    <text x="65" y="768" fill="#0f172a" font-size="16" font-weight="600">• Memoized Return: <tspan fill="#7c3aed">dp[r1][c1][r2] = cherries + best_next</tspan></text>
-    <text x="65" y="796" fill="#0f172a" font-size="15">• Base Case: When (r1 == N-1 &amp;&amp; c1 == M-1), return grid[r1][c1] (Goal reached)</text>
-    <text x="65" y="822" fill="#0f172a" font-size="15">• Final Clamping: <tspan font-weight="700">max(0, helper(0, 0, 0))</tspan> ensures unreachable grids return 0 instead of -10⁹</text>
+    <rect x="450" y="60" width="410" height="70" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="462" y="82" fill="#15803d" font-size="13" font-weight="800">✅ If you return -10⁹ (Negative Infinity):</text>
+    <text x="462" y="102" fill="#334155" font-size="12">Cherry (+1) + (-10⁹) = -999,999,999</text>
+    <text x="462" y="118" fill="#15803d" font-size="11" font-weight="700">max() instantly incinerates invalid paths. DP stays safe!</text>
   </g>
 </svg>

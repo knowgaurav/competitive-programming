@@ -1,144 +1,154 @@
-<!-- Generated Diagram 4: Wavefront Stepping -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 900" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<!-- Diagram 4: Wavefront Clock & 4D to 3D Reduction -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 830" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
-    <filter id="shadow4" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
     </filter>
   </defs>
 
-  <rect x="15" y="15" width="910" height="870" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow4)" />
+  <rect x="15" y="15" width="930" height="800" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)" />
 
   <!-- Header -->
-  <rect x="40" y="36" width="260" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-  <text x="170" y="61" fill="#92400e" font-size="15" font-weight="700" text-anchor="middle">⚡ GRID WAVEFRONT ANIMATION</text>
-  <text x="320" y="62" fill="#0f172a" font-size="22" font-weight="800">Wavefront Diagonal Stepping &amp; Space Reduction</text>
-  <line x1="40" y1="92" x2="900" y2="92" stroke="#e2e8f0" stroke-width="1.5" />
+  <rect x="40" y="35" width="230" height="38" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+  <text x="155" y="60" fill="#b45309" font-size="15" font-weight="700" text-anchor="middle">⏱️ THE DIAGONAL CLOCK</text>
+  <text x="290" y="61" fill="#0f172a" font-size="22" font-weight="800">Why 4 Coordinates Collapse into 3 (c₂ = r₁ + c₁ - r₂)</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- Left: 4x4 Grid with Large 72x72 Cells -->
-  <g filter="url(#shadow4)">
-    <rect x="40" y="110" width="415" height="545" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
-    <rect x="40" y="110" width="415" height="42" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
-    <text x="56" y="137" fill="#0f172a" font-size="17" font-weight="800">4×4 Grid: Snapshot at Clock Step k = 3</text>
+  <!-- LEFT: The 4x4 Grid with Diagonal Time Stripes -->
+  <g transform="translate(40, 110)" filter="url(#shadow)">
+    <rect x="0" y="0" width="415" height="480" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="0" y="0" width="415" height="42" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="16" y="27" fill="#0f172a" font-size="15" font-weight="800">Each Diagonal = 1 Clock Tick (Step k)</text>
 
-    <!-- Row 0 -->
-    <rect x="65" y="175" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="102" y="208" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(0,0)</text>
-    <text x="102" y="230" fill="#94a3b8" font-size="13" text-anchor="middle">k=0</text>
+    <!-- Grid 4x4 with diagonal colored stripes -->
+    <g transform="translate(35, 60)">
+      <!-- Row 0 -->
+      <rect x="0" y="0" width="75" height="75" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <text x="37" y="42" fill="#b45309" font-size="14" font-weight="800" text-anchor="middle">k = 0</text>
 
-    <rect x="150" y="175" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="187" y="208" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(0,1)</text>
-    <text x="187" y="230" fill="#94a3b8" font-size="13" text-anchor="middle">k=1</text>
+      <rect x="85" y="0" width="75" height="75" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+      <text x="122" y="42" fill="#0284c7" font-size="14" font-weight="800" text-anchor="middle">k = 1</text>
 
-    <rect x="235" y="175" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="272" y="208" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(0,2)</text>
-    <text x="272" y="230" fill="#94a3b8" font-size="13" text-anchor="middle">k=2</text>
+      <rect x="170" y="0" width="75" height="75" fill="#ede9fe" stroke="#a855f7" stroke-width="2"/>
+      <text x="207" y="42" fill="#7e22ce" font-size="14" font-weight="800" text-anchor="middle">k = 2</text>
 
-    <rect x="320" y="175" width="75" height="75" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-    <text x="357" y="208" fill="#92400e" font-size="14" font-weight="700" text-anchor="middle">(0,3)</text>
-    <text x="357" y="230" fill="#d97706" font-size="13" font-weight="700" text-anchor="middle">k=3</text>
+      <rect x="255" y="0" width="75" height="75" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="292" y="42" fill="#15803d" font-size="14" font-weight="800" text-anchor="middle">k = 3</text>
 
-    <!-- Row 1 -->
-    <rect x="65" y="260" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="102" y="293" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(1,0)</text>
-    <text x="102" y="315" fill="#94a3b8" font-size="13" text-anchor="middle">k=1</text>
+      <!-- Row 1 -->
+      <rect x="0" y="85" width="75" height="75" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>
+      <text x="37" y="127" fill="#0284c7" font-size="14" font-weight="800" text-anchor="middle">k = 1</text>
 
-    <rect x="150" y="260" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="187" y="293" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(1,1)</text>
-    <text x="187" y="315" fill="#94a3b8" font-size="13" text-anchor="middle">k=2</text>
+      <rect x="85" y="85" width="75" height="75" fill="#ede9fe" stroke="#a855f7" stroke-width="2"/>
+      <text x="122" y="127" fill="#7e22ce" font-size="14" font-weight="800" text-anchor="middle">k = 2</text>
 
-    <!-- W1 on (1,2) -->
-    <rect x="235" y="260" width="75" height="75" rx="8" fill="#dbe4ff" stroke="#2563eb" stroke-width="3" />
-    <text x="272" y="293" fill="#1e40af" font-size="15" font-weight="800" text-anchor="middle">W1</text>
-    <text x="272" y="315" fill="#1e40af" font-size="13" font-weight="700" text-anchor="middle">(1,2) k=3</text>
+      <rect x="170" y="85" width="75" height="75" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="207" y="127" fill="#15803d" font-size="14" font-weight="800" text-anchor="middle">k = 3</text>
 
-    <rect x="320" y="260" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="357" y="293" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(1,3)</text>
-    <text x="357" y="315" fill="#94a3b8" font-size="13" text-anchor="middle">k=4</text>
+      <rect x="255" y="85" width="75" height="75" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+      <text x="292" y="127" fill="#c2410c" font-size="14" font-weight="800" text-anchor="middle">k = 4</text>
 
-    <!-- Row 2 -->
-    <rect x="65" y="345" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="102" y="378" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(2,0)</text>
-    <text x="102" y="400" fill="#94a3b8" font-size="13" text-anchor="middle">k=2</text>
+      <!-- Row 2 -->
+      <rect x="0" y="170" width="75" height="75" fill="#ede9fe" stroke="#a855f7" stroke-width="2"/>
+      <text x="37" y="212" fill="#7e22ce" font-size="14" font-weight="800" text-anchor="middle">k = 2</text>
 
-    <!-- W2 on (2,1) -->
-    <rect x="150" y="345" width="75" height="75" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="3" />
-    <text x="187" y="378" fill="#5b21b6" font-size="15" font-weight="800" text-anchor="middle">W2</text>
-    <text x="187" y="400" fill="#5b21b6" font-size="13" font-weight="700" text-anchor="middle">(2,1) k=3</text>
+      <rect x="85" y="170" width="75" height="75" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="122" y="212" fill="#15803d" font-size="14" font-weight="800" text-anchor="middle">k = 3</text>
 
-    <rect x="235" y="345" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="272" y="378" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(2,2)</text>
-    <text x="272" y="400" fill="#94a3b8" font-size="13" text-anchor="middle">k=4</text>
+      <rect x="170" y="170" width="75" height="75" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+      <text x="207" y="212" fill="#c2410c" font-size="14" font-weight="800" text-anchor="middle">k = 4</text>
 
-    <rect x="320" y="345" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="357" y="378" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(2,3)</text>
-    <text x="357" y="400" fill="#94a3b8" font-size="13" text-anchor="middle">k=5</text>
+      <rect x="255" y="170" width="75" height="75" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+      <text x="292" y="212" fill="#b91c1c" font-size="14" font-weight="800" text-anchor="middle">k = 5</text>
 
-    <!-- Row 3 -->
-    <rect x="65" y="430" width="75" height="75" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
-    <text x="102" y="463" fill="#92400e" font-size="14" font-weight="700" text-anchor="middle">(3,0)</text>
-    <text x="102" y="485" fill="#d97706" font-size="13" font-weight="700" text-anchor="middle">k=3</text>
+      <!-- Row 3 -->
+      <rect x="0" y="255" width="75" height="75" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+      <text x="37" y="297" fill="#15803d" font-size="14" font-weight="800" text-anchor="middle">k = 3</text>
 
-    <rect x="150" y="430" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="187" y="463" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(3,1)</text>
-    <text x="187" y="485" fill="#94a3b8" font-size="13" text-anchor="middle">k=4</text>
+      <rect x="85" y="255" width="75" height="75" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+      <text x="122" y="297" fill="#c2410c" font-size="14" font-weight="800" text-anchor="middle">k = 4</text>
 
-    <rect x="235" y="430" width="75" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="272" y="463" fill="#64748b" font-size="14" font-weight="700" text-anchor="middle">(3,2)</text>
-    <text x="272" y="485" fill="#94a3b8" font-size="13" text-anchor="middle">k=5</text>
+      <rect x="170" y="255" width="75" height="75" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+      <text x="207" y="297" fill="#b91c1c" font-size="14" font-weight="800" text-anchor="middle">k = 5</text>
 
-    <rect x="320" y="430" width="75" height="75" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
-    <text x="357" y="463" fill="#15803d" font-size="15" font-weight="800" text-anchor="middle">(3,3)</text>
-    <text x="357" y="485" fill="#15803d" font-size="13" font-weight="700" text-anchor="middle">Target</text>
+      <rect x="255" y="255" width="75" height="75" fill="#fef3c7" stroke="#eab308" stroke-width="3"/>
+      <text x="292" y="297" fill="#854d0e" font-size="14" font-weight="800" text-anchor="middle">k = 6 🏁</text>
 
-    <!-- Wavefront Diagonal k=3 Line -->
-    <line x1="375" y1="160" x2="55" y2="480" stroke="#d97706" stroke-width="3.5" stroke-dasharray="8,6" />
-    <rect x="155" y="525" width="230" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
-    <text x="270" y="546" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">⚡ Diagonal Wavefront k = 3</text>
+      <!-- Walkers on diagonal k=2 -->
+      <g transform="translate(175, 5)">
+    <circle cx="14" cy="14" r="13" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#2563eb" font-size="14" font-weight="800" text-anchor="middle">A</text>
+  </g>
+      <g transform="translate(5, 175)">
+    <circle cx="14" cy="14" r="13" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#7c3aed" font-size="14" font-weight="800" text-anchor="middle">B</text>
+  </g>
+    </g>
 
-    <!-- Legend -->
-    <rect x="60" y="575" width="375" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="75" y="600" fill="#1e40af" font-size="13" font-weight="700">• W1 at (1,2) [Blue]   → 1 + 2 = 3</text>
-    <text x="75" y="624" fill="#5b21b6" font-size="13" font-weight="700">• W2 at (2,1) [Purple] → 2 + 1 = 3</text>
+    <!-- Subtext -->
+    <rect x="20" y="420" width="375" height="45" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="207" y="448" fill="#6d28d9" font-size="13" font-weight="700" text-anchor="middle">Both Walkers are on Diagonal k = 2!</text>
   </g>
 
-  <!-- Right: 3 Spacious Invariant Cards -->
-  <g filter="url(#shadow4)">
-    <rect x="485" y="110" width="415" height="545" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
-    <rect x="485" y="110" width="415" height="42" rx="12" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
-    <text x="501" y="137" fill="#1e40af" font-size="17" font-weight="800">Wavefront Principles &amp; Space Reduction</text>
+  <!-- RIGHT: The "Aha!" Math Made Simple -->
+  <g transform="translate(485, 110)">
+    <!-- Card 1: The Intuition -->
+    <g filter="url(#shadow)">
+      <rect x="0" y="0" width="435" height="150" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+      <text x="20" y="30" fill="#1e40af" font-size="15" font-weight="800">1. The Step Physics</text>
+      <text x="20" y="58" fill="#334155" font-size="13">
+        <tspan x="20" dy="0">• Moving [Right] increases Column by +1.</tspan>
+        <tspan x="20" dy="22">• Moving [Down] increases Row by +1.</tspan>
+        <tspan x="20" dy="22" font-weight="700" fill="#1e40af">• In ALL cases, Row + Col increases by exactly 1!</tspan>
+        <tspan x="20" dy="22">After step k: <tspan font-weight="800">Row + Col = k</tspan> always holds true.</tspan>
+      </text>
+    </g>
 
-    <!-- Card A: Invariant -->
-    <rect x="505" y="170" width="375" height="140" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
-    <text x="525" y="198" fill="#92400e" font-size="16" font-weight="800">1. The Wavefront Invariant</text>
-    <text x="525" y="226" fill="#0f172a" font-size="15">• Both take 1 step per clock tick k</text>
-    <text x="525" y="250" fill="#0f172a" font-size="15">• Manhattan Distance = <tspan font-weight="700">r + c = k</tspan></text>
-    <text x="525" y="276" fill="#7c3aed" font-size="15" font-weight="700">  → r1 + c1 = r2 + c2 = k</text>
-    <text x="525" y="298" fill="#0f172a" font-size="14">• Derives <tspan font-weight="700" fill="#2563eb">c2 = r1 + c1 - r2</tspan> without tracking c2</text>
+    <!-- Card 2: The Middle School Algebra -->
+    <g transform="translate(0, 168)" filter="url(#shadow)">
+      <rect x="0" y="0" width="435" height="155" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+      <text x="20" y="30" fill="#92400e" font-size="15" font-weight="800">2. The 5-Second Math Proof</text>
+      <text x="20" y="56" fill="#334155" font-size="13">Since both friends take the exact same number of steps:</text>
 
-    <!-- Card B: Space Optimization -->
-    <rect x="505" y="325" width="375" height="155" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
-    <text x="525" y="353" fill="#15803d" font-size="16" font-weight="800">2. Space Optimization: O(N³) → O(N²)</text>
-    <text x="525" y="380" fill="#0f172a" font-size="15">• States at step k depend</text>
-    <text x="525" y="402" fill="#0f172a" font-size="15">  <tspan font-weight="700">strictly on step k - 1</tspan> (previous diagonal)</text>
-    <text x="525" y="428" fill="#0f172a" font-size="15">• No need for 3D table <tspan font-weight="600">dp[k][r1][r2]</tspan></text>
-    <text x="525" y="454" fill="#15803d" font-size="15" font-weight="700">• Roll a 2D array dp[r1][r2] → O(N²) space!</text>
+      <!-- Math equation block -->
+      <rect x="20" y="70" width="395" height="42" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+      <text x="217" y="97" fill="#b45309" font-size="16" font-weight="800" text-anchor="middle">r₁ + c₁ = k   and   r₂ + c₂ = k</text>
 
-    <!-- Card C: Boundary Conditions -->
-    <rect x="505" y="495" width="375" height="140" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
-    <text x="525" y="522" fill="#1e40af" font-size="16" font-weight="800">3. Boundary Collision Rules</text>
-    <text x="525" y="550" fill="#0f172a" font-size="15">• <tspan font-weight="700">k = 0:</tspan> Both at (0,0) (Collision → pick 1 cherry)</text>
-    <text x="525" y="574" fill="#0f172a" font-size="15">• <tspan font-weight="700">k = 2N - 2:</tspan> Both reach (N-1, N-1) target</text>
-    <text x="525" y="598" fill="#0f172a" font-size="15">• Collision happens iff <tspan font-weight="700" fill="#2563eb">r1 == r2</tspan> (forces c1 == c2)</text>
+      <text x="20" y="132" fill="#334155" font-size="13">Set them equal: r₁ + c₁ = r₂ + c₂   ⟹</text>
+      <rect x="270" y="117" width="145" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="342" y="136" fill="#78350f" font-size="14" font-weight="900" text-anchor="middle">c₂ = r₁ + c₁ - r₂</text>
+    </g>
+
+    <!-- Card 3: The Massive Payoff -->
+    <g transform="translate(0, 340)" filter="url(#shadow)">
+      <rect x="0" y="0" width="435" height="135" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+      <text x="20" y="28" fill="#15803d" font-size="15" font-weight="800">3. The Interview Payoff</text>
+      <text x="20" y="52" fill="#334155" font-size="13">
+        <tspan x="20" dy="0">• c₂ is <tspan font-weight="800">NOT an independent coordinate</tspan>!</tspan>
+        <tspan x="20" dy="22">• We never need to store c₂ in our DP table.</tspan>
+        <tspan x="20" dy="22">• State is just: <tspan font-weight="800" fill="#15803d">dp[r1][c1][r2]</tspan> instead of dp[r1][c1][r2][c2]!</tspan>
+      </text>
+    </g>
   </g>
 
-  <!-- Bottom Synthesis Bar (WRAPPED, ZERO OVERFLOW) -->
-  <g filter="url(#shadow4)">
-    <rect x="40" y="675" width="860" height="175" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
-    <rect x="40" y="675" width="860" height="40" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="2" />
-    <text x="56" y="702" fill="#92400e" font-size="17" font-weight="800">🔑 KEY TAKEAWAYS FOR REVISION</text>
+  <!-- BOTTOM: Efficiency Benchmark Banner -->
+  <g transform="translate(40, 615)" filter="url(#shadow)">
+    <rect x="0" y="0" width="880" height="170" rx="14" fill="#0f172a" />
+    <text x="30" y="35" fill="#38bdf8" font-size="16" font-weight="800">🚀 WHAT THIS MEANS FOR YOUR CODE</text>
 
-    <text x="60" y="742" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Diagonal Wavefronts:</tspan> The diagonal r + c = k acts as a shared clock synchronizing both walkers.</text>
-    <text x="60" y="776" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Collision Detection:</tspan> Walkers on the same diagonal overlap if and only if r1 == r2 (which guarantees c1 == c2).</text>
-    <text x="60" y="810" fill="#0f172a" font-size="15" font-weight="500">• <tspan font-weight="700" fill="#92400e">Memory Compaction:</tspan> Iterating k from 1 to 2N-2 compresses 3D memory into an in-place rolling O(N²) matrix.</text>
+    <!-- Side-by-side Speed Comparison -->
+    <g transform="translate(30, 52)">
+      <!-- Naive -->
+      <rect x="0" y="0" width="395" height="95" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+      <text x="20" y="30" fill="#f87171" font-size="15" font-weight="800">❌ Naive 4D DP: dp[r1][c1][r2][c2]</text>
+      <text x="20" y="55" fill="#94a3b8" font-size="13">N = 50 ⟹ 50⁴ = 6,250,000 states</text>
+      <text x="20" y="78" fill="#fca5a5" font-size="12" font-weight="700">⚠️ Risk of Memory Limit Exceeded &amp; Time Limit Exceeded!</text>
+
+      <!-- Compressed -->
+      <rect x="425" y="0" width="395" height="95" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="445" y="30" fill="#4ade80" font-size="15" font-weight="800">✅ Compressed 3D DP: dp[r1][c1][r2]</text>
+      <text x="445" y="55" fill="#cbd5e1" font-size="13">N = 50 ⟹ 50³ = 125,000 states</text>
+      <text x="445" y="78" fill="#86efac" font-size="12" font-weight="700">⚡ 98% Memory Reduction! Runs in ~12 milliseconds!</text>
+    </g>
   </g>
 </svg>

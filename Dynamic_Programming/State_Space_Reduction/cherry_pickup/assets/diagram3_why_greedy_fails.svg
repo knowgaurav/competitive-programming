@@ -1,110 +1,242 @@
-<!-- Generated Diagram 3: Why Greedy Fails -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 910" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<!-- Diagram 3: Why Greedy Fails -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 830" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
-    <filter id="shadow3" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
     </filter>
+    <marker id="arr-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#dc2626" /></marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb" /></marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7c3aed" /></marker>
   </defs>
 
-  <rect x="15" y="15" width="910" height="880" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow3)" />
+  <rect x="15" y="15" width="930" height="800" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)" />
 
   <!-- Header -->
-  <rect x="40" y="36" width="240" height="38" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
-  <text x="160" y="61" fill="#991b1b" font-size="15" font-weight="700" text-anchor="middle">⚡ ALGORITHM COMPARISON</text>
-  <text x="295" y="62" fill="#0f172a" font-size="22" font-weight="800">Why Greedy Fails vs Simultaneous DP</text>
-  <line x1="40" y1="92" x2="900" y2="92" stroke="#e2e8f0" stroke-width="1.5" />
+  <rect x="40" y="35" width="240" height="38" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+  <text x="160" y="60" fill="#991b1b" font-size="15" font-weight="700" text-anchor="middle">❌ THE GREEDY TRAP</text>
+  <text x="300" y="61" fill="#0f172a" font-size="22" font-weight="800">Why Selfish Greedy Fails vs Dual Teamwork</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- Left: Greedy 2-Pass Failure -->
-  <g filter="url(#shadow3)">
-    <rect x="40" y="110" width="415" height="395" rx="12" fill="#fff5f5" stroke="#ef4444" stroke-width="2.5" />
-    <rect x="40" y="110" width="415" height="42" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5" />
-    <text x="56" y="137" fill="#991b1b" font-size="17" font-weight="800">❌ Greedy 2-Pass (Fails!)</text>
+  <!-- LEFT: The Greedy Failure Mode -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="108" width="415" height="490" rx="14" fill="#fff5f5" stroke="#f87171" stroke-width="2" />
+    <rect x="40" y="108" width="415" height="46" rx="14" fill="#fee2e2" stroke="#f87171" stroke-width="2" />
+    <text x="56" y="137" fill="#991b1b" font-size="16" font-weight="800">Greedy 2-Pass (Hogs Cherries &amp; Fails)</text>
 
-    <!-- Step 1 -->
-    <rect x="60" y="170" width="375" height="74" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
-    <text x="75" y="196" fill="#991b1b" font-size="15" font-weight="700">Pass 1: Greedy Forward Path</text>
-    <text x="75" y="218" fill="#0f172a" font-size="14">Hogs 5 cherries along central diagonal,</text>
-    <text x="75" y="236" fill="#0f172a" font-size="14">wiping cells to 0.</text>
+    <!-- 3x3 Grid Visual -->
+    <g transform="translate(60, 175)">
+      <!-- Row 0 -->
+      <rect x="0" y="0" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="75" y="0" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="150" y="0" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Step 2 -->
-    <rect x="60" y="258" width="375" height="74" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5" />
-    <text x="75" y="284" fill="#991b1b" font-size="15" font-weight="700">Pass 2: Return Trip Back</text>
-    <text x="75" y="306" fill="#0f172a" font-size="14">Starved of cherries! Blocked by walls.</text>
-    <text x="75" y="324" fill="#0f172a" font-size="14">Harvests 0 cherries on return.</text>
+      <!-- Row 1 -->
+      <rect x="0" y="75" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="75" y="75" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="150" y="75" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Total -->
-    <rect x="60" y="346" width="375" height="52" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
-    <text x="247" y="378" fill="#991b1b" font-size="16" font-weight="800" text-anchor="middle">Total Collected = 5 + 0 = 5 (Suboptimal)</text>
+      <!-- Row 2 -->
+      <rect x="0" y="150" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="75" y="150" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="150" y="150" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Verdict -->
-    <rect x="60" y="412" width="375" height="78" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.5" />
-    <text x="75" y="438" fill="#991b1b" font-size="14" font-weight="700">Fatal Flaw:</text>
-    <text x="75" y="460" fill="#0f172a" font-size="14">Local greedy forward choice destroys optimal</text>
-    <text x="75" y="478" fill="#0f172a" font-size="14">substructure! Coupled paths require joint search.</text>
+      <!-- Cherries: Top path (2), Center (5 bait!), Bottom path (2) -->
+      <g transform="translate(100, 20) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(175, 20) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(20, 95) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(20, 170) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(95, 170) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
   </g>
 
-  <!-- Right: Simultaneous DP Success -->
-  <g filter="url(#shadow3)">
-    <rect x="485" y="110" width="415" height="395" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" />
-    <rect x="485" y="110" width="415" height="42" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
-    <text x="501" y="137" fill="#15803d" font-size="17" font-weight="800">✅ Simultaneous DP (Optimal!)</text>
+      <!-- Center Bait: 5 cherries -->
+      <rect x="80" y="80" width="60" height="60" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <text x="110" y="105" fill="#854d0e" font-size="12" font-weight="800" text-anchor="middle">JACKPOT</text>
+      <text x="110" y="125" fill="#dc2626" font-size="16" font-weight="900" text-anchor="middle">5 🍒</text>
 
-    <!-- Step 1 -->
-    <rect x="505" y="170" width="375" height="74" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
-    <text x="520" y="196" fill="#15803d" font-size="15" font-weight="700">Wavefront: Both Advance Together</text>
-    <text x="520" y="218" fill="#0f172a" font-size="14">Both walkers explore all 4 joint choices</text>
-    <text x="520" y="236" fill="#0f172a" font-size="14">simultaneously at clock step k.</text>
-
-    <!-- Step 2 -->
-    <rect x="505" y="258" width="375" height="74" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
-    <text x="520" y="284" fill="#15803d" font-size="15" font-weight="700">Cooperative Path Splitting</text>
-    <text x="520" y="306" fill="#0f172a" font-size="14">Walker 1 takes Upper loop (4 cherries),</text>
-    <text x="520" y="324" fill="#0f172a" font-size="14">Walker 2 takes Lower loop (4 cherries).</text>
-
-    <!-- Total -->
-    <rect x="505" y="346" width="375" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
-    <text x="692" y="378" fill="#15803d" font-size="16" font-weight="800" text-anchor="middle">Total Collected = 4 + 4 = 8 (MAXIMUM!)</text>
-
-    <!-- Verdict -->
-    <rect x="505" y="412" width="375" height="78" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
-    <text x="520" y="438" fill="#15803d" font-size="14" font-weight="700">Why It Succeeds:</text>
-    <text x="520" y="460" fill="#0f172a" font-size="14">Joint state space (r1, c1, r2) optimizes the</text>
-    <text x="520" y="478" fill="#0f172a" font-size="14">combined round-trip total cooperatively!</text>
+      <!-- Thorn Obstacle at (1,2) -->
+      <g transform="translate(173, 98) scale(1)">
+    <rect x="0" y="0" width="24" height="24" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <line x1="6" y1="6" x2="18" y2="18" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="18" y1="6" x2="6" y2="18" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
   </g>
 
-  <!-- Bottom: Big Tech Interview Phrasings (WRAPPED WITH ZERO OVERFLOW) -->
-  <g filter="url(#shadow3)">
-    <rect x="40" y="525" width="860" height="350" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="2" />
-    <rect x="40" y="525" width="860" height="42" rx="12" fill="#e2e8f0" stroke="#334155" stroke-width="2" />
-    <text x="56" y="552" fill="#0f172a" font-size="17" font-weight="800">💼 Big Tech Interview Storylines &amp; Real-World Metaphors</text>
+      <!-- Greedy Path 1: Snatches the center bait! -->
+      <path d="M 35 35 L 35 110 L 110 110 L 110 185 L 185 185" fill="none" stroke="#dc2626" stroke-width="5" marker-end="url(#arr-red)"/>
+      <text x="35" y="25" fill="#dc2626" font-size="11" font-weight="800" text-anchor="middle">Pass 1</text>
+    </g>
 
-    <!-- 4 Clean Cards with 3 short lines each -->
-    <!-- Uber -->
-    <rect x="60" y="585" width="395" height="125" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="75" y="612" fill="#1e40af" font-size="16" font-weight="700">🚗 Uber (Commuter Loop &amp; Fare Pooling)</text>
-    <text x="75" y="638" fill="#0f172a" font-size="14">• Morning: Picks riders garage (0,0) → Financial hub</text>
-    <text x="75" y="660" fill="#0f172a" font-size="14">• Evening: Returns along disjoint residential paths</text>
-    <text x="75" y="682" fill="#0f172a" font-size="14">• Shared segments credited once (no double-charging)</text>
+    <!-- Failure breakdown box -->
+    <rect x="56" y="420" width="383" height="160" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="70" y="445" fill="#991b1b" font-size="14" font-weight="800">What happens:</text>
+    <text x="70" y="470" fill="#334155" font-size="13">
+      <tspan x="70" dy="0">• <tspan font-weight="700" fill="#dc2626">Pass 1 (Forward):</tspan> Selfishly takes center jackpot.</tspan>
+      <tspan x="70" dy="22">   Collects 5 cherries, clears cells to 0.</tspan>
+      <tspan x="70" dy="24">• <tspan font-weight="700" fill="#dc2626">Pass 2 (Return):</tspan> Center is empty! Thorn blocks</tspan>
+      <tspan x="70" dy="22">   top right. Only gets 0 remaining cherries.</tspan>
+      <tspan x="70" dy="26" font-weight="800" fill="#dc2626">TOTAL COLLECTED = 5 + 0 = 5 🍒 (SUBOPTIMAL!)</tspan>
+    </text>
+  </g>
 
-    <!-- Meta -->
-    <rect x="485" y="585" width="395" height="125" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="500" y="612" fill="#5b21b6" font-size="16" font-weight="700">🏢 Meta (Parallel Crawler Deduplication)</text>
-    <text x="500" y="638" fill="#0f172a" font-size="14">• Two crawler bots index dependency graph DAG</text>
-    <text x="500" y="660" fill="#0f172a" font-size="14">• Move strictly Right/Down from entry to exit</text>
-    <text x="500" y="682" fill="#0f172a" font-size="14">• If both touch same node, signal credited once</text>
+  <!-- RIGHT: Simultaneous Dual DP (The Teamwork Solution) -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="108" width="420" height="490" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" />
+    <rect x="500" y="108" width="420" height="46" rx="14" fill="#dcfce7" stroke="#4ade80" stroke-width="2" />
+    <text x="516" y="137" fill="#15803d" font-size="16" font-weight="800">Simultaneous DP (Coordinated Teamwork)</text>
 
-    <!-- Google -->
-    <rect x="60" y="725" width="395" height="130" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="75" y="752" fill="#0369a1" font-size="16" font-weight="700">🔍 Google (Autonomous Submersibles / AUVs)</text>
-    <text x="75" y="778" fill="#0f172a" font-size="14">• Dual AUVs harvest deep-sea sensor buoys</text>
-    <text x="75" y="800" fill="#0f172a" font-size="14">• Thermal vents (-1) destroy vehicles immediately</text>
-    <text x="75" y="822" fill="#0f172a" font-size="14">• Coordinated paths maximize telemetry collection</text>
+    <!-- 3x3 Grid Visual -->
+    <g transform="translate(520, 175)">
+      <!-- Row 0 -->
+      <rect x="0" y="0" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="75" y="0" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="150" y="0" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Amazon -->
-    <rect x="485" y="725" width="395" height="130" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-    <text x="500" y="752" fill="#92400e" font-size="16" font-weight="700">📦 Amazon (Kiva Warehouse Picking Loop)</text>
-    <text x="500" y="778" fill="#0f172a" font-size="14">• Outbound leg: Robot picks customer orders</text>
-    <text x="500" y="800" fill="#0f172a" font-size="14">• Inbound leg: Picks restocking items from bins</text>
-    <text x="500" y="822" fill="#0f172a" font-size="14">• Empty bins yield 0 items on return trip</text>
+      <!-- Row 1 -->
+      <rect x="0" y="75" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="75" y="75" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="150" y="75" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Row 2 -->
+      <rect x="0" y="150" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="75" y="150" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="150" y="150" width="70" height="70" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Cherries: Top path (4 total), Bottom path (4 total) -->
+      <g transform="translate(100, 20) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(175, 20) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(20, 95) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(20, 170) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(95, 170) scale(1.1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+      <!-- Center Bait: Ignored by team! -->
+      <rect x="80" y="80" width="60" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="110" y="115" fill="#64748b" font-size="12" font-weight="600" text-anchor="middle">Bait (5)</text>
+
+      <!-- Thorn Obstacle -->
+      <g transform="translate(173, 98) scale(1)">
+    <rect x="0" y="0" width="24" height="24" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+    <line x1="6" y1="6" x2="18" y2="18" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="18" y1="6" x2="6" y2="18" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+      <!-- Walker 1 (Blue): Hugs Top Perimeter -->
+      <path d="M 35 25 L 110 25 L 185 25 L 185 185" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arr-blue)"/>
+      <text x="110" y="16" fill="#2563eb" font-size="11" font-weight="800" text-anchor="middle">Friend A (Top: 4 🍒)</text>
+
+      <!-- Walker 2 (Purple): Hugs Bottom Perimeter -->
+      <path d="M 25 35 L 25 110 L 25 185 L 185 185" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arr-purple)"/>
+      <text x="25" y="130" fill="#7c3aed" font-size="11" font-weight="800" text-anchor="middle" transform="rotate(-90 25 130)">Friend B (Bot: 4 🍒)</text>
+    </g>
+
+    <!-- Success breakdown box -->
+    <rect x="516" y="420" width="388" height="160" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="530" y="445" fill="#15803d" font-size="14" font-weight="800">How Teamwork Wins:</text>
+    <text x="530" y="470" fill="#334155" font-size="13">
+      <tspan x="530" dy="0">• <tspan font-weight="700" fill="#2563eb">Friend A (Blue):</tspan> Clears the Top route (4 cherries).</tspan>
+      <tspan x="530" dy="22">• <tspan font-weight="700" fill="#7c3aed">Friend B (Purple):</tspan> Clears the Bottom route (4 cherries).</tspan>
+      <tspan x="530" dy="24">• Neither steps on the other's toes.</tspan>
+      <tspan x="530" dy="22">• They ignore the greedy trap and collect BOTH corridors!</tspan>
+      <tspan x="530" dy="26" font-weight="800" fill="#15803d">TOTAL COLLECTED = 4 + 4 = 8 🍒 (OPTIMAL MAXIMUM!)</tspan>
+    </text>
+  </g>
+
+  <!-- BOTTOM: Real-World Interview Metaphors -->
+  <g transform="translate(40, 620)" filter="url(#shadow)">
+    <rect x="0" y="0" width="880" height="145" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+    <text x="24" y="32" fill="#0f172a" font-size="16" font-weight="800">💼 Big Tech Real-World Interview Analogies</text>
+
+    <!-- Story 1: Uber Carpool -->
+    <rect x="24" y="50" width="405" height="75" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="36" y="74" fill="#1e40af" font-size="14" font-weight="800">🚗 Uber: Round-Trip Commuter Dispatch</text>
+    <text x="36" y="96" fill="#334155" font-size="12">
+      <tspan x="36" dy="0">Morning ride to Downtown + Evening ride back to Suburbs.</tspan>
+      <tspan x="36" dy="18">Selfish routing leaves the driver stranded with an empty return car!</tspan>
+    </text>
+
+    <!-- Story 2: Meta Web Crawler -->
+    <rect x="450" y="50" width="405" height="75" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="462" y="74" fill="#6d28d9" font-size="14" font-weight="800">🏢 Meta: Dual Web Crawler Indexing</text>
+    <text x="462" y="96" fill="#334155" font-size="12">
+      <tspan x="462" dy="0">Two crawlers crawl a dependency DAG simultaneously.</tspan>
+      <tspan x="462" dy="18">If they visit the same URL, we credit indexing signal only once!</tspan>
+    </text>
   </g>
 </svg>

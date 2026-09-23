@@ -1,127 +1,229 @@
-<!-- Generated Diagram 1: Core Mental Leap -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 830" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+<!-- Diagram 1: Intuitive Mental Leap -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 820" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
   <defs>
-    <filter id="shadow1" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.07"/>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.08"/>
     </filter>
-    <marker id="arr-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#d97706" /></marker>
-    <marker id="arr-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed" /></marker>
-    <marker id="arr-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#16a34a" /></marker>
-    <marker id="arr-teal" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0d9488" /></marker>
-    <marker id="arr-dark" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#0f172a" /></marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2563eb" /></marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7c3aed" /></marker>
+    <marker id="arr-amber" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#d97706" /></marker>
   </defs>
 
-  <rect x="15" y="15" width="910" height="800" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow1)" />
+  <!-- Outer Border Container -->
+  <rect x="15" y="15" width="930" height="790" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)" />
 
-  <!-- Header -->
-  <rect x="40" y="36" width="220" height="38" rx="8" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
-  <text x="150" y="61" fill="#1e40af" font-size="15" font-weight="700" text-anchor="middle">⚡ CORE MENTAL LEAP</text>
-  <text x="280" y="62" fill="#0f172a" font-size="22" font-weight="800">Path Inversion &amp; 4D → 3D State Reduction</text>
-  <line x1="40" y1="92" x2="900" y2="92" stroke="#e2e8f0" stroke-width="1.5" />
+  <!-- Top Header Title -->
+  <rect x="40" y="35" width="230" height="38" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+  <text x="155" y="60" fill="#1e40af" font-size="15" font-weight="700" text-anchor="middle">💡 CORE MENTAL LEAP</text>
+  <text x="290" y="61" fill="#0f172a" font-size="22" font-weight="800">Two Friends Walking Together (Not 1 Round Trip)</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#e2e8f0" stroke-width="1.5" />
 
-  <!-- Left: Path Inversion -->
-  <g filter="url(#shadow1)">
-    <rect x="40" y="110" width="415" height="310" rx="12" fill="#f8fafc" stroke="#2563eb" stroke-width="2" />
-    <rect x="40" y="110" width="415" height="42" rx="12" fill="#dbe4ff" stroke="#2563eb" stroke-width="2" />
-    <text x="56" y="137" fill="#1e40af" font-size="17" font-weight="700">1. Path Inversion Insight</text>
+  <!-- LEFT: The Confusing Round Trip (Why it hurts your brain) -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="108" width="415" height="490" rx="14" fill="#fef2f2" stroke="#f87171" stroke-width="2" />
+    <!-- Header Band -->
+    <rect x="40" y="108" width="415" height="46" rx="14" fill="#fee2e2" stroke="#f87171" stroke-width="2" />
+    <text x="56" y="137" fill="#991b1b" font-size="16" font-weight="800">❌ The Confusing Way: 1 Round Trip</text>
 
-    <!-- Leg 1 -->
-    <rect x="60" y="170" width="165" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
-    <text x="142" y="196" fill="#1e40af" font-size="15" font-weight="700" text-anchor="middle">Walker 1 (Forward)</text>
-    <text x="142" y="218" fill="#0f172a" font-size="14" text-anchor="middle">(0,0) → (N-1, N-1)</text>
+    <!-- Subtitle -->
+    <text x="56" y="176" fill="#7f1d1d" font-size="14" font-weight="600">Trip 1: Walk to goal &amp; eat cherries.</text>
+    <text x="56" y="196" fill="#7f1d1d" font-size="14" font-weight="600">Trip 2: Turn around &amp; walk back through empty cells.</text>
 
-    <!-- Leg 2 Return -->
-    <rect x="260" y="170" width="165" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
-    <text x="342" y="196" fill="#92400e" font-size="15" font-weight="700" text-anchor="middle">Return Leg (Back)</text>
-    <text x="342" y="218" fill="#0f172a" font-size="14" text-anchor="middle">(N-1, N-1) → (0,0)</text>
+    <!-- 3x3 Grid Visual (Trip 1) -->
+    <g transform="translate(60, 215)">
+      <!-- Cells -->
+      <rect x="0" y="0" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="65" y="0" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="130" y="0" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Inversion Arrow -->
-    <path d="M 342 236 L 342 284" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr-amber)" stroke-linecap="round" />
-    <rect x="238" y="248" width="124" height="24" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1" />
-    <text x="300" y="265" fill="#92400e" font-size="13" font-weight="700" text-anchor="middle">Reverse Direction!</text>
+      <rect x="0" y="65" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="65" y="65" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="130" y="65" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Equivalence Box -->
-    <rect x="60" y="296" width="375" height="105" rx="10" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
-    <text x="247" y="325" fill="#15803d" font-size="16" font-weight="700" text-anchor="middle">≡ TWO Walkers Starting at (0,0)</text>
-    <text x="247" y="352" fill="#0f172a" font-size="14" text-anchor="middle">• Both advance Down/Right simultaneously</text>
-    <text x="247" y="376" fill="#0f172a" font-size="14" font-weight="600" text-anchor="middle">• Prevents greedy deadlock by coupling search</text>
+      <rect x="0" y="130" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="65" y="130" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="130" y="130" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+
+      <!-- Labels -->
+      <text x="30" y="35" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">START</text>
+      <text x="160" y="165" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">GOAL</text>
+
+      <!-- Cherries -->
+      <g transform="translate(85, 18) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(20, 83) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(85, 83) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(150, 83) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
   </g>
 
-  <!-- Right: State Space Compression -->
-  <g filter="url(#shadow1)">
-    <rect x="485" y="110" width="415" height="310" rx="12" fill="#f8fafc" stroke="#7c3aed" stroke-width="2" />
-    <rect x="485" y="110" width="415" height="42" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" />
-    <text x="501" y="137" fill="#5b21b6" font-size="17" font-weight="700">2. State Space Compression</text>
+      <!-- Path Line 1: Forward -->
+      <path d="M 30 30 L 95 30 L 95 95 L 160 95 L 160 160" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="4,4" marker-end="url(#arr-blue)"/>
+      <g transform="translate(16, 16)">
+    <circle cx="14" cy="14" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#dc2626" font-size="14" font-weight="800" text-anchor="middle">1</text>
+  </g>
+    </g>
 
-    <!-- 4D Box -->
-    <rect x="505" y="170" width="165" height="64" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
-    <text x="587" y="196" fill="#991b1b" font-size="15" font-weight="700" text-anchor="middle">4D: (r1, c1, r2, c2)</text>
-    <text x="587" y="218" fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle">O(N⁴) TLE — Too Slow!</text>
-
-    <!-- Arrow -->
-    <path d="M 672 202 L 715 202" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-purple)" stroke-linecap="round" />
-
-    <!-- 3D Box -->
-    <rect x="725" y="170" width="155" height="64" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5" />
-    <text x="802" y="196" fill="#15803d" font-size="15" font-weight="700" text-anchor="middle">3D: (r1, c1, r2)</text>
-    <text x="802" y="218" fill="#16a34a" font-size="14" font-weight="700" text-anchor="middle">O(N³) PASSES!</text>
-
-    <!-- Math Explanation -->
-    <rect x="505" y="252" width="375" height="150" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
-    <text x="525" y="280" fill="#92400e" font-size="15" font-weight="700">Clock Step Invariant:</text>
-    <text x="525" y="306" fill="#0f172a" font-size="15">• Both advance 1 cell per clock tick:</text>
-    <text x="525" y="332" fill="#7c3aed" font-size="15" font-weight="700">   r1 + c1 = r2 + c2 = k (steps)</text>
-    <text x="525" y="358" fill="#0f172a" font-size="15">• Derives <tspan font-weight="700" fill="#2563eb">c2 = r1 + c1 - r2</tspan> in O(1)</text>
-    <text x="525" y="384" fill="#0f172a" font-size="14">• Eliminates 4th coordinate completely!</text>
+    <!-- Explanatory Text Box -->
+    <rect x="56" y="425" width="383" height="155" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="70" y="450" fill="#991b1b" font-size="14" font-weight="800">💥 Why this is a nightmare to code:</text>
+    <text x="70" y="475" fill="#334155" font-size="13">
+      <tspan x="70" dy="0">• The first trip alters the board (cherries → 0).</tspan>
+      <tspan x="70" dy="22">• The return trip depends on the exact cells eaten.</tspan>
+      <tspan x="70" dy="22">• A greedy first trip leaves zero cherries for return!</tspan>
+      <tspan x="70" dy="22" font-weight="700" fill="#dc2626">• Dynamic Programming cannot look backwards in time!</tspan>
+    </text>
   </g>
 
-  <!-- Bottom: Wavefront Collision & Scoring Rule -->
-  <g filter="url(#shadow1)">
-    <rect x="40" y="440" width="860" height="355" rx="12" fill="#f8fafc" stroke="#16a34a" stroke-width="2" />
-    <rect x="40" y="440" width="860" height="42" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2" />
-    <text x="56" y="467" fill="#166534" font-size="17" font-weight="700">3. Wavefront Collision &amp; Cherry Scoring Rule</text>
+  <!-- RIGHT: The Intuitive Solution (Two Friends Walking in Lockstep) -->
+  <g filter="url(#shadow)">
+    <rect x="500" y="108" width="420" height="490" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2" />
+    <!-- Header Band -->
+    <rect x="500" y="108" width="420" height="46" rx="14" fill="#dcfce7" stroke="#4ade80" stroke-width="2" />
+    <text x="516" y="137" fill="#15803d" font-size="16" font-weight="800">✅ The Genius Way: 2 Friends Walking Together</text>
 
-    <!-- Walker 1 Card -->
-    <rect x="65" y="502" width="205" height="75" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
-    <text x="167" y="532" fill="#1e40af" font-size="16" font-weight="700" text-anchor="middle">Walker 1 at (r1, c1)</text>
-    <text x="167" y="558" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">Value: grid[r1][c1]</text>
+    <!-- Subtitle -->
+    <text x="516" y="176" fill="#166534" font-size="14" font-weight="600">Walking back from GOAL is the SAME as walking</text>
+    <text x="516" y="196" fill="#166534" font-size="14" font-weight="600">forward from START! Both friends move side-by-side!</text>
 
-    <!-- Walker 2 Card -->
-    <rect x="65" y="602" width="205" height="75" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
-    <text x="167" y="632" fill="#5b21b6" font-size="16" font-weight="700" text-anchor="middle">Walker 2 at (r2, c2)</text>
-    <text x="167" y="658" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">Value: grid[r2][c2]</text>
+    <!-- 3x3 Grid Visual (Dual Walkers) -->
+    <g transform="translate(520, 215)">
+      <!-- Cells -->
+      <rect x="0" y="0" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="65" y="0" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="130" y="0" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Collision Decision Box -->
-    <rect x="335" y="542" width="205" height="95" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
-    <text x="437" y="572" fill="#92400e" font-size="16" font-weight="700" text-anchor="middle">Same Cell Check?</text>
-    <text x="437" y="597" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">r1 == r2</text>
-    <text x="437" y="618" fill="#713f12" font-size="13" text-anchor="middle">(forces c1 == c2!)</text>
+      <rect x="0" y="65" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="65" y="65" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="130" y="65" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Arrows to Decision -->
-    <path d="M 270 540 L 330 572" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)" />
-    <path d="M 270 640 L 330 607" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arr-dark)" />
+      <rect x="0" y="130" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="65" y="130" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <rect x="130" y="130" width="60" height="60" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
 
-    <!-- Branch YES -->
-    <path d="M 540 572 L 600 542" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arr-green)" />
-    <rect x="548" y="537" width="45" height="22" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1" />
-    <text x="570" y="553" fill="#15803d" font-size="13" font-weight="700" text-anchor="middle">YES</text>
+      <!-- Cherries -->
+      <g transform="translate(85, 18) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(20, 83) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(85, 83) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+      <g transform="translate(150, 83) scale(1)">
+    <circle cx="7" cy="11" r="5.5" fill="#e11d48" />
+    <circle cx="7" cy="10" r="2" fill="#fb7185" />
+    <circle cx="15" cy="10" r="5.5" fill="#be123c" />
+    <circle cx="15" cy="9" r="2" fill="#fda4af" />
+    <path d="M 7 6 Q 11 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 15 5 Q 12 0 14 3" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 14 3 Q 18 1 17 5" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  </g>
 
-    <rect x="610" y="507" width="265" height="75" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2" />
-    <text x="742" y="537" fill="#15803d" font-size="16" font-weight="700" text-anchor="middle">Collect ONCE</text>
-    <text x="742" y="563" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">cherries = grid[r1][c1]</text>
+      <!-- Walker 1 Path (Blue: Top-Right) -->
+      <path d="M 30 20 L 95 20 L 160 20 L 160 85 L 160 150" fill="none" stroke="#2563eb" stroke-width="4" marker-end="url(#arr-blue)"/>
+      <g transform="translate(4, 4)">
+    <circle cx="14" cy="14" r="13" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#2563eb" font-size="14" font-weight="800" text-anchor="middle">A</text>
+  </g>
 
-    <!-- Branch NO -->
-    <path d="M 540 607 L 600 638" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arr-teal)" />
-    <rect x="548" y="618" width="45" height="22" rx="4" fill="#ccfbf1" stroke="#0d9488" stroke-width="1" />
-    <text x="570" y="634" fill="#115e59" font-size="13" font-weight="700" text-anchor="middle">NO</text>
+      <!-- Walker 2 Path (Purple: Bottom-Left) -->
+      <path d="M 20 30 L 20 95 L 20 160 L 85 160 L 150 160" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arr-purple)"/>
+      <g transform="translate(32, 4)">
+    <circle cx="14" cy="14" r="13" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="14" y="19" fill="#7c3aed" font-size="14" font-weight="800" text-anchor="middle">B</text>
+  </g>
 
-    <rect x="610" y="605" width="265" height="75" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" />
-    <text x="742" y="635" fill="#115e59" font-size="16" font-weight="700" text-anchor="middle">Collect BOTH Cells</text>
-    <text x="742" y="661" fill="#0f172a" font-size="15" font-weight="600" text-anchor="middle">grid[r1][c1] + grid[r2][c2]</text>
+      <!-- Labels -->
+      <text x="160" y="178" fill="#15803d" font-size="11" font-weight="700" text-anchor="middle">GOAL 🏁</text>
+    </g>
 
-    <!-- Key Takeaway -->
-    <rect x="65" y="700" width="810" height="72" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
-    <text x="85" y="728" fill="#0f172a" font-size="15" font-weight="600">⚡ Rule: Since r1 + c1 = r2 + c2 = k, checking r1 == r2 automatically forces c1 == c2.</text>
-    <text x="85" y="752" fill="#0f172a" font-size="15" font-weight="500">Never double-count cherries when both walkers share the exact same cell on the wavefront!</text>
+    <!-- Explanatory Text Box -->
+    <rect x="516" y="425" width="388" height="155" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="530" y="450" fill="#15803d" font-size="14" font-weight="800">🎉 Why this is pure magic:</text>
+    <text x="530" y="475" fill="#334155" font-size="13">
+      <tspan x="530" dy="0">• The board NEVER changes! Cherries stay untouched.</tspan>
+      <tspan x="530" dy="22">• Friend A &amp; Friend B take 1 step at the same time.</tspan>
+      <tspan x="530" dy="22">• If both step on the same cell: only count cherry once!</tspan>
+      <tspan x="530" dy="22" font-weight="700" fill="#15803d">• Standard DP works effortlessly in a single forward pass!</tspan>
+    </text>
+  </g>
+
+  <!-- Big Central Bridge Arrow -->
+  <g transform="translate(432, 310)">
+    <circle cx="36" cy="36" r="30" fill="#ffffff" stroke="#d97706" stroke-width="3" filter="url(#shadow)"/>
+    <text x="36" y="32" fill="#d97706" font-size="20" font-weight="800" text-anchor="middle">FLIP</text>
+    <text x="36" y="50" fill="#b45309" font-size="12" font-weight="700" text-anchor="middle">REVERSE</text>
+  </g>
+
+  <!-- Bottom Hero Mental Anchor -->
+  <g transform="translate(40, 620)" filter="url(#shadow)">
+    <rect x="0" y="0" width="880" height="145" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2" />
+    <rect x="20" y="18" width="180" height="30" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="110" y="38" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">⚡ THE GOLDEN RULE</text>
+
+    <text x="220" y="40" fill="#0f172a" font-size="18" font-weight="800">Never simulate a round trip. Simulate TWO friends walking together in lockstep!</text>
+
+    <!-- 3 Quick Pillars -->
+    <rect x="20" y="65" width="265" height="60" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="32" y="88" fill="#1e40af" font-size="13" font-weight="800">1. Same Speed (Lockstep)</text>
+    <text x="32" y="108" fill="#475569" font-size="12">Both take 1 step per clock tick.</text>
+
+    <rect x="305" y="65" width="270" height="60" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="317" y="88" fill="#7c3aed" font-size="13" font-weight="800">2. Shared Cell Deduplication</text>
+    <text x="317" y="108" fill="#475569" font-size="12">Same cell? Only count cherry once!</text>
+
+    <rect x="595" y="65" width="265" height="60" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="607" y="88" fill="#15803d" font-size="13" font-weight="800">3. Coordinated Teamwork</text>
+    <text x="607" y="108" fill="#475569" font-size="12">They split up to maximize harvest.</text>
   </g>
 </svg>
