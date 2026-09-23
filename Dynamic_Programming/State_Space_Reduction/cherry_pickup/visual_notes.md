@@ -11,7 +11,7 @@
 
 ### 📌 Core Intuitions
 1. **Time-Inversion Symmetry**:
-   - Walking from $(N-1, N-1) \to (0, 0)$ via `[Up, Left]` is mathematically identical to a **second agent** starting at $(0, 0)$ and walking to $(N-1, N-1)$ via `[Down, Right]` at the exact same time.
+   - Walking from $(N-1, N-1) \to (0, 0)$ via `[Up, Left]` is mathematically equivalent to a **second agent** starting at $(0, 0)$ and walking to $(N-1, N-1)$ via `[Down, Right]` at the exact same time.
 2. **Manhattan Wavefront Synchrony**:
    - Both agents start at $t=0$ at $(0, 0)$ and advance $1$ cell per clock tick $k$.
    - At step $k$, both must lie on diagonal $r + c = k$:
@@ -30,14 +30,13 @@
 
 ### ⚡ 4 Simultaneous Branches
 At each state `(r1, c1, r2)`:
-```
-Walker 1 Move    Walker 2 Move    Next Recursive Call
-───────────────────────────────────────────────────────────────────────
-Down (+1, 0)     Down (+1, 0)     helper(r1 + 1, c1,     r2 + 1, grid)
-Down (+1, 0)     Right (0, +1)    helper(r1 + 1, c1,     r2,     grid)
-Right (0, +1)    Down (+1, 0)     helper(r1,     c1 + 1, r2 + 1, grid)
-Right (0, +1)    Right (0, +1)    helper(r1,     c1 + 1, r2,     grid)
-```
+
+| Walker 1 Move | Walker 2 Move | Next Recursive State |
+| :--- | :--- | :--- |
+| **Down** (+1, 0) | **Down** (+1, 0) | `helper(r1 + 1, c1, r2 + 1, grid)` |
+| **Down** (+1, 0) | **Right** (0, +1) | `helper(r1 + 1, c1, r2, grid)` |
+| **Right** (0, +1) | **Down** (+1, 0) | `helper(r1, c1 + 1, r2 + 1, grid)` |
+| **Right** (0, +1) | **Right** (0, +1) | `helper(r1, c1 + 1, r2, grid)` |
 
 ### 🛑 Why the Guard Sentinel MUST Be $-10^9$ (Never $-1$)
 ```cpp
@@ -51,60 +50,44 @@ if (r1 >= N || c1 >= M || r2 >= N || c2 < 0 || c2 >= M ||
 
 ---
 
-## 3. Why Greedy 2-Pass Fails & Interview Cheat Sheet
+## 3. Why Greedy 2-Pass Fails & FAANG Cheat Sheet
 
 ![Diagram 3: Why Greedy Fails & FAANG Interview Cheat Sheet](./assets/diagram3_why_greedy_fails.svg)
 
-### ❌ The Greedy 2-Pass Trap
-```
-Pass 1 (Greedy):  (0,0) ======[picks 5 cherries]======> (N-1,N-1)
-                                                               │
-Pass 2 (Return):  (0,0) <======[starved/blocked = 0]<──────────┘
-───────────────────────────────────────────────────────────────
-Result: 5 + 0 = 5 cherries (SUBOPTIMAL)
-```
+### ❌ The Greedy 2-Pass Failure Mode
 * Taking the greedy optimal forward path clears cherries and blocks pathways needed for the return leg.
-* The two legs are **coupled** — they must be solved **simultaneously** using cooperative dynamic programming to achieve the true global maximum ($4 + 4 = 8$).
+* The two legs are **coupled** — they must be solved **simultaneously** using cooperative dynamic programming to achieve the true global maximum.
+
+### 💼 Big Tech Interview Storylines
+* 🚗 **Uber**: Dual-shift commuter carpool picking up morning riders to financial center and evening riders returning to residential hub without double-crediting shared routes.
+* 🏢 **Meta**: Parallel web scraper bots extracting unique ranking signals from a dependency DAG while deduplicating identical documents.
+* 🔍 **Google**: Autonomous underwater submersibles (AUVs) coordinating to harvest telemetry nodes in hazardous volcanic vent fields.
+* 📦 **Amazon**: Warehouse Kiva robot round-trip fulfillment route from dispatch dock to storage racks.
 
 ---
 
-## 4. Wavefront Diagonal Stepping (Mental Animation)
+## 4. Wavefront Diagonal Stepping & Space Optimization
 
-```
-Step k = 0:    (0,0)
-Step k = 1:          (0,1)  (1,0)
-Step k = 2:                (0,2)  (1,1)  (2,0)
-Step k = 3:                      (1,2)  (2,1)
-Step k = 4:                            (2,2)
-```
+![Diagram 4: Wavefront Diagonal Stepping & Space Optimization](./assets/diagram4_wavefront_stepping.svg)
 
-* Both walkers always share the exact same diagonal step $k$.
-* Subproblems at step $k$ depend **strictly** on states at step $k + 1$ (memoization) or step $k - 1$ (space-optimized tabulation).
+### 🌊 Diagonal Wavefront Execution
+* Both walkers always share the exact same diagonal step $k \in [0, 2N - 2]$.
+* **Subproblem Dependency**: Any cell at diagonal $k$ depends **strictly** on decisions at diagonal $k + 1$ (memoization) or diagonal $k - 1$ (tabulation).
+* **Space Compression ($\mathcal{O}(N^3) \to \mathcal{O}(N^2)$)**:
+  * Since step $k$ only needs values from step $k - 1$, the 3D table `dp[k][r1][r2]` compresses into a rolling 2D table `dp[r1][r2]`, reducing auxiliary space to $\mathcal{O}(N^2)$.
 
 ---
 
-## 5. 30-Second Interview Elevator Pitch
+## 5. Rapid Revision Flashcard (30-Second Interview Pitch)
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                       CHERRY PICKUP ELEVATOR PITCH                          │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 1. EQUIVALENCE: Round trip (0,0)->(N-1,N-1)->(0,0) is identical to TWO      │
-│    walkers leaving (0,0) together and arriving at (N-1,N-1) simultaneously. │
-│                                                                             │
-│ 2. REDUCTION: Both take 1 step at a time, so r1 + c1 = r2 + c2 = k.         │
-│    Deriving c2 = r1 + c1 - r2 collapses 4D states to 3D O(N^3).             │
-│                                                                             │
-│ 3. TRANSITIONS: 4 simultaneous joint moves: (D,D), (D,R), (R,D), (R,R).     │
-│                                                                             │
-│ 4. SCORING: If r1 == r2, they share cell -> add grid[r1][c1] ONCE.         │
-│    Otherwise add grid[r1][c1] + grid[r2][c2].                               │
-│                                                                             │
-│ 5. SENTINEL: Return -1e9 on obstacles/bounds (never -1, avoids 1 + -1 = 0). │
-│                                                                             │
-│ 6. ESCALATION: For K > 2 walkers, DP blows up -> use Min-Cost Max-Flow.     │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+> [!TIP]
+> **Cherry Pickup Elevator Pitch (Say out loud in interview):**
+> 1. **Equivalence**: The round trip $(0,0) \to (N-1,N-1) \to (0,0)$ is mathematically identical to **two walkers** leaving $(0,0)$ together and reaching $(N-1,N-1)$ simultaneously.
+> 2. **State Reduction**: Both take 1 step per clock tick, so $r_1 + c_1 = r_2 + c_2 = k$. Deriving $c_2 = r_1 + c_1 - r_2$ collapses 4D state space $(r_1, c_1, r_2, c_2)$ to 3D $\mathcal{O}(N^3)$ (`(r1, c1, r2)`).
+> 3. **Transitions**: 4 joint simultaneous moves: `(D,D)`, `(D,R)`, `(R,D)`, `(R,R)`.
+> 4. **Scoring**: If $r_1 == r_2$, both occupy the same cell, so credit $grid[r_1][c_1]$ once. Otherwise, credit $grid[r_1][c_1] + grid[r_2][c_2]$.
+> 5. **Sentinel**: Return $-10^9$ on thorns (`-1`) and boundary violations (never $-1$, avoiding $1 + (-1) = 0$).
+> 6. **Escalation**: For $K > 2$ simultaneous agents, DP blows up to $\mathcal{O}(N^{K+1})$ $\implies$ model as **Min-Cost Max-Flow (MCMF)**.
 
 ---
 
