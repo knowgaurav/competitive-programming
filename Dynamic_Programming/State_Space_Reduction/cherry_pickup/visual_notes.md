@@ -1,112 +1,135 @@
-# Cherry Pickup — Visual Revision Notes
+# Cherry Pickup — Teacher's Visual Masterclass
 
-> **LeetCode 741 (Hard)** | **Pattern**: Dynamic Programming with State Space Reduction  
-> **Target Companies**: Uber (Round-Trip Driver Pooling), Meta (Dual Web Crawler Indexing), Google (AUV Sensor Swarms), Amazon (Kiva Warehouse Routing)
+> **Pattern**: Dynamic Programming with State Space Reduction (Simultaneous Walkers)  
+> **Difficulty**: Hard (LeetCode 741)  
+> **Key Companies**: Uber, Meta, Google, Amazon
 
 ---
 
-## 1. The Core Mental Leap (Two Friends Walking in Lockstep)
+## 👨‍🏫 A Quick Note From Your Mentor
+*Welcome! If this problem looks intimidating at first glance, don't worry—almost everyone gets stuck when they first see it. The secret isn't complicated math; it's a single, beautiful visual trick. Let's walk through it together step by step, using our whiteboard diagrams below.*
+
+---
+
+## 1. The "Aha!" Moment: Two Friends Walking in Lockstep
 
 ![Diagram 1: Core Mental Leap & State Space Reduction](./assets/diagram1_core_mental_leap.svg)
 
-### 💡 The "Aha!" Intuition
-1. **The Round-Trip Nightmare**:
-   - Simulating 1 walker going $(0,0) \to (N-1, N-1)$ and then walking back $(N-1, N-1) \to (0,0)$ is a nightmare because **the forward trip mutates the board**. Eaten cherries turn to 0, which destroys the optimal substructure needed for Dynamic Programming.
-2. **The Magic Twist (Time Reversal)**:
-   - Walking **backward** from Finish to Start using `[Up, Left]` is physically identical to a **second friend** walking **forward** from Start to Finish using `[Down, Right]`.
-3. **The Genius Model**:
-   - Spawn **two friends (🔵 Friend A and 🟣 Friend B)** starting together at $(0,0)$ at time $t=0$.
-   - Both advance side-by-side toward $(N-1, N-1)$ taking 1 step per second.
-   - **The board NEVER changes!** Cherries stay where they are, and we solve the entire problem in a single, beautiful forward pass.
+### 💡 Why the Obvious Idea Breaks Down
+Imagine trying to simulate the problem literally:
+1. Your first walker travels from Start `(0,0)` to Finish `(N-1, N-1)` picking cherries.
+2. Every cherry they pick turns into an empty square (`0`).
+3. Then they turn around and walk back from Finish to Start.
+
+**Here's why that gives every programmer a massive headache:**
+The forward trip **mutates the board**! Because the board changes under your feet, the return trip depends on the exact sequence of squares you visited. In Dynamic Programming, once your past choices scramble the environment, you lose the ability to cache subproblems!
+
+### 🪄 The Teacher's Magic Trick: Time Reversal
+Let me ask you a fun physics question:
+> *If you record a movie of someone walking backward from the bottom-right corner to the top-left using only `[Up, Left]`, what does it look like when you play the tape forward?*
+
+**It looks like someone starting at `(0,0)` and walking to `(N-1, N-1)` moving only `[Down, Right]`!**
+
+So we throw away the round trip entirely:
+* Picture **two friends (🔵 Friend A and 🟣 Friend B)** starting together at `(0,0)`.
+* They walk **side-by-side** toward `(N-1, N-1)`, taking exactly 1 step per second.
+* **The board NEVER changes!** Cherries stay right where they are. We can now solve the whole problem in a single, clean forward pass!
 
 ---
 
-## 2. DP Transitions: 4 Joint Moves & The Cherry Rule
+## 2. Taking Moves: 4 Combinations & The Cherry Rule
 
 ![Diagram 2: DP Transitions & 4 Joint Moves](./assets/diagram2_dp_transitions.svg)
 
-### ⚡ 4 Simultaneous Combinations
+### ⚡ What Happens at Every Second?
 At each clock tick, both friends take 1 step:
-* Friend A has 2 choices: `[Down]` or `[Right]`
-* Friend B has 2 choices: `[Down]` or `[Right]`
-* Together, they create **$2 \times 2 = 4$ joint branches**:
+* Friend A can go `[Down]` or `[Right]` (2 choices).
+* Friend B can go `[Down]` or `[Right]` (2 choices).
+* Together, they have **$2 \times 2 = 4$ team moves**:
 
-| Branch | Friend A Move | Friend B Move | Next DP State Call |
+| Team Branch | Friend A Moves | Friend B Moves | Code Transition Call |
 | :---: | :---: | :---: | :--- |
-| **#1** | **Down** (+1, 0) | **Down** (+1, 0) | `helper(r1 + 1, c1, r2 + 1, grid)` |
-| **#2** | **Down** (+1, 0) | **Right** (0, +1) | `helper(r1 + 1, c1, r2, grid)` |
-| **#3** | **Right** (0, +1) | **Down** (+1, 0) | `helper(r1, c1 + 1, r2 + 1, grid)` |
-| **#4** | **Right** (0, +1) | **Right** (0, +1) | `helper(r1, c1 + 1, r2, grid)` |
+| **#1** | **Down** | **Down** | `helper(r1 + 1, c1,     r2 + 1, grid)` |
+| **#2** | **Down** | **Right** | `helper(r1 + 1, c1,     r2,     grid)` |
+| **#3** | **Right** | **Down** | `helper(r1,     c1 + 1, r2 + 1, grid)` |
+| **#4** | **Right** | **Right** | `helper(r1,     c1 + 1, r2,     grid)` |
 
+We simply take the best outcome among all 4 choices:
 $$\mathbf{best\_next = \max(Branch_1, Branch_2, Branch_3, Branch_4)}$$
 
-### 🍒 The Cherry Sharing Rule
-* **Different Cells ($r_1 \ne r_2$)**: Both friends collect their separate cherries:
-  $$\text{cherries} = grid[r_1][c_1] + grid[r_2][c_2] \quad \implies \text{Collect 2 🍒}$$
-* **Collision on Same Cell ($r_1 == r_2$)**: Only one cherry exists on the ground — you can't eat it twice:
-  $$\text{cherries} = grid[r_1][c_1] \quad \implies \text{Collect 1 🍒}$$
+### 🍒 The Cherry Sharing Rule (Keep It Simple!)
+* **They land on different tiles ($r_1 \ne r_2$):** Both friends pick their separate cherries:
+  $$\text{cherries} = grid[r_1][c_1] + grid[r_2][c_2]$$
+* **They land on the exact same tile ($r_1 == r_2$):** There is only 1 cherry on that tile—they can't both eat it!
+  $$\text{cherries} = grid[r_1][c_1]$$
 
-### 🛑 Why the Thorn Sentinel MUST Be $-10^9$ (Never $-1$)
+### 🛑 The Thorns Bug: Why We Return $-10^9$ (Never $-1$)
+Look at this critical line of code:
 ```cpp
-if (r1 >= N || c1 >= M || r2 >= N || c2 < 0 || c2 >= M || 
-    grid[r1][c1] == -1 || grid[r2][c2] == -1) {
-    return -1e9; // Negative Infinity
-}
+if (grid[r1][c1] == -1 || grid[r2][c2] == -1) return -1e9;
 ```
-* **The Coding Trap**: If an obstacle returns `-1`, picking a cherry ($+1$) yields:
-  $$1 + (-1) = 0 \text{ cherries}$$
-  The algorithm mistakenly thinks a lethal thorn is a valid path that safely collected 0 cherries!
-* **The Fix**: Return $-\infty$ ($-10^9$). Any path touching a thorn is immediately incinerated by `max()`.
+* **The Trap:** If an obstacle returned `-1`, and your current cell had a cherry (`+1`):
+  $$+1 \text{ (cherry)} + (-1) \text{ (dead end)} = 0$$
+  The `max()` function would think: *"0 cherries? That sounds like a legal path!"* and your code would casually walk through walls!
+* **The Fix:** Returning $-10^9$ ensures any dead end stays deeply negative so `max()` completely ignores it.
 
 ---
 
-## 3. Why Greedy Fails (The Selfish Walker Trap)
+## 3. Why Greedy Fails: Teamwork Beats Selfishness
 
 ![Diagram 3: Why Greedy Fails & Real-World Metaphors](./assets/diagram3_why_greedy_fails.svg)
 
-### ❌ The Selfish Trap
-* When you run a Greedy 2-pass algorithm, the first leg selfishly rushes down the center to grab the bait (5 cherries).
-* But clearing those cells starves the return leg, and surrounding obstacles block alternative routes. The return leg yields 0. Total = **5 cherries (Suboptimal!)**.
-* **How Simultaneous DP Wins**: The two friends cooperate. Friend A clears the top corridor (4 cherries) and Friend B clears the bottom corridor (4 cherries). They ignore the greedy bait and collect BOTH corridors for **$4 + 4 = 8$ cherries (Optimal Maximum!)**.
+### ❌ Tracing the Greedy Trap
+Let's see what happens if someone is selfish:
+* A greedy walker dashes straight down the center to grab 5 cherries on the first leg.
+* But look at the grid! In doing so, they clear out the only safe bridges, leaving the return leg stranded behind thorn walls with 0 cherries.
+* **Greedy Total: $5 + 0 = 5$ cherries.**
 
-### 💼 Relatable Big Tech Storylines
-* 🚗 **Uber (Commuter Round-Trip)**: A driver taking commuters downtown in the morning and returning to suburbs in the evening. A greedy outbound path leaves the return car completely empty.
-* 🏢 **Meta (Dual Web Crawler)**: Two scraper bots traversing a link graph. Cooperative crawling ensures unique documents are indexed without wasting bandwidth re-downloading duplicate pages.
+### ✅ How Our Cooperative Team Wins
+Now watch our two friends cooperate:
+* Friend A takes the upper route (4 cherries).
+* Friend B takes the lower route (4 cherries).
+* They ignore the center bait, safely navigate around the thorns, and collect both corridors together!
+* **Cooperative Total: $4 + 4 = 8$ cherries (Optimal Maximum!).**
 
 ---
 
-## 4. The Diagonal Clock (How 4D Collapses to 3D)
+## 4. The Diagonal Clock: How 4D Collapses to 3D
 
 ![Diagram 4: Wavefront Clock & Space Optimization](./assets/diagram4_wavefront_stepping.svg)
 
-### ⏱️ The 5-Second Math Proof
-1. **The Step Physics**: Every move is either `[Down]` (+1 row) or `[Right]` (+1 col).
-2. **The Clock Invariant**: Therefore, after $k$ steps, row $+$ col is **ALWAYS** equal to $k$!
+### ⏱️ The 5-Second Watch Trick
+Tracking two people on a grid naively needs 4 coordinates: `dp[r1][c1][r2][c2]`. That's $50^4 \approx 6.25 \times 10^6$ states—way too much memory!
+
+*Here is the math trick that will make you smile:*
+1. Both friends start at `(0, 0)` at time $t = 0$.
+2. Every move is either `[Down]` (+1 row) or `[Right]` (+1 col).
+3. That means after $k$ steps, **row $+$ col is always equal to $k$!**
    $$r_1 + c_1 = k \quad \text{and} \quad r_2 + c_2 = k$$
-3. **The Magic Formula**:
+4. Since both equal $k$:
    $$r_1 + c_1 = r_2 + c_2 \implies \mathbf{c_2 = r_1 + c_1 - r_2}$$
-4. **The Massive Payoff**:
-   - Column $c_2$ is **NOT** an independent variable — it is mathematically locked by time.
-   - We eliminate $c_2$ completely, reducing our state from 4D `dp[r1][c1][r2][c2]` ($6.25 \times 10^6$ operations) to 3D `dp[r1][c1][r2]` ($125,000$ operations).
-   - **Result: 98% memory reduction and 15ms execution speed!**
+
+**The Payoff:** Column $c_2$ is NOT an independent variable! You don't need to store it in your DP table. You can calculate it on the fly in 1 nanosecond.
+* State drops from 4D `dp[r1][c1][r2][c2]` to 3D `dp[r1][c1][r2]`.
+* **Result: 98% memory saved, running in $< 15$ ms!**
 
 ---
 
-## 5. Rapid Revision Flashcard (30-Second Interview Pitch)
+## 5. Rapid Revision Flashcard (Your 30-Second Cheat Sheet)
 
 ![Flashcard: 30-Second Rapid Interview Pitch](./assets/diagram5_interview_flashcard.svg)
 
 | # | Visual Anchor | Core Human Concept | 30-Second Interview Delivery |
 | :-: | :--- | :--- | :--- |
-| **1** | 💡 **The Clone Trick** | Never simulate a round trip | *"A round trip mutates the board, so I model it as two synchronized walkers starting at $(0,0)$ walking together to the goal."* |
-| **2** | ⏱️ **The Clock Lock** | $c_2 = r_1 + c_1 - r_2$ | *"Both take 1 step per tick, so $r_1 + c_1 = r_2 + c_2 = k$. Deriving $c_2$ on the fly compresses the 4D DP to 3D $\mathcal{O}(N^3)$."* |
-| **3** | 🔀 **4 Joint Branches** | Explore all 4 combinations | *"At each step, we explore all 4 simultaneous move choices `(D,D)`, `(D,R)`, `(R,D)`, `(R,R)` and take the maximum."* |
-| **4** | 🍒 **Collision Rule** | You can't eat a cherry twice | *"If $r_1 == r_2$ (which forces $c_1 == c_2$), they occupy the same square, so credit the cherry once. Otherwise add both."* |
-| **5** | 🌵 **The $-10^9$ Shield** | Clamp lethal obstacles | *"Return $-10^9$ for obstacles/bounds. We never use $-1$ because $1 + (-1) = 0$ would trick DP into thinking a thorn is a safe path."* |
+| **1** | 💡 **The Clone Trick** | Never do a round trip | *"I model the round trip as two synchronized friends starting at $(0,0)$ walking to the goal together."* |
+| **2** | ⏱️ **The Clock Lock** | $c_2 = r_1 + c_1 - r_2$ | *"Both take 1 step per tick, so $r_1 + c_1 = r_2 + c_2$. Calculating $c_2$ on the fly cuts the DP from 4D to 3D $O(N^3)$."* |
+| **3** | 🔀 **4 Joint Moves** | Explore all combinations | *"At each step, we branch into 4 moves: (D,D), (D,R), (R,D), (R,R) and take the maximum."* |
+| **4** | 🍒 **Collision Rule** | Don't eat cherries twice | *"If $r_1 == r_2$ (which guarantees $c_1 == c_2$), credit the cherry once. Otherwise add both."* |
+| **5** | 🌵 **The $-10^9$ Shield** | Suppress dead ends | *"Dead ends return $-10^9$ to prevent additive cancellation with cherries."* |
 
 ---
 
-## 6. Complete Clean Implementation
+## 6. Complete Clean Implementation (With Teacher's Notes)
 
 ```cpp
 #include <bits/stdc++.h>
@@ -115,28 +138,30 @@ using namespace std;
 class Solution {
 public:
     int dp[51][51][51];
-    int N, M;
+    int N;
 
     int helper(int r1, int c1, int r2, vector<vector<int>>& grid) {
+        // Teacher note: Calculate c2 instantly from the time invariant
         int c2 = r1 + c1 - r2;
         
-        // Guard 1: Out of bounds or thorn (-1)
-        if (r1 >= N || c1 >= M || r2 >= N || c2 < 0 || c2 >= M || 
+        // Guard 1: Out of bounds or hit a thorn wall (-1)
+        if (r1 >= N || c1 >= N || r2 >= N || c2 < 0 || c2 >= N || 
             grid[r1][c1] == -1 || grid[r2][c2] == -1) {
-            return -1e9;
+            return -1e9; // Negative infinity shield
         }
         
-        // Guard 2: Destination reached
-        if (r1 == N - 1 && c1 == M - 1) {
+        // Guard 2: Destination reached (if Friend 1 is there, Friend 2 is too!)
+        if (r1 == N - 1 && c1 == N - 1) {
             return grid[r1][c1];
         }
 
+        // Cache hit
         if (dp[r1][c1][r2] != -1) return dp[r1][c1][r2];
 
-        // Scoring: credit shared cell once
+        // Scoring: credit once if on the same square, else sum both
         int cherries = (r1 == r2) ? grid[r1][c1] : grid[r1][c1] + grid[r2][c2];
 
-        // 4 joint transitions
+        // Explore all 4 joint choices
         int best_next = max({
             helper(r1 + 1, c1,     r2 + 1, grid), // Down,  Down
             helper(r1 + 1, c1,     r2,     grid), // Down,  Right
@@ -148,9 +173,9 @@ public:
     }
 
     int cherryPickup(vector<vector<int>>& grid) {
-        N = grid.size(); 
-        M = grid[0].size();
+        N = grid.size();
         memset(dp, -1, sizeof(dp));
+        // If start or destination is blocked, helper returns -1e9, so clamp to 0
         return max(0, helper(0, 0, 0, grid));
     }
 };
