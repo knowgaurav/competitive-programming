@@ -29,71 +29,229 @@
       <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af" />
     </marker>
   </defs>
-  <rect x="20" y="20" width="1160" height="860" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <rect x="40" y="35" width="1120" height="65" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#f59e0b" font-size="20" font-weight="600" text-anchor="middle">
-    <text x="600" y="71">🎯 30-SECOND INTERVIEW FLASHCARD: SINGLY LINKED LIST CRUD</text>
+  <rect x="10" y="10" width="1180" height="880" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#0f172a" font-size="22" font-weight="700">
+    <text x="40" y="48.7">30-Second Interview Master Flashcard — Singly Linked List CRUD</text>
   </g>
-  <rect x="40" y="120" width="1120" height="290" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <rect x="55" y="135" width="1090" height="38" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#2563eb" font-size="16" font-weight="600" text-anchor="middle">
-    <text x="600" y="156.79999999999998">🧑‍💻 5 Punchy Sentences to Say Out Loud to Your Interviewer Before Coding</text>
+  <g fill="#64748b" font-size="14" font-weight="500">
+    <text x="40" y="71.9">Your Complete Pre-Interview Rapid Revision Guide — Mental Anchors, Complexities &amp; Edge Cases</text>
   </g>
-  <rect x="55" y="185" width="1090" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#cbd5e1" font-size="13" font-weight="600" text-anchor="middle">
-    <text x="600" y="257.175">1. "I'll use a Sentinel Dummy Node pointing to head so insertions/deletions at head require ZERO special branches."</text>
-    <text x="600" y="274.725">2. "When inserting at position K, I always hook newNode-&gt;next to the succeeding node FIRST to prevent losing the chain."</text>
-    <text x="600" y="292.27500000000003">3. "When deleting in C++, I must hold a temporary pointer to the target node, bypass it, and explicitly call delete."</text>
-    <text x="600" y="309.82500000000005">4. "For in-place reversal, 3 pointers (prev, curr, nextNode) let me flip links in O(N) time and strictly O(1) auxiliary space."</text>
-    <text x="600" y="327.375">5. "Singly linked lists trade O(1) random access for dynamic O(1) prepend/append, but incur 16 bytes/node and CPU cache misses."</text>
+  <g fill="#2563eb" font-size="13" font-weight="500">
+    <text x="40" y="111.05">LEVEL 1: 5 VERBAL SCRIPTS TO SAY OUT LOUD BEFORE WRITING CODE</text>
   </g>
-  <rect x="40" y="430" width="680" height="430" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <rect x="55" y="445" width="650" height="38" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#16a34a" font-size="16" font-weight="600" text-anchor="middle">
-    <text x="380" y="466.8">CRUD Operations Time &amp; Space Summary</text>
+  <rect x="40" y="125" width="1120" height="290" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
+  <rect x="55" y="145" width="35" height="35" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#2563eb" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="72.5" y="164.95000000000002">1</text>
   </g>
-  <rect x="55" y="495" width="650" height="350" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#cbd5e1" font-size="12" font-weight="600" text-anchor="middle">
-    <text x="380" y="566.8000000000001">Operation         Time       Aux Space   Key Implementation Secret</text>
-    <text x="380" y="583.0000000000001">-----------------------------------------------------------------------</text>
-    <text x="380" y="599.2">Insert Head       O(1)       O(1)        newNode-&gt;next = head; head = newNode;</text>
-    <text x="380" y="615.4000000000001">Insert Tail       O(N) / O(1)O(1)        O(1) if tail pointer cached, else walk</text>
-    <text x="380" y="631.6000000000001">Insert Pos K      O(K)       O(1)        Wire outgoing link first, then incoming</text>
-    <text x="380" y="647.8000000000001">Search Value      O(N)       O(1)        Sequential walk; no binary search!</text>
-    <text x="380" y="664.0000000000001">Get K-th Node     O(K)       O(1)        0-indexed or 1-indexed bounds check</text>
-    <text x="380" y="680.2">Find Middle       O(N)       O(1)        Fast &amp; Slow 2-pointer (slow moves 1, fast 2)</text>
-    <text x="380" y="696.4000000000001">Update Node       O(K)       O(1)        curr-&gt;val = newVal</text>
-    <text x="380" y="712.6000000000001">Delete Head       O(1)       O(1)        temp = head; head = head-&gt;next; delete temp;</text>
-    <text x="380" y="728.8000000000001">Delete Tail       O(N)       O(1)        Stop at (N-1)-th node: prev-&gt;next = null;</text>
-    <text x="380" y="745.0000000000001">Delete by Key     O(N)       O(1)        Dummy node: curr-&gt;next = curr-&gt;next-&gt;next;</text>
-    <text x="380" y="761.2">Delete Given Ptr  O(1)       O(1)        Copy next node's val, bypass &amp; delete next</text>
-    <text x="380" y="777.4000000000001">In-Place Reverse  O(N)       O(1)        prev, curr, next 3-pointer slide</text>
+  <g fill="#0f172a" font-size="13" font-weight="500">
+    <text x="105" y="156.05">The Sentinel Anchor: "I will use a stack-based Dummy Node (dummy.next = head) so that index 0 and</text>
   </g>
-  <rect x="740" y="430" width="420" height="430" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <rect x="755" y="445" width="390" height="38" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#dc2626" font-size="16" font-weight="600" text-anchor="middle">
-    <text x="950" y="466.8">⚠️ Must-Check Corner Cases Checklist</text>
+  <g fill="#2563eb" font-size="13" font-weight="500">
+    <text x="105" y="176.05">head operations require ZERO special branching — all nodes share a valid predecessor."</text>
   </g>
-  <rect x="755" y="495" width="390" height="350" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#cbd5e1" font-size="13" font-weight="600" text-anchor="middle">
-    <text x="950" y="514.3249999999999">Check these 6 edge cases on paper:</text>
-    <text x="950" y="531.8749999999999"></text>
-    <text x="950" y="549.425">[ ] Empty List (head == nullptr)</text>
-    <text x="950" y="566.9749999999999">    Code should not crash with SIGSEGV!</text>
-    <text x="950" y="584.525"></text>
-    <text x="950" y="602.0749999999999">[ ] Single Node List (head-&gt;next == nullptr)</text>
-    <text x="950" y="619.625">    Deleting head or tail empties the list.</text>
-    <text x="950" y="637.175"></text>
-    <text x="950" y="654.7249999999999">[ ] Deleting the Head Node</text>
-    <text x="950" y="672.275">    Dummy node handles this naturally.</text>
-    <text x="950" y="689.8249999999999"></text>
-    <text x="950" y="707.375">[ ] Deleting the Tail Node</text>
-    <text x="950" y="724.925">    Second-to-last node must point to null.</text>
-    <text x="950" y="742.4749999999999"></text>
-    <text x="950" y="760.025">[ ] Value/Key Not Found</text>
-    <text x="950" y="777.5749999999999">    Loop terminates gracefully at nullptr.</text>
-    <text x="950" y="795.125"></text>
-    <text x="950" y="812.675">[ ] K-th Index Out of Bounds (K &gt; Length)</text>
-    <text x="950" y="830.2249999999999">    Return nullptr or false without crashing!</text>
+  <rect x="55" y="195" width="35" height="35" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#16a34a" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="72.5" y="214.95000000000002">2</text>
+  </g>
+  <g fill="#0f172a" font-size="13" font-weight="500">
+    <text x="105" y="206.05">The Outgoing-First Rule: "When inserting at position K, I always connect newNode-&gt;next to the succeeding</text>
+  </g>
+  <g fill="#15803d" font-size="13" font-weight="500">
+    <text x="105" y="226.05">node FIRST to prevent losing my only reference to the remainder of the list."</text>
+  </g>
+  <rect x="55" y="245" width="35" height="35" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#ef4444" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="72.5" y="264.95">3</text>
+  </g>
+  <g fill="#0f172a" font-size="13" font-weight="500">
+    <text x="105" y="256.05">Memory Leak Shield: "Because C++ is unmanaged, whenever I splice out a node, I hold a temp pointer,</text>
+  </g>
+  <g fill="#dc2626" font-size="13" font-weight="500">
+    <text x="105" y="276.05">rewire around it, and immediately call delete temp to prevent heap memory exhaustion."</text>
+  </g>
+  <rect x="55" y="295" width="35" height="35" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#a855f7" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="72.5" y="314.95">4</text>
+  </g>
+  <g fill="#0f172a" font-size="13" font-weight="500">
+    <text x="105" y="306.05">In-Place Reversal: "I maintain 3 sliding pointers (prev, curr, nextNode) to reverse arrows in O(N) time</text>
+  </g>
+  <g fill="#7e22ce" font-size="13" font-weight="500">
+    <text x="105" y="326.05">and strictly O(1) auxiliary space, returning prev as the new head."</text>
+  </g>
+  <rect x="55" y="345" width="35" height="35" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#d97706" font-size="14" font-weight="600" text-anchor="middle">
+    <text x="72.5" y="364.95">5</text>
+  </g>
+  <g fill="#0f172a" font-size="13" font-weight="500">
+    <text x="105" y="356.05">Hardware Reality: "Linked lists trade contiguous O(1) random access for dynamic insertions, incurring</text>
+  </g>
+  <g fill="#b45309" font-size="13" font-weight="500">
+    <text x="105" y="376.05">16 bytes/node (4x memory) and CPU cache line misses on pointer hops."</text>
+  </g>
+  <g fill="#2563eb" font-size="13" font-weight="500">
+    <text x="40" y="456.05">LEVEL 2: CRUD OPERATIONS SUMMARY &amp; CODE INVARIANTS</text>
+  </g>
+  <rect x="40" y="470" width="680" height="400" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#64748b" font-size="13" font-weight="500">
+    <text x="55" y="501.05">Operation</text>
+  </g>
+  <g fill="#64748b" font-size="13" font-weight="500">
+    <text x="205" y="501.05">Time</text>
+  </g>
+  <g fill="#64748b" font-size="13" font-weight="500">
+    <text x="285" y="501.05">Space</text>
+  </g>
+  <g fill="#64748b" font-size="13" font-weight="500">
+    <text x="365" y="501.05">Core Implementation Invariant</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="540.2">Insert at Head</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="205" y="540.2">O(1)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="540.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="539.35">newNode-&gt;next = head; head = newNode;</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="570.2">Insert at Tail</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="205" y="570.2">O(1)* / O(N)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="570.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="569.35">O(1) if tail cached; walk to null if not</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="600.2">Insert at Pos K</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="205" y="600.2">O(K)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="600.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="599.35">Wire downstream first: newNode-&gt;next = curr-&gt;next</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="630.2">Search by Key</text>
+  </g>
+  <g fill="#d97706" font-size="12" font-weight="500">
+    <text x="205" y="630.2">O(N)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="630.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="629.35">Linear scan (no binary search on linked lists)</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="660.2">Find Middle Node</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="205" y="660.2">O(N)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="660.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="659.35">Tortoise &amp; Hare: while (fast &amp;&amp; fast-&gt;next)</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="690.2">In-Place Reversal</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="205" y="690.2">O(N)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="690.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="689.35">3-pointer window: save next, flip, advance prev/curr</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="720.2">Delete at Head</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="205" y="720.2">O(1)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="720.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="719.35">temp = head; head = head-&gt;next; delete temp;</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="750.2">Delete by Key</text>
+  </g>
+  <g fill="#d97706" font-size="12" font-weight="500">
+    <text x="205" y="750.2">O(N)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="750.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="749.35">Dummy node: curr-&gt;next = curr-&gt;next-&gt;next; free</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="55" y="780.2">Delete Given Ptr</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="205" y="780.2">O(1)</text>
+  </g>
+  <g fill="#15803d" font-size="12" font-weight="500">
+    <text x="285" y="780.2">O(1)</text>
+  </g>
+  <g fill="#334155" font-size="11" font-weight="500">
+    <text x="365" y="779.35">LeetCode 237 copy successor value (fails on tail!)</text>
+  </g>
+  <rect x="740" y="470" width="420" height="400" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#dc2626" font-size="13" font-weight="500">
+    <text x="755" y="501.05">LEVEL 3: 6-POINT CORNER CASE CHECKLIST</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="755" y="545.2">[ ✔ ] 1. Empty List (head == nullptr)</text>
+  </g>
+  <g fill="#64748b" font-size="11" font-weight="500">
+    <text x="795" y="564.35">Does read/del return null/false without crashing?</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="755" y="595.2">[ ✔ ] 2. Single-Node List (head-&gt;next == nullptr)</text>
+  </g>
+  <g fill="#64748b" font-size="11" font-weight="500">
+    <text x="795" y="614.35">Does deleting head reset both head and tail to null?</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="755" y="645.2">[ ✔ ] 3. Operating at Index 0 (Head Mutation)</text>
+  </g>
+  <g fill="#64748b" font-size="11" font-weight="500">
+    <text x="795" y="664.35">Did you use a Dummy Node to unify head logic?</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="755" y="695.2">[ ✔ ] 4. Operating at Tail (Tail Deletion)</text>
+  </g>
+  <g fill="#64748b" font-size="11" font-weight="500">
+    <text x="795" y="714.35">Did you stop at node N-1 to set next = nullptr?</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="755" y="745.2">[ ✔ ] 5. Key Not Found / Index Out of Bounds</text>
+  </g>
+  <g fill="#64748b" font-size="11" font-weight="500">
+    <text x="795" y="764.35">Does loop terminate safely when curr hits null?</text>
+  </g>
+  <g fill="#0f172a" font-size="12" font-weight="500">
+    <text x="755" y="795.2">[ ✔ ] 6. C++ Heap Free Guarantee</text>
+  </g>
+  <g fill="#64748b" font-size="11" font-weight="500">
+    <text x="795" y="814.35">Is delete temp called on every bypassed node?</text>
   </g>
 </svg>
