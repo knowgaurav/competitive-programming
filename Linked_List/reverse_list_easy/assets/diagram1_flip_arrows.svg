@@ -30,10 +30,10 @@
     </marker>
   </defs>
   <g fill="#1e1e1e" font-size="28" font-weight="700">
-    <text x="85" y="43.8">Reverse a Linked List: flip one arrow at a time</text>
+    <text x="176" y="43.8">Reverse a Linked List: flip one arrow at a time</text>
   </g>
   <g fill="#757575" font-size="16" font-weight="500">
-    <text x="130" y="71.6">Same nodes, same memory. Only the direction of each next pointer changes.</text>
+    <text x="197" y="71.6">Same nodes, same memory. Only the direction of each next pointer changes.</text>
   </g>
   <g fill="#2563eb" font-size="20" font-weight="700">
     <text x="40" y="117">BEFORE</text>
