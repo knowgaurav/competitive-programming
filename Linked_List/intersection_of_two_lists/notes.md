@@ -20,20 +20,22 @@ If you place a runner at `headA` and another at `headB` and tell them to march f
 - Runner A reaches the merge node after $a$ steps.
 - Runner B reaches the merge node after $b$ steps.
 
-Because $a \neq b$, **they cross the intersection at different times!** They miss each other like two ships passing in the night.
+When $a \neq b$, **they cross the intersection at different times!** They miss each other like two ships passing in the night.
 
 So, how do we make them arrive at the intersection gate at the **exact same tick** without pre-counting the lengths?
 
 ### The Mental Leap: The Swap Trick
 Think of two friends walking two uneven running tracks:
-1. Friend A runs Track A ($a + c$ nodes), hits the end (`nullptr`), and immediately **jumps to the starting line of Track B**.
-2. Friend B runs Track B ($b + c$ nodes), hits the end (`nullptr`), and immediately **jumps to the starting line of Track A**.
+1. Friend A runs Track A ($a + c$ nodes), reaches `nullptr`, and **jumps to the starting line of Track B on the next loop update**.
+2. Friend B runs Track B ($b + c$ nodes), reaches `nullptr`, and **jumps to the starting line of Track A on the next loop update**.
 
 Now let's check their pedometers when they meet at the shared tail:
-- **Friend A's total distance:** $a + c + b$
-- **Friend B's total distance:** $b + c + a$
+- **Friend A's loop updates:** $a + c + 1 + b$
+- **Friend B's loop updates:** $b + c + 1 + a$
 
-Look at the symmetry: $a + c + b \equiv b + c + a$!
+Look at the symmetry: $a + c + 1 + b = b + c + 1 + a$! The extra $1$ counts the update from `nullptr` to the other head; reaching null and switching heads are separate ticks.
+
+This count applies when the prefixes have different lengths. If $a = b$, the pointers already align and meet after $a$ updates on the first pass. If both heads are the same node, they meet at tick 0.
 
 By swapping tracks when they fall off the end, **each pointer traverses both prefixes**. The length disparity $|a - b|$ is completely neutralized. They are guaranteed to step onto the intersection node together in lockstep!
 
@@ -50,6 +52,8 @@ Let's walk through the exact trace from the diagram with concrete values:
 - **List B:** `[5] → [6] → [1] → [8] → [4] → [5] → nullptr` ($b = 3, c = 3$, total length = 6)
 - **Shared Tail:** `[8] → [4] → [5]`
 
+The diagram gives each node an identity: `A1(4), A2(1)`, `B1(5), B2(6), B3(1)`, and shared nodes `C1(8), C2(4), C3(5)`. The number in parentheses is its value. `A2` and `B3` both hold `1`, but they are different objects.
+
 Watch the pointers `pA` and `pB` tick by tick:
 
 | Tick | `pA` Location | `pB` Location | What Happened Behind the Scenes |
@@ -59,15 +63,18 @@ Watch the pointers `pA` and `pB` tick by tick:
 | **2** | Node `8` (Shared Tail) | Node `1` (List B) | `pA` enters shared tail; `pB` is still in prefix B. |
 | **3** | Node `4` (Shared Tail) | Node `8` (Shared Tail) | `pB` enters shared tail; `pA` is 1 step ahead. |
 | **4** | Node `5` (Shared Tail) | Node `4` (Shared Tail) | `pA` hits last node of tail; `pB` is at node 4. |
-| **5** | **`nullptr` ➔ Jumps to `headB` (`5`)** | Node `5` (Shared Tail) | `pA` falls off end! Instantly redirected to `headB`. |
-| **6** | Node `6` (List B) | **`nullptr` ➔ Jumps to `headA` (`4`)** | `pB` falls off end! Instantly redirected to `headA`. |
-| **7** | Node `1` (List B) | Node `1` (List A) | **Lengths aligned!** Both are exactly 1 hop before node `8`. |
-| **8** | **Node `8` (Shared Tail)** | **Node `8` (Shared Tail)** | **COLLISION! `pA == pB`! Return Node `8`.** |
+| **5** | **`nullptr`** | Node `5` (Shared Tail) | `pA` reaches null. It has not switched yet. |
+| **6** | Node `5` (`B1`, `headB`) | **`nullptr`** | `pA` switches to `headB`; `pB` reaches null. |
+| **7** | Node `6` (`B2`) | Node `4` (`A1`, `headA`) | `pB` switches to `headA`. Both are 2 hops before `C1`. |
+| **8** | Node `1` (`B3`) | Node `1` (`A2`) | Both are 1 hop before `C1`. Equal values, different pointers! |
+| **9** | **Node `8` (`C1`)** | **Node `8` (`C1`)** | **`pA == pB`! Return the first shared node, `C1`.** |
 
-### Notice What Happened at Ticks 5 and 6
-At Tick 5, `pA` hit `nullptr` and jumped to `headB`, while `pB` still had 1 hop remaining in its own list. 
+### Notice What Happened at Ticks 5, 6, and 7
+At tick 5, `pA` becomes `nullptr`. At tick 6, it switches to `headB`, while `pB` becomes `nullptr`. At tick 7, `pB` switches to `headA`.
 
-That 1-tick delay for `pB` **absorbed the exact 1-node length disparity** ($3 - 2 = 1$). By Tick 7, the phase shift was gone, and at Tick 8, both pointers stepped onto `[8]` simultaneously!
+Each pointer spends one update switching heads. Their paths now cancel the 1-node prefix difference ($3 - 2 = 1$). At tick 8, they stand on two distinct nodes holding `1`; at tick 9, they reach the **same object**, `C1`, together.
+
+> **Tick convention:** Tick 0 is initialization. Each later tick records the state after one execution of both assignments inside the loop. Equality is checked before the next update.
 
 ```cpp
 // The entire traversal engine in 4 lines:
@@ -106,8 +113,8 @@ Here is why this fails Big Tech code review instantly:
 ### Trap 3: The HashSet Fallback (`unordered_set<ListNode*>`)
 Inserting all node pointers of List A into a hash set and checking membership with List B is logically correct, but:
 - It costs $\mathcal{O}(N)$ extra heap memory.
-- In C++, `std::unordered_set` incurs 24–32 bytes of node bucket overhead per entry and causes CPU cache thrashing.
-- The very first follow-up from Google or Meta is always: *"Can you optimize this to $\mathcal{O}(1)$ auxiliary memory?"*
+- The hash set stores additional pointer entries and bookkeeping.
+- A useful interview follow-up is: *"Can you optimize this to $\mathcal{O}(1)$ auxiliary memory?"*
 
 The two-pointer switcheroo uses exactly two pointer variables (16 bytes on a 64-bit architecture) and zero heap allocations.
 
@@ -123,18 +130,20 @@ This is the number one question interviewers ask to test your depth:
 
 Let's prove why it **never** loops infinitely.
 
-Suppose List A has length $m$ and List B has length $n$, and they **never intersect** ($c = 0$):
-- Runner `pA` visits $m$ nodes of List A $\to$ hits `nullptr` $\to$ jumps to `headB` $\to$ visits $n$ nodes of List B $\to$ **hits `nullptr`**.
-  - Total steps taken by `pA`: $m + n$.
-- Runner `pB` visits $n$ nodes of List B $\to$ hits `nullptr` $\to$ jumps to `headA` $\to$ visits $m$ nodes of List A $\to$ **hits `nullptr`**.
-  - Total steps taken by `pB`: $n + m$.
+Suppose the lists are nonempty, have lengths $m \neq n$, and **never intersect** ($c = 0$):
+- Runner `pA` takes $m$ next-pointer updates to reach `nullptr`, **one update to switch to `headB`**, then $n$ next-pointer updates to reach `nullptr` again.
+  - Total loop updates for `pA`: $m + 1 + n$.
+- Runner `pB` takes $n$ next-pointer updates to reach `nullptr`, **one update to switch to `headA`**, then $m$ next-pointer updates to reach `nullptr` again.
+  - Total loop updates for `pB`: $n + 1 + m$.
 
-At step $m + n$:
+At tick $m + n + 1$ (tick 6 for the diagram's $m = 3, n = 2$):
 $$\texttt{pA} == \texttt{nullptr} \quad \text{AND} \quad \texttt{pB} == \texttt{nullptr}$$
 
 Because both pointers equal `nullptr` at the exact same tick, the condition `while (a != b)` evaluates to `while (nullptr != nullptr)`, which is **FALSE**!
 
-The loop terminates cleanly, exits, and returns `a` (which is `nullptr`). It makes at most one swap per pointer and terminates in exactly $m + n$ hops.
+The loop terminates cleanly and returns `a` (which is `nullptr`) before either pointer switches again. Each pointer switches heads at most once.
+
+If the disjoint lists have equal lengths ($m = n$), both pointers reach null on the first pass, at tick $m$, and exit without switching. If either head is null, the implementation's early guard returns immediately. The worst-case bound is $m + n + 1$ updates per pointer, so the time complexity remains $\mathcal{O}(m + n)$.
 
 ---
 
@@ -170,11 +179,11 @@ Before you write the 5-line switcheroo, mention the two-pass length-difference a
 | **1** | Empty Input Guard | Early exit on null lists | *"If either head is null, an intersection is impossible; return null immediately."* |
 | **2** | Two Runner Pointers | Pointers start at respective heads | *"Initialize pointer a at headA and pointer b at headB using O(1) extra space."* |
 | **3** | Pointer Identity Check | Reference equality, never value | *"Loop while `a != b` — comparing memory addresses to guarantee true object identity."* |
-| **4** | The Switcheroo Ternary | Swapping heads cancels length delta | *"Advance each pointer; if one hits null, redirect it to the OTHER list's head."* |
-| **5** | Simultaneous Collision | Meet at merge node or both hit null | *"Both traverse `a + b + c` steps. They meet at the intersection node or both hit null if disjoint."* |
+| **4** | The Switcheroo Ternary | Swapping heads cancels length delta | *"Advance each non-null pointer; if it is already null, redirect it to the OTHER list's head."* |
+| **5** | Simultaneous Collision | Meet at merge node or both hit null | *"Swapping heads equalizes the two paths. Stop when the pointers identify the same node or both equal null."* |
 
 **One-Breath Interview Pitch:**
-> *"I use two runner pointers starting at `headA` and `headB`. In each tick, each pointer advances one node. When a pointer reaches the end (`nullptr`), it restarts at the head of the opposite list. Because both pointers traverse exactly $L_A + L_B$ steps, the length difference is neutralized, and they collide at the first shared node in lockstep. If the lists never meet, both reach `nullptr` simultaneously after $m + n$ hops. This runs in $\mathcal{O}(N + M)$ time with $\mathcal{O}(1)$ memory and zero input mutation."*
+> *"I start two pointers at the two heads and compare their identities. In each loop update, a non-null pointer advances; a null pointer switches to the other head. Swapping heads equalizes the paths, so the pointers meet at the first shared node or both become null. The loop then stops. This takes $\mathcal{O}(N + M)$ time, $\mathcal{O}(1)$ extra space, and leaves the lists unchanged."*
 
 ---
 
@@ -195,14 +204,16 @@ struct ListNode {
 /**
  * @brief Finds the first intersection node between two singly-linked lists.
  * 
- * Time Complexity:  O(N + M) - each pointer traverses at most N + M steps.
+ * Time Complexity:  O(N + M) - at most N + M + 1 updates per pointer.
  * Space Complexity: O(1)     - only two pointer variables (16 bytes).
  * 
  * Invariant: 
  * Runner A traverses: (prefixA) + (sharedTail) + (prefixB)
  * Runner B traverses: (prefixB) + (sharedTail) + (prefixA)
- * Since both path lengths are identical, they meet at the merge node.
- * If disjoint, both hit nullptr simultaneously after N + M hops.
+ * With unequal prefixes, each also makes one null-to-head update.
+ * Their equal update counts bring them to the first shared node together.
+ * Equal prefixes meet on the first pass. Unequal disjoint lists reach
+ * nullptr together after N + M + 1 updates; equal lengths stop earlier.
  */
 ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
     // Edge case: if either list is empty, no intersection can exist.
