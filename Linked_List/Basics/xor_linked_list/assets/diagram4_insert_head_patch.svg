@@ -30,78 +30,69 @@
     </marker>
   </defs>
   <g fill="#1e1e1e" font-size="28" font-weight="700">
-    <text x="215" y="33.8">insertBeginning: Don't Forget the Patch</text>
+    <text x="40" y="47.8">Prepend: change both ends of the new link</text>
   </g>
-  <g fill="#374151" font-size="20" font-weight="700">
-    <text x="50" y="69">BEFORE   head → 30</text>
+  <g fill="#1e1e1e" font-size="20" font-weight="700">
+    <text x="40" y="92">BEFORE</text>
   </g>
-  <g fill="#757575" font-size="18" font-weight="700">
-    <text x="62" y="123.3">new node 40</text>
-    <text x="62" y="147.6">will live at 0x50</text>
+  <g fill="#8b5cf6" font-size="18" font-weight="700">
+    <text x="40" y="135.3">new: 40</text>
+    <text x="40" y="159.60000000000002">addr = 0x50</text>
   </g>
-  <rect x="280" y="80" width="170" height="90" rx="10" fill="#ffd8a8" stroke="#f59e0b" stroke-width="3" opacity="1" filter="url(#card-shadow)" />
+  <rect x="230" y="105" width="130" height="70" rx="2" fill="#ffd8a8" stroke="#f59e0b" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
   <g fill="#0f172a" font-size="18" font-weight="700" text-anchor="middle">
-    <text x="365" y="114.2">30 @ 0x20</text>
-    <text x="365" y="140.3">npx = 0x30</text>
+    <text x="295" y="129.20000000000002">30 @ 0x20</text>
+    <text x="295" y="155.3">npx = 0x30</text>
   </g>
-  <rect x="510" y="80" width="170" height="90" rx="10" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <path d="M 360 140 L 420 140" fill="none" stroke="#4a9eed" stroke-width="2" marker-end="url(#arrowhead-blue)" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="420" y="105" width="130" height="70" rx="2" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
   <g fill="#0f172a" font-size="18" font-weight="700" text-anchor="middle">
-    <text x="595" y="114.2">20 @ 0x30</text>
-    <text x="595" y="140.3">npx = 0x60</text>
+    <text x="485" y="129.20000000000002">20 @ 0x30</text>
+    <text x="485" y="155.3">npx = 0x60</text>
   </g>
-  <rect x="740" y="80" width="170" height="90" rx="10" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <path d="M 550 140 L 610 140" fill="none" stroke="#4a9eed" stroke-width="2" marker-end="url(#arrowhead-blue)" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="610" y="105" width="130" height="70" rx="2" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
   <g fill="#0f172a" font-size="18" font-weight="700" text-anchor="middle">
-    <text x="825" y="114.2">10 @ 0x40</text>
-    <text x="825" y="140.3">npx = 0x30</text>
+    <text x="675" y="129.20000000000002">10 @ 0x40</text>
+    <text x="675" y="155.3">npx = 0x30</text>
   </g>
-  <path d="M 450 125 L 510 125" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 680 125 L 740 125" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#c2410c" font-size="16" font-weight="500">
-    <text x="290" y="187.6">= 0 ^ 0x30  (no prev yet)</text>
+  <g fill="#8b5cf6" font-size="20" font-weight="700">
+    <text x="40" y="227">1. new.npx = 0 ^ oldHead = 0x20</text>
   </g>
-  <path d="M 160 150 L 160 200" fill="none" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arrowhead-purple)" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="50" y="205" width="860" height="110" rx="10" fill="#1e1e1e" stroke="#8b5cf6" stroke-width="3" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#a5d8ff" font-size="18" font-weight="700">
-    <text x="70" y="232.3">1.  newNode.npx = 0 ^ head = 0x20</text>
+  <g fill="#f59e0b" font-size="20" font-weight="700">
+    <text x="40" y="262">2. oldHead.npx = 0x50 ^ 0x30 = 0x60</text>
   </g>
-  <g fill="#a5d8ff" font-size="18" font-weight="700">
-    <text x="70" y="259.3">2.  next = 0 ^ head.npx = 0x30</text>
+  <g fill="#1e1e1e" font-size="20" font-weight="700">
+    <text x="40" y="297">3. head = newNode; the rest of the chain stays linked.</text>
   </g>
-  <g fill="#ffd8a8" font-size="18" font-weight="700">
-    <text x="70" y="286.3">3.  head.npx = newNode ^ next = 0x50 ^ 0x30 = 0x60     ← the patch</text>
+  <g fill="#1e1e1e" font-size="20" font-weight="700">
+    <text x="40" y="350">AFTER: head is 40</text>
   </g>
-  <path d="M 160 315 L 160 355" fill="none" stroke="#8b5cf6" stroke-width="3" marker-end="url(#arrowhead-purple)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#374151" font-size="20" font-weight="700">
-    <text x="250" y="347">AFTER   head → 40</text>
-  </g>
-  <rect x="50" y="360" width="170" height="90" rx="10" fill="#b2f2bb" stroke="#22c55e" stroke-width="3" opacity="1" filter="url(#card-shadow)" />
+  <rect x="40" y="375" width="130" height="70" rx="2" fill="#b2f2bb" stroke="#22c55e" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
   <g fill="#0f172a" font-size="18" font-weight="700" text-anchor="middle">
-    <text x="135" y="394.2">40 @ 0x50</text>
-    <text x="135" y="420.3">npx = 0x20</text>
+    <text x="105" y="399.2">40 @ 0x50</text>
+    <text x="105" y="425.3">npx = 0x20</text>
   </g>
-  <rect x="280" y="360" width="170" height="90" rx="10" fill="#ffd8a8" stroke="#f59e0b" stroke-width="3" opacity="1" filter="url(#card-shadow)" />
+  <path d="M 170 410 L 230 410" fill="none" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowhead-green)" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="230" y="375" width="130" height="70" rx="2" fill="#ffd8a8" stroke="#f59e0b" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
   <g fill="#0f172a" font-size="18" font-weight="700" text-anchor="middle">
-    <text x="365" y="394.2">30 @ 0x20</text>
-    <text x="365" y="420.3">npx = 0x60</text>
+    <text x="295" y="399.2">30 @ 0x20</text>
+    <text x="295" y="425.3">npx = 0x60</text>
   </g>
-  <rect x="510" y="360" width="170" height="90" rx="10" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <path d="M 360 410 L 420 410" fill="none" stroke="#4a9eed" stroke-width="2" marker-end="url(#arrowhead-blue)" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="420" y="375" width="130" height="70" rx="2" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
   <g fill="#0f172a" font-size="18" font-weight="700" text-anchor="middle">
-    <text x="595" y="394.2">20 @ 0x30</text>
-    <text x="595" y="420.3">npx = 0x60</text>
+    <text x="485" y="399.2">20 @ 0x30</text>
+    <text x="485" y="425.3">npx = 0x60</text>
   </g>
-  <rect x="740" y="360" width="170" height="90" rx="10" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <path d="M 550 410 L 610 410" fill="none" stroke="#4a9eed" stroke-width="2" marker-end="url(#arrowhead-blue)" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="610" y="375" width="130" height="70" rx="2" fill="#a5d8ff" stroke="#4a9eed" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
   <g fill="#0f172a" font-size="18" font-weight="700" text-anchor="middle">
-    <text x="825" y="394.2">10 @ 0x40</text>
-    <text x="825" y="420.3">npx = 0x30</text>
+    <text x="675" y="399.2">10 @ 0x40</text>
+    <text x="675" y="425.3">npx = 0x30</text>
   </g>
-  <path d="M 220 405 L 280 405" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 450 405 L 510 405" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 680 405 L 740 405" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#c2410c" font-size="16" font-weight="500">
-    <text x="290" y="467.6">= 0x50 ^ 0x30  (patched)</text>
-  </g>
-  <g fill="#b91c1c" font-size="18" font-weight="700">
-    <text x="50" y="500.3">Skip step 3 and node 30 keeps its stale npx = 0x30.</text>
-    <text x="50" y="524.6">Walking from 40: next = 0x50 ^ 0x30 = 0x60 → garbage, not 20 @ 0x30.</text>
+  <g fill="#ef4444" font-size="18" font-weight="700">
+    <text x="40" y="510.3">Skip step 2: at 30, next = 0x50 ^ 0x30 = 0x60.</text>
+    <text x="40" y="534.6">That is not node 20 at 0x30. The stale link breaks the walk.</text>
   </g>
 </svg>
