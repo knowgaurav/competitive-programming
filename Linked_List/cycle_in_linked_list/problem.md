@@ -27,18 +27,17 @@ Think of runners on a circular track.
    - Let the distance from head to cycle entry be $L$.
    - Let the distance from cycle entry to the meeting point be $k$.
    - Let the cycle circumference be $C$.
-   - When they meet:
-     $$\text{Distance}(\text{slow}) = L + k$$
-     $$\text{Distance}(\text{fast}) = L + k + m \cdot C \quad (m \ge 1)$$
-   - Since Fast travels twice as far:
-     $$2(L + k) = L + k + m \cdot C \implies L + k = m \cdot C \implies L = m \cdot C - k = (m - 1)C + (C - k)$$
-   - Notice that $(C - k)$ is the exact remaining distance from the meeting point to complete the cycle back to the entry node!
+   - Let $t$ be the number of detection ticks. Slow may have completed $q$ full laps before the meeting, so its distance is $t = L + k + qC$, not always just $L + k$.
+   - Fast travels $2t$. Their distance difference is a whole number of laps: $2t - t = mC$, hence $t \equiv 0 \pmod C$.
+   - Therefore $L + k \equiv 0 \pmod C$. From offset $k$, walking another $L$ links lands exactly at the entry, possibly after complete laps.
    - Therefore, if we reset `slow` to `head` and keep `fast` at the meeting point, advancing both at **speed 1**, they will march $L$ steps and meet precisely at the **cycle entry node**.
 3. **Cycle Length**: Once at the entry node, freeze `slow` and walk `fast` by 1 until it returns to `slow`, counting steps.
 
 ---
 
 ## 2. Big Tech Interviewer Phrasings (Real-World Stories)
+
+These are hypothetical interview scenarios for intuition, not claims about the companies' internal implementations. Each scenario assumes a stable chain with one successor per node; arbitrary branching graphs require different cycle-detection algorithms.
 
 ### 🚗 Uber — Driver Reassignment Infinite Loop Detector
 > "In Uber's ride-matching dispatch system, when an assigned driver cancels, the dispatch graph chains the trip request to the next nearest driver candidate. If bad concurrency or circular routing occurs, candidate A points to B, B points to C, and C points back to A, causing an infinite dispatch storm that locks matching threads. Given this singly linked delegation chain, detect if an infinite loop exists, locate the driver who initiated the cyclic handoff, and calculate how many drivers are trapped in the loop."
@@ -87,9 +86,9 @@ Because the relative distance between them decreases by **strictly 1 node** on e
 
 🗣️ **Interviewer:** "If moving Fast by 2 catches Slow, wouldn't moving Fast by 3 or 4 catch Slow faster?"
 
-🧑‍💻 **Candidate:** "Not necessarily, and it actually breaks the guaranteed collision!
-- If Fast moves by 3, relative speed is $3 - 1 = 2$ nodes per tick. The gap decreases by 2 each turn ($d, d-2, d-4, \dots$). If the cycle length is even and the initial gap is odd, Fast could continuously leap over Slow, depending on modular congruence.
-- Furthermore, stepping by 3 requires checking `fast->next`, `fast->next->next`, and `fast->next->next->next` for null safety on every iteration, introducing extra branch mispredictions. Speed 2 is optimal, simplest, and mathematically airtight."
+🧑‍💻 **The Real-Talk Pro Answer:** "With both pointers starting at head, speed 3 still eventually detects a cycle. At tick $t$, their distance difference is $2t$; a sufficiently large $t$ makes that a multiple of the cycle length. But it does not preserve the standard entry-reset rule.
+
+For example, use a one-link prefix A and the four-node cycle B, C, D, E. Slow +1 and fast +3 first meet at C on tick 2. Resetting slow to A and moving both by 1 puts them at B and D after one step. They remain two positions apart forever. Speeds 1 and 2 give the specific congruence needed for the reset proof, so I'll keep that proven recipe."
 
 ---
 
@@ -98,11 +97,10 @@ Because the relative distance between them decreases by **strictly 1 node** on e
 🗣️ **Interviewer:** "Walk me through the algebra again. Why are you so confident `slow` and `fast` will meet at the cycle entry when moving at the same speed?"
 
 🧑‍💻 **Candidate:** "Let $L$ be the distance before the cycle, $C$ be the cycle length, and $k$ be the distance from cycle start to the meeting node.
-- $\text{dist}(slow) = L + k$.
-- $\text{dist}(fast) = 2(L + k) = L + k + m \cdot C$.
-- Simplifying gives $L + k = m \cdot C \implies L = m \cdot C - k = (m - 1)C + (C - k)$.
-Notice what $(C - k)$ represents: it is the distance from the meeting point to finish the rest of the cycle back to the entry point!
-So if one pointer starts at `head` (walking $L$ steps) and another starts at the meeting point (walking $(m - 1)$ full loops plus $(C - k)$ steps), they both arrive at the exact entry node at the same time after $L$ steps."
+- At detection tick $t$, slow travelled $t$ links and fast travelled $2t$.
+- Their difference is $t = mC$, because they occupy the same cycle node.
+- Slow's distance is $t = L + k + qC$, including any full laps it already made. Therefore $L + k \equiv 0 \pmod C$.
+After another $L$ links, the pointer at meeting offset $k$ reaches offset zero: the entry. The pointer reset to head reaches that same entry after $L$ links. Before then, the head pointer is in the prefix and the meeting pointer is in the cycle, so they cannot meet earlier. If $L = 0$, they already meet at head without any reset steps."
 
 ---
 
@@ -139,7 +137,7 @@ Map this problem to a linked list cycle! Treat each index $i$ as a node pointing
 > "What happens if another thread concurrently deletes nodes or prepends nodes while your cycle detection algorithm runs?"
 
 🧑‍💻 **Approach:**
-In a concurrent environment, pointers can be invalidated mid-flight, causing use-after-free or dangling pointer crashes. We would require Hazard Pointers or Read-Copy-Update (RCU) epoch-based memory reclamation to ensure nodes cannot be physically freed while `slow` or `fast` hold active references.
+In a concurrent environment, nodes can be reclaimed mid-flight and links can change during traversal. A sound design needs both safe node lifetimes and a stable successor relation, such as an immutable snapshot or appropriate locking. Hazard pointers or RCU can address reclamation when used correctly, but do not by themselves make this sequential Floyd proof valid for changing links. Unsynchronized reads and writes to ordinary C++ pointer fields can also be data races.
 
 ---
 
@@ -186,9 +184,9 @@ pair<ListNode*, int> cycleInLinkedList(ListNode* head) {
 | Approach | Time | Space | Mental Complexity | When to Pick in an Interview |
 |---|---|---|---|---|
 | **Floyd's Tortoise & Hare** | $\mathcal{O}(N)$ | $\mathcal{O}(1)$ | ⭐⭐ Medium | ✅ **The FAANG Gold Standard** — optimal time & space, zero data mutation |
-| **`std::unordered_set` Hashing** | $\mathcal{O}(N)$ | $\mathcal{O}(N)$ | ⭐ Low | Quick brute-force baseline when interviewer asks for initial working draft |
+| **`std::unordered_set` Hashing** | Expected $\mathcal{O}(N)$ | $\mathcal{O}(N)$ | ⭐ Low | Quick brute-force baseline; store addresses and walk one lap to obtain length |
 | **Node Value Mutation (Sentinel)** | $\mathcal{O}(N)$ | $\mathcal{O}(1)$ | ⭐ Low | ❌ **Dangerous** — breaks with existing values, corrupts caller memory |
-| **Reverse List Traversal** | $\mathcal{O}(N)$ | $\mathcal{O}(1)$ | ⭐⭐⭐ High | ❌ If a cycle exists, `reverseList` loops forever and destroys list structure |
+| **In-place reversal as a detector** | Implementation-dependent | $\mathcal{O}(1)$ | ⭐⭐⭐ High | ❌ Changes links and does not directly provide the required entry and length |
 
 ---
 
@@ -208,9 +206,9 @@ pair<ListNode*, int> cycleInLinkedList(ListNode* head) {
 ## 8. Complexity in Plain English
 
 - **Time Complexity**: $\mathcal{O}(N)$
-  - **Phase 1 (Cycle Detection)**: If there is no cycle, `fast` reaches the end in $N / 2$ steps. If there is a cycle with non-cyclic prefix $L$ and cycle length $C$, `slow` enters the cycle in $L$ steps. Once inside, `fast` is at most $C$ steps behind and catches `slow` in $< C$ steps. Total Phase 1 steps $\le L + C = N$.
+  - **Phase 1 (Cycle Detection)**: If there is no cycle, fast reaches null or a node whose next is null after about $N / 2$ ticks. With a non-cyclic prefix $L$ and cycle length $C$, slow enters the cycle after $L$ steps. A positive meeting occurs within at most $C$ further ticks; when $L = 0$, this allows the full first lap. Total Phase 1 ticks $\le L + C = N$.
   - **Phase 2 (Entry Node)**: Takes exactly $L$ steps ($\le N$).
   - **Phase 3 (Cycle Length)**: Takes exactly $C$ steps ($\le N$).
-  - **Total Steps**: $\le 3N \in \mathcal{O}(N)$. On a $10^5$-node list, this executes in $< 3$ ms in C++.
+  - **Total Phase Iterations**: Detection takes at most $L + C$ ticks, entry search takes $L$, and counting covers $C$ links. Thus the total is at most $2(L + C)$, with a constant number of pointer operations per tick. For an acyclic list, time is also $\mathcal{O}(N)$. Millisecond runtime depends on hardware and memory layout; no fixed benchmark is implied.
 - **Space Complexity**: $\mathcal{O}(1)$
-  - Exactly two pointer variables (`slow`, `fast`) and one integer counter (`len`). Total auxiliary RAM is $2 \times 8 + 4 = 20$ bytes. Zero dynamic heap allocations.
+  - Two pointer variables (`slow`, `fast`) and one integer counter (`len`), with no allocation inside the function. Exact storage depends on pointer width, alignment and compiler decisions. The driver's allocated list is input storage, separate from auxiliary space.
