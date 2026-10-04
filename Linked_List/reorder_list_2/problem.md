@@ -2,6 +2,10 @@
 
 *(Also known as: Segregate Alternate Nodes, Reverse Even Chain, and Append)*
 
+**Visual revision guides:** [Iterative reorder — five pointer diagrams](./iterative_reversal.md) · [Recursive reversal helper — three call/unwind diagrams](./recursive_reversal.md).
+
+> **Pointer clarification:** On `[1, 2, 3]`, `odd->next && even->next` short-circuits at the null odd-tail link. Putting `even->next` first does dereference null. The visual guides trace the saved implementation and explain its explicit `even != nullptr && even->next != nullptr` guard.
+
 ---
 
 ## 1. Problem Summary & The "Aha!" Moment
@@ -28,7 +32,7 @@
 
   🧑‍💻 *Candidate:* *"While dumping pointers into a vector takes $\mathcal{O}(N)$ time, it requires $\mathcal{O}(N)$ extra auxiliary heap memory. In memory-constrained production environments or low-level kernel drivers, allocating dynamic vectors incurs runtime allocator latency, cache thrashing, and potential memory fragmentation. Because we already own all the pointers and node structures, we can execute this transformation strictly in-place with $\mathcal{O}(1)$ auxiliary space."*
 
-  🗣️ *Interviewer:* *"What happens if a candidate writes a while-loop like `while (curr_odd->next && curr_even->next)`?"*
+  🗣️ *Interviewer:* *"What happens if a candidate writes a while-loop like `while (curr_even->next && curr_odd->next)`?"*
 
   🧑‍💻 *Candidate:* *"That is one of the most dangerous traps in linked list questions!
   Consider an odd-length list like `1 -> 2 -> 3`.
@@ -283,7 +287,7 @@ public:
 
 ## 7. Pitfalls & Easy Code Bugs to Avoid
 
-1. **The Odd-Length Loop Crash (`while (curr_odd->next && curr_even->next)`)**:
+1. **The Odd-Length Loop Crash (`while (curr_even->next && curr_odd->next)`)**:
    - For an odd-length list ($N = 3$), `curr_even` becomes `nullptr` at the end of iteration 1.
    - On the next condition evaluation, `curr_even->next` crashes with a segmentation fault.
    - **Fix**: Use `while (even != nullptr && even->next != nullptr)`.
