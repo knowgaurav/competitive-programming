@@ -13,22 +13,19 @@ struct ListNode {
 
 
 ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-    //Complete the function
-    ListNode* curr_a = headA, *curr_b = headB;
+    if (!headA || !headB) return nullptr;
 
-    while(curr_a){
-        curr_a->val *= -1;
-        curr_a = curr_a->next;
+    ListNode *a = headA;
+    ListNode *b = headB;
+
+    // Both pointers traverse lenA + lenB nodes total.
+    // They either meet at the intersection node or both hit nullptr simultaneously.
+    while (a != b) {
+        a = (a == nullptr) ? headB : a->next;
+        b = (b == nullptr) ? headA : b->next;
     }
 
-    while(curr_b){
-        if(curr_b->val < 0){
-            curr_b->val *= -1;
-            return curr_b;
-        }
-
-        curr_b = curr_b->next;
-    }
+    return a;
 }
 
 
