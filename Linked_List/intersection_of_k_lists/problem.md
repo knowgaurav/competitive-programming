@@ -1,5 +1,9 @@
 # 🔗 Intersection of K Linked Lists
 
+**Visual revision guides:** [Length alignment and lockstep scan](./length_alignment.md) · [Recursive divide-and-conquer and two-pointer swapping](./recursive_divide_and_conquer.md).
+
+**Saved-code reality:** the first implementation stores K lengths, mutates the caller's head entries, compares values, and lacks an empty-vector guard. Its value comparison relies on `GetList` treating values as unique object IDs. The second compares pointers and preserves heads, but has no null-result pruning. The file contains two complete programs with duplicate definitions; select or separate them before compiling. The guides explain each independently without changing the source.
+
 ---
 
 ## 1. Problem Summary & The "Aha!" Moment
@@ -85,8 +89,8 @@ However, **Divide-and-Conquer** shines in **distributed and multi-threaded syste
 - Pointer A travels $a + c$ nodes to reach `nullptr`, then restarts at `headB` and travels $b$ nodes $\to$ total steps: $a + c + b$.
 - Pointer B travels $b + c$ nodes to reach `nullptr`, then restarts at `headA` and travels $a$ nodes $\to$ total steps: $b + c + a$.
 
-Because $(a + c + b) = (b + c + a)$, both pointers step into the intersection node $X$ on the exact same tick!
-If there is no intersection ($c = 0$), both pointers travel $a + b$ steps and hit `nullptr` simultaneously, terminating the loop safely."*
+Because $(a + c + b) = (b + c + a)$, switching routes cancels the private-prefix length difference. For the actual ternary updates, null-to-head switching adds one loop update: if $a \ne b$, both reach $X$ after $a+b+c+1$ updates; if $a=b$, they meet on the first traversal after $a$ updates.
+For disjoint lists of unequal lengths $A$ and $B$, both reach null after $A+B+1$ updates. Equal-length disjoint lists reach null together after $A$ updates. The bound is still linear in the two lengths."*
 
 ---
 
@@ -103,7 +107,7 @@ When we intersect the chain starting at 10 with List 2, our two-pointer search w
 
 🗣️ **Interviewer:** *"Why not just put every node address from List 0 into a hash set, and test membership?"*
 
-🧑‍💻 **Candidate:** *"You can, but it requires $\mathcal{O}(N)$ auxiliary space for the set. Furthermore, for $K$ lists, a node is only valid if it appears in **all** $K$ lists. You would either need a frequency map $\mathcal{O}(K \cdot N)$ memory or sequential set filtering.
+🧑‍💻 **Candidate:** *"You can, but it requires $\mathcal{O}(N)$ auxiliary space for the set. Furthermore, for $K$ lists, a node is only valid if it appears in **all** $K$ lists. Sequential filtering can retain only first-list candidates in $\mathcal{O}(N)$ storage; a frequency map over every distinct node can require up to $\mathcal{O}(K \cdot N)$ storage.
 The two-pointer technique uses **$\mathcal{O}(1)$ space**, avoiding dynamic heap allocations, hash collisions, and cache misses."*
 
 ---
@@ -114,7 +118,7 @@ The two-pointer technique uses **$\mathcal{O}(1)$ space**, avoiding dynamic heap
 > **Scenario:** The lists are too long to fit in RAM all at once, but you can stream node IDs sequentially.
 > **Approach:** 
 > 1. Compute the lengths of all $K$ lists in a single streaming pass (or query their metadata).
-> 2. Compare the terminal (tail) node IDs. If any list has a different tail node ID, return `nullptr` immediately without loading nodes!
+> 2. Compare the terminal (tail) node IDs, obtained during that pass or from metadata. If any list has a different tail identity, return `nullptr`. Without metadata, obtaining these IDs still requires traversing the streams.
 > 3. Stream the heads forward to equalize their remaining lengths to $\min(L_1, \dots, L_K)$, then step all $K$ streams in lockstep until all $K$ node IDs match simultaneously.
 
 ---
@@ -131,7 +135,7 @@ The two-pointer technique uses **$\mathcal{O}(1)$ space**, avoiding dynamic heap
 ### 🔥 Curveball 3: "DAG / Multiple Confluences Instead of Singly-Linked Lists"
 > **Scenario:** Nodes can have multiple outgoing edges (general Directed Acyclic Graph).
 > **Approach:**
-> Singly-linked list invariants no longer hold because paths can diverge after meeting. The problem elevates to finding the **Lowest Common Ancestor (LCA)** in a DAG or finding the common topological reachability intersection using BFS / Kahn's algorithm in $\mathcal{O}(V + E)$.
+> Singly-linked list invariants no longer hold because paths can diverge after meeting. Clarify what “first” means: a DAG may have multiple incomparable common reachable nodes. One straightforward alternative computes the reachable set from each head, intersects those sets, and then applies the agreed ordering rule. Separate traversals cost up to $\mathcal{O}(K(V+E))$; a general linear-time or unique-LCA claim needs additional structure.
 
 ---
 
@@ -139,9 +143,10 @@ The two-pointer technique uses **$\mathcal{O}(1)$ space**, avoiding dynamic heap
 
 ### Recommended: Two-Pointer Swap Primitive + Divide-and-Conquer
 
+This excerpt matches the saved second implementation's algorithm. It does not include optional null-result pruning; [the visual guide](./recursive_divide_and_conquer.md) shows the resulting work.
+
 ```cpp
 ListNode* getTwoIntersectionNode(ListNode *headA, ListNode *headB) {
-    if (!headA || !headB) return nullptr;
     ListNode *l1 = headA, *l2 = headB;
     while (l1 != l2) {
         l1 = (l1 == nullptr) ? headB : l1->next;
@@ -150,13 +155,11 @@ ListNode* getTwoIntersectionNode(ListNode *headA, ListNode *headB) {
     return l1;
 }
 
-ListNode* mergeLists(const vector<ListNode*>& lists, int l, int r) {
-    if (l > r) return nullptr;
+ListNode* mergeLists(vector<ListNode*>& lists, int l, int r) {
     if (l == r) return lists[l];
-    int mid = l + (r - l) / 2;
+    int mid = (l + r) / 2;
     ListNode* left = mergeLists(lists, l, mid);
     ListNode* right = mergeLists(lists, mid + 1, r);
-    if (!left || !right) return nullptr; // Short-circuit early
     return getTwoIntersectionNode(left, right);
 }
 ```
@@ -167,7 +170,7 @@ ListNode* mergeLists(const vector<ListNode*>& lists, int l, int r) {
 |---|---|---|---|---|
 | **Divide & Conquer (D&C)** | $\mathcal{O}(K \cdot N)$ | $\mathcal{O}(\log K)$ stack | ⭐⭐ Medium | **Default choice** when asked for elegant modular or parallelizable solution |
 | **Linear Accumulator (Fold)** | $\mathcal{O}(K \cdot N)$ | $\mathcal{O}(1)$ strictly | ⭐ Low | Best for memory-constrained systems or early-exit optimization |
-| **Length Alignment (Diff-Walk)** | $\mathcal{O}(K \cdot N)$ | $\mathcal{O}(1)$ strictly | ⭐⭐ Medium | Solid alternative; requires explicit length counting and tail verification |
+| **Implemented Length Alignment** | $\mathcal{O}(K \cdot N)$ | $\mathcal{O}(K)$ length vector | ⭐⭐ Medium | Aligns suffix distances; saved version consumes head entries and compares values |
 | **Hash Set / Address Map** | $\mathcal{O}(K \cdot N)$ | $\mathcal{O}(N)$ heap | ⭐ Low | Good for rapid prototyping; rejected if interviewer demands $\mathcal{O}(1)$ space |
 | **Value Matching (Flawed)** | $\mathcal{O}(K \cdot N)$ | $\mathcal{O}(N)$ | ❌ Broken | **Never** — fails on duplicate integer values in distinct nodes |
 
@@ -182,14 +185,15 @@ ListNode* mergeLists(const vector<ListNode*>& lists, int l, int r) {
   ```
   If lists are disjoint and of equal length, neither pointer ever hits `nullptr`, creating an infinite loop. Always swap when `l1 == nullptr`.
 
-- 🐛 **Pitfall 2: Forgetting the Null Short-Circuit in D&C:**
-  If the left subtree returns `nullptr` (`left == nullptr`), passing it into `getTwoIntersectionNode(nullptr, right)` will correctly yield `nullptr`, but causes redundant work. Always check `if (!left || !right) return nullptr;` immediately to prune the recursion branch.
+- 🐛 **Pitfall 2: Claiming Pruning That the Code Does Not Perform:**
+  The saved version evaluates both subtrees and passes even null results into the helper. A null check before the helper can skip that traversal. A check immediately after the left recursive call, before evaluating the right, can additionally skip the right subtree. These are optional improvements, not correctness requirements or existing behavior.
 
-- 🐛 **Pitfall 3: Assuming Pairwise Intersections Imply Global Intersection:**
-  Checking that list $(0, 1)$ intersect, $(1, 2)$ intersect, and $(0, 2)$ intersect does **NOT** guarantee that all three intersect at the same node. You must intersect the *resulting confluence heads*, not just verify pairwise connectivity.
+- 🐛 **Pitfall 3: Returning the First Pair's Answer as the Global Answer:**
+  For finite, nonempty, acyclic singly linked lists, full pairwise intersection does imply a shared terminal node and therefore a global common suffix. It does not identify the earliest node shared by all lists: the first pair may meet at P while another list joins only at X downstream. Intersect the resulting suffix representatives to locate X.
 
 - 🐛 **Pitfall 4: Mutating List Nodes or Pointers:**
   Reversing lists or altering node pointers destroys the caller's graph structure and breaks other lists that share those nodes downstream.
+  Advancing entries in a caller-owned head vector is a separate side effect: the saved length-alignment version does this without changing any `next` link. State that behavior explicitly.
 
 ---
 
@@ -201,8 +205,9 @@ ListNode* mergeLists(const vector<ListNode*>& lists, int l, int r) {
   - Level 0 performs $K/2$ intersections of lists of length $\le N \implies \frac{K}{2} \cdot 2N = K \cdot N$ operations.
   - Level 1 performs $K/4$ intersections of lists of length $\le N \implies \frac{K}{4} \cdot 2N = \frac{K}{2} \cdot N$ operations.
   - Total operations sum to $K \cdot N \left(1 + \frac{1}{2} + \frac{1}{4} + \dots\right) = \mathcal{O}(K \cdot N)$.
-- For $K = 500$ and $N = 10{,}000$, total pointer steps $\approx 5 \times 10^6$, executing in **under 15 ms** in modern C++.
+- Runtime in milliseconds requires an actual benchmark and depends on allocations, locality, hardware, and input shape. No benchmark is claimed here. More precisely, tree overhead gives $\mathcal{O}(K(N+1))$, covering the all-null case with $N=0$.
 
 ### 💾 Space Complexity: $\mathcal{O}(\log K)$ (D&C) or $\mathcal{O}(1)$ (Iterative)
-- **Divide-and-Conquer**: The recursion tree depth is strictly $\lceil \log_2 K \rceil$. For $K = 1024$, the call stack is only 10 frames ($\approx 1 \text{ KB}$ of RAM).
+- **Divide-and-Conquer**: For $K \ge 1$, the longest descent has at most $\lceil \log_2 K \rceil + 1$ live `mergeLists` frames, including the leaf. For $K = 1024$, that is 11 such frames; entry/helper frames add constant depth. Byte usage depends on compiler and build settings.
+- **Implemented Length Alignment**: Stores K integer lengths, using $\mathcal{O}(K)$ auxiliary space, and reuses the caller's head vector for frontiers.
 - **Sequential Accumulator**: Uses strictly $\mathcal{O}(1)$ auxiliary space (a single pointer variable `common`), utilizing zero heap memory.
