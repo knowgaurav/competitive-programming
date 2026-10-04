@@ -1,5 +1,9 @@
 # Big Tech Interview Field Notes: Copy List with Random Pointer
 
+**Visual revision guide:** [Three-pass interweaving walkthrough](./interweaving.md), with five Excalidraw SVG diagrams.
+
+**Implemented ownership contract:** `solution.cpp` deletes the original nodes in pass 3. It consumes the input; it does not restore the original list. Standard non-destructive copying requires a different separation step.
+
 ---
 
 ## 1. Problem Summary & The "Aha!" Moment
@@ -162,7 +166,7 @@ ListNode* copyRandomListHashMap(ListNode* head) {
 | :--- | :--- | :--- | :--- |
 | **Time Complexity** | $\mathcal{O}(N)$ average | $\mathcal{O}(N)$ deterministic | $\mathcal{O}(N^2)$ |
 | **Auxiliary Space** | $\mathcal{O}(N)$ (~40 bytes/node) | $\mathcal{O}(1)$ | $\mathcal{O}(1)$ |
-| **Input Mutability** | Read-Only (Non-destructive) | Temporarily Mutates Input | Read-Only |
+| **Input Mutability** | Read-Only (Non-destructive) | Mutates and deletes original nodes | Read-Only |
 | **Thread Safety** | Safe for concurrent readers | Unsafe during execution | Fully thread-safe |
 | **Cache Performance** | Poor (hash table indirection) | Excellent (adjacent allocations) | Poor |
 | **Best Used When...** | Input is immutable / concurrent | Memory is strictly constrained | Extreme embedded constraints |
