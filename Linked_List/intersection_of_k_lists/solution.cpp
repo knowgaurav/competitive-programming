@@ -11,50 +11,72 @@ struct ListNode {
     ListNode(int x, ListNode *next) : val(x), next(next) {}
 };
 
-// Core Primitive: Two-pointer swap technique to find the intersection node of 2 lists.
-// Time Complexity:  O(L1 + L2)
-// Auxiliary Space:  O(1)
-// If lists merge, both pointers meet at the confluence node after swapping heads.
-// If disjoint, both hit NULL simultaneously after traversing (len1 + len2) nodes.
-ListNode *getTwoIntersectionNode(ListNode *headA, ListNode *headB) {
-    ListNode* l1 = headA, *l2 = headB;
-    while(l1 != l2) {
-        l1 = (l1 == NULL) ? headB : l1->next;
-        l2 = (l2 == NULL) ? headA : l2->next;
-    }
-    return l1;
-}
-
-// Divide and Conquer (Tournament-Tree Reduction):
-// Recursively partitions K lists into two halves until single lists remain,
-// then pairwise merges/intersects them back up.
-// Recurrence: T(K) = 2*T(K/2) + O(N) -> Total Time: O(K * N)
-// Recursion depth: O(log K) stack frames.
-ListNode* mergeLists(vector<ListNode*>& lists, int l, int r) {
-    if (l == r) {
-        return lists[l];
-    }
-    
-    int mid = (l + r) / 2;
-    
-    ListNode* head1 = mergeLists(lists, l, mid);
-    ListNode* head2 = mergeLists(lists, mid + 1, r);
-    
-    return getTwoIntersectionNode(head1, head2);
-}
-
-// Master caller for K lists intersection using Divide and Conquer.
+// ============================================================================
+// Approach 1: Length Alignment & Lockstep Scan
+// ----------------------------------------------------------------------------
+// Strategy:
+// 1. Traverse all K lists to determine each list's length and find min_len.
+// 2. Since any common intersection tail shared by ALL K lists can be at most
+//    min_len nodes long, advance pointers of longer lists forward by (len[i] - min_len).
+// 3. March all lists in lockstep, checking when all K lists coincide.
+// Time Complexity:  O(K * N) where N is the maximum list length
+// Auxiliary Space:  O(K) for storing list lengths
+// ============================================================================
 ListNode* getKIntersectionNode(vector<ListNode*>& lists) {
-    if(lists.empty()) {
-        return NULL;
+    // Complete the function
+    int N = lists.size();
+    vector<int> len(N, 0);
+    int min_len = INT_MAX;
+
+    // Step 1: Compute length of each list and identify the shortest list length
+    for(int i=0; i<N; i++){
+        ListNode* curr = lists[i];
+
+        while(curr){
+            len[i] += 1;
+            curr = curr->next;
+        }
+
+        min_len = min(min_len, len[i]);
     }
-    
-    return mergeLists(lists, 0, (int)lists.size() - 1);
+
+    // Step 2: Fast-forward longer lists so all lists have equal remaining length (min_len)
+    for(int i=0; i<N; i++){
+        int move_req = len[i] - min_len;
+
+        while(move_req--){
+            lists[i] = lists[i]->next;
+        }
+    }
+
+    // Step 3: Advance all lists forward simultaneously and compare values/nodes
+    ListNode* curr = lists[0];
+
+    while(curr){
+        int count = 1;
+
+        // Check if all other (N - 1) lists match at the current aligned position
+        for(int i=1; i<N; i++){
+            if(curr->val == lists[i]->val){
+                count += 1;
+            }
+
+            lists[i] = lists[i]->next;
+        }
+
+        // If all N lists agree on the current node, intersection found
+        if(count == N){
+            return curr;
+        }
+
+        curr = curr->next;
+    }
+
+    return nullptr;
 }
 
-// Utility: Builds K linked lists with shared nodes from input 2D array.
-// Uses a map (value -> ListNode*) to identify shared confluence nodes across lists.
-// Once an existing node is encountered, links to it and terminates the branch.
+// Utility: Builds K linked lists with shared confluent nodes from 2D array input.
+// Re-uses existing nodes when an already-encountered value is seen.
 vector<ListNode*> GetList(vector<vector<int>> &num, int K) {
     vector<ListNode*> head(K), cur(K);
 
@@ -126,10 +148,22 @@ int main()
     return 0;
 }
 
-// ============================================================================
-// Optimal Approach (Divide and Conquer Tournament Tree)
-// ============================================================================
 
+
+// ============================================================================
+// Optimal Solution: Divide and Conquer (Tournament Tree) with 2-Pointer Swap
+// ----------------------------------------------------------------------------
+// Strategy:
+// 1. Core 2-List Primitive (getTwoIntersectionNode):
+//    - Two pointers switch heads upon reaching end of list.
+//    - Both pointers traverse exactly (lenA + lenB) distance to synchronize at intersection.
+//    - O(1) strictly auxiliary space.
+// 2. Divide and Conquer (mergeLists):
+//    - Recursively splits K lists into halves, finding intersections of left and right subsets.
+//    - Combines results bottom-up in O(log K) recursion tree depth.
+// Time Complexity:  O(K * N)
+// Auxiliary Space:  O(log K) call stack frames
+// ============================================================================
 #include <bits/stdc++.h>
 
 using namespace std;
@@ -142,7 +176,7 @@ struct ListNode {
     ListNode(int x, ListNode *next) : val(x), next(next) {}
 };
 
-// Two-Pointer Intersection Finder for 2 lists (O(N) Time, O(1) Space)
+// Two-Pointer Intersection Finder for 2 lists (O(1) Auxiliary Space)
 ListNode *getTwoIntersectionNode(ListNode *headA, ListNode *headB) {
     ListNode* l1 = headA, *l2 = headB;
     while(l1 != l2) {
@@ -166,7 +200,7 @@ ListNode* mergeLists(vector<ListNode*>& lists, int l, int r) {
     return getTwoIntersectionNode(head1, head2);
 }
 
-// Entry point: Divide and conquer over list range [0, K-1]
+// Entry point for K lists intersection using Divide and Conquer
 ListNode* getKIntersectionNode(vector<ListNode*>& lists) {
     if(lists.empty()) {
         return NULL;
@@ -175,7 +209,7 @@ ListNode* getKIntersectionNode(vector<ListNode*>& lists) {
     return mergeLists(lists, 0, (int)lists.size() - 1);
 }
 
-// Confluent list constructor
+// Utility: Builds K linked lists with shared confluent nodes from 2D array input
 vector<ListNode*> GetList(vector<vector<int>> &num, int K) {
     vector<ListNode*> head(K), cur(K);
 
