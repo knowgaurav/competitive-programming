@@ -24,6 +24,8 @@ Read the diagram from top to bottom:
 4. The green arrows merge the singletons into `2, 4` and `1, 3`.
 5. Merge those two sorted chains into `1, 2, 3, 4`.
 
+The letters below the nodes are object identities: A carries `4`, B carries `2`, C carries `1`, and D carries `3`. The final chain is C, B, D, A. Notice how the values stay attached to their original objects while the links change.
+
 The picture shows the dependency tree. Actual execution sorts the left half first, sorts the right half next, then merges their returned heads.
 
 **The aha moment:** an array merge usually needs a buffer; a linked-list merge can attach the existing nodes directly. The sorting routine allocates no new data nodes. Its temporary dummy node only helps build the result.
@@ -78,14 +80,16 @@ Your convention chooses the first middle for even lengths. A common alternative 
 
 ## 3. The merge: move one front pointer at a time
 
-![Diagram 3: The comparisons and pointer advances for merging two sorted runs](./assets/diagram3_merge_pointer_timeline.svg)
+![Diagram 3: Two sorted input runs are rewired into a single chain, with the next links drawn as a weave](./assets/diagram3_merge_pointer_timeline.svg)
 
-Let's give the two friends the sorted runs `[2, 4]` and `[1, 3]`. Follow the timeline:
+Let's give the two friends the sorted runs `[2, 4]` and `[1, 3]`. The left side shows those original runs; the right side shows the new links as a weave. Follow the three numbered green arrows:
 
 1. Compare `2` and `1`. Take node `1` from the right; move `l2` to `3`.
 2. Compare `2` and `3`. Take node `2` from the left; move `l1` to `4`.
 3. Compare `4` and `3`. Take node `3` from the right; `l2` becomes null.
 4. The remaining left suffix `[4]` is already sorted. Attach it with one pointer assignment.
+
+In the weave, node C (`1`) points upward to B (`2`), B points diagonally to D (`3`), and D points upward to A (`4`). The bottom row straightens that same chain so you can check the order. At the end, `curr` remains at D: attaching the leftover suffix does not advance `curr` again. The `l1` suffix pointer still identifies A.
 
 After each choice, `curr` moves to the chosen node. The source pointer and the result tail have different jobs: `l1` / `l2` track the unconsumed runs; `curr` tracks the end of the chosen prefix.
 
@@ -141,9 +145,11 @@ Imagine an Uber dispatch practice scenario where two driver records have the sam
 
 ## 5. The halving invariant and the space bill
 
-![Diagram 5: One active recursion path shrinks from eight nodes to one, with time and space takeaways](./assets/diagram5_interview_flashcard.svg)
+![Diagram 5: Eight nodes remain across each split level while one active path produces four live stack frames](./assets/diagram5_interview_flashcard.svg)
 
-Follow the staircase: `8`, `4`, `2`, `1`. Each call roughly halves the number of nodes it owns. That gives O(log n) stack depth.
+Read the rows on the left: the same eight values appear at every depth. The brackets separate the runs, and the orange nodes identify one active call path. Follow its sizes: `8`, `4`, `2`, `1`. Each call roughly halves the number of nodes it owns. That gives O(log n) stack depth.
+
+Now look at the stack on the right. At the singleton, `helper(1 node)` sits above its waiting ancestors for `2`, `4`, and `8` nodes. Four frames are live in this eight-node example. The blue sibling runs will be handled later; they do not all occupy the stack together.
 
 **The five-second time proof:** at one recursion depth, the disjoint segments contain at most n nodes altogether. Finding their middles and merging their runs costs O(n) across that depth. There are O(log n) depths, so total sorting time is O(n log n). The initial scan to locate the tail adds O(n).
 
@@ -162,9 +168,9 @@ For the strict O(1) auxiliary-space follow-up, use iterative bottom-up merge sor
 | 1 | Blue branches, green convergence | Small sorted runs are easy to combine | “Split recursively, then reconnect existing nodes in sorted order.” |
 | 2 | Slow at `2`, end at `3` | Boundaries must agree | “My helper includes end; the guard selects the first middle for even lengths.” |
 | 3 | Save, then red cut | Keep access to both halves | “Save mid's successor, then set mid->next to null.” |
-| 4 | Comparison timeline | Fronts reveal the next minimum | “Append the smaller front, advance that source and the tail, then attach the suffix.” |
+| 4 | Green links weave C, B, D, A | Fronts reveal the next minimum | “Append the smaller front, advance that source and the tail, then attach the suffix.” |
 | 5 | `5A` and `5B` | Equal values still have identity | “Less-than sorts values; less-than-or-equal makes left nodes win ties for stability.” |
-| 6 | `8 → 4 → 2 → 1` staircase | Halving controls depth | “O(n log n) time, O(log n) stack; bottom-up removes recursion.” |
+| 6 | Eight nodes per row; four live frames | Halving controls depth | “O(n log n) time, O(log n) stack; bottom-up removes recursion.” |
 
 Try saying this once without looking:
 
