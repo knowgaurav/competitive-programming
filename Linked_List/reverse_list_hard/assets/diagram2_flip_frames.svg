@@ -74,10 +74,10 @@
   <path d="M 450 145 L 490 145" fill="none" stroke="#868e96" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 560 145 L 600 145" fill="none" stroke="#868e96" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 670 145 L 710 145" fill="none" stroke="#868e96" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="150.75">prev is seeded</text>
   </g>
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="172.75">with nextGroup</text>
   </g>
   <g fill="#1e1e1e" font-size="20" font-weight="700">
@@ -119,10 +119,10 @@
   <path d="M 560 285 L 600 285" fill="none" stroke="#868e96" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 670 285 L 710 285" fill="none" stroke="#868e96" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 415 320 L 415 345 L 745 345 L 745 320" fill="none" stroke="#ea580c" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="290.75">tail 1 already</text>
   </g>
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="312.75">points at 4!</text>
   </g>
   <g fill="#1e1e1e" font-size="20" font-weight="700">
@@ -164,10 +164,10 @@
   <path d="M 670 425 L 710 425" fill="none" stroke="#868e96" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 415 460 L 415 485 L 745 485 L 745 460" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 490 445 L 450 445" fill="none" stroke="#ea580c" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="430.75">same move,</text>
   </g>
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="452.75">one hop on</text>
   </g>
   <g fill="#1e1e1e" font-size="20" font-weight="700">
@@ -209,10 +209,10 @@
   <path d="M 415 600 L 415 625 L 745 625 L 745 600" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 490 585 L 450 585" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 600 585 L 560 585" fill="none" stroke="#ea580c" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="570.75">curr == nextGroup</text>
   </g>
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="592.75">so we stop</text>
   </g>
   <g fill="#1e1e1e" font-size="20" font-weight="700">
@@ -251,10 +251,10 @@
   <path d="M 490 725 L 450 725" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 600 725 L 560 725" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 295 690 L 295 676 L 635 676 L 635 690" fill="none" stroke="#ea580c" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#495057" font-size="15" font-weight="500">
+  <g fill="#495057" font-size="16" font-weight="500">
     <text x="800" y="710.75">result:</text>
   </g>
-  <g fill="#15803d" font-size="15" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="800" y="732.75">3 → 2 → 1 → 4</text>
   </g>
   <path d="M 170 795 L 220 795" fill="none" stroke="#868e96" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />

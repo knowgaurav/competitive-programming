@@ -65,31 +65,31 @@
     <text x="725" y="182">Splice &amp; advance</text>
   </g>
   <rect x="50" y="205" width="200" height="70" rx="10" fill="#1e1e2e" stroke="#1e1e2e" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#a5d8ff" font-size="15" font-weight="500">
+  <g fill="#a5d8ff" font-size="16" font-weight="500">
     <text x="62" y="229.75">dummy.next = head</text>
   </g>
-  <g fill="#a5d8ff" font-size="15" font-weight="500">
+  <g fill="#a5d8ff" font-size="16" font-weight="500">
     <text x="62" y="256.75">prevGroup = &amp;dummy</text>
   </g>
   <rect x="270" y="205" width="200" height="70" rx="10" fill="#1e1e2e" stroke="#1e1e2e" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#d0bfff" font-size="15" font-weight="500">
+  <g fill="#d0bfff" font-size="16" font-weight="500">
     <text x="282" y="229.75">kth = prevGroup</text>
   </g>
-  <g fill="#d0bfff" font-size="15" font-weight="500">
+  <g fill="#d0bfff" font-size="16" font-weight="500">
     <text x="282" y="256.75">hop K; null? break</text>
   </g>
   <rect x="490" y="205" width="200" height="70" rx="10" fill="#1e1e2e" stroke="#1e1e2e" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#ffd8a8" font-size="15" font-weight="500">
+  <g fill="#ffd8a8" font-size="16" font-weight="500">
     <text x="502" y="229.75">prev = nextGroup</text>
   </g>
-  <g fill="#ffd8a8" font-size="15" font-weight="500">
+  <g fill="#ffd8a8" font-size="16" font-weight="500">
     <text x="502" y="256.75">curr-&gt;next = prev</text>
   </g>
   <rect x="710" y="205" width="200" height="70" rx="10" fill="#1e1e2e" stroke="#1e1e2e" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#b2f2bb" font-size="15" font-weight="500">
+  <g fill="#b2f2bb" font-size="16" font-weight="500">
     <text x="722" y="229.75">prevGroup-&gt;next = kth</text>
   </g>
-  <g fill="#b2f2bb" font-size="15" font-weight="500">
+  <g fill="#b2f2bb" font-size="16" font-weight="500">
     <text x="722" y="256.75">prevGroup = oldStart</text>
   </g>
   <g fill="#1e1e1e" font-size="22" font-weight="700">
