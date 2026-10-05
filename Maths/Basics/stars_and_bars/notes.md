@@ -16,7 +16,7 @@ tags:
   - dsa/topic/maths
   - dsa/pattern/stars_and_bars
   - dsa/pattern/inclusion_exclusion
-parent_problem: "[[Maths/Combinatorics/stars_and_bars/problem]]"
+parent_problem: "[[Maths/Basics/stars_and_bars/problem]]"
 note_read_min: 15
 estimate_basis: "Physical divider stars and bars, pre-allocation variable shift, overflow trap, PIE Venn balance, and worked 100-bound-40 trace"
 ---
