@@ -1,0 +1,10 @@
+{
+	"id": "dsa-revision-tracker",
+	"name": "DSA Revision Tracker",
+	"version": "0.1.0",
+	"minAppVersion": "1.13.0",
+	"description": "Track DSA revision time, estimate comparisons, checkpoints, reading coverage, heatmaps, and problem/topic reports.",
+	"isDesktopOnly": true,
+	"author": "Antigravity",
+	"authorUrl": ""
+}
