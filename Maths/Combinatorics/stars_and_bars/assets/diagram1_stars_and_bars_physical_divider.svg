@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="glowBlue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="900" fill="url(#bgGrad)"/>
+  <rect x="25" y="25" width="1150" height="850" rx="16" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Main Title & Key Invariant -->
+  <text x="600" y="70" text-anchor="middle" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="30px" font-weight="800">Stars &amp; Bars: Physical Divider Mechanism</text>
+  <text x="600" y="105" text-anchor="middle" fill="#94a3b8" font-family="Inter, system-ui, sans-serif" font-size="18px" font-weight="500">Partitioning N Identical Items into K Distinct Bins via (K - 1) Dividers</text>
+
+  <!-- Formula Summary Banner -->
+  <rect x="70" y="130" width="1060" height="80" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+  <text x="100" y="175" fill="#38bdf8" font-family="Inter, system-ui, sans-serif" font-size="22px" font-weight="700">Formula Rule:</text>
+  <text x="260" y="176" fill="#f1f5f9" font-family="Inter, system-ui, sans-serif" font-size="20px" font-weight="600">Total Positions = N + (K - 1) Slots. Choose (K - 1) positions for dividers:</text>
+  <rect x="940" y="142" width="170" height="56" rx="8" fill="#0284c7" filter="url(#glowBlue)"/>
+  <text x="1025" y="178" text-anchor="middle" fill="#ffffff" font-family="Inter, system-ui, sans-serif" font-size="24px" font-weight="800">C(N+K-1, K-1)</text>
+
+  <!-- SCENARIO A: Positive/Spread Distribution (2 + 3 + 2 = 7) -->
+  <rect x="70" y="240" width="1060" height="280" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="90" y="255" width="360" height="36" rx="6" fill="#1e293b"/>
+  <text x="105" y="280" fill="#f59e0b" font-family="Inter, system-ui, sans-serif" font-size="18px" font-weight="700">CASE 1: Non-Empty Bins (X1=2, X2=3, X3=2)</text>
+
+  <!-- 9 Total Slots Bar -->
+  <g transform="translate(100, 310)">
+    <!-- Slot indices -->
+    <text x="45" y="-12" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="16px">Slot 1</text>
+    <text x="145" y="-12" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="16px">Slot 2</text>
+    <text x="245" y="-12" text-anchor="middle" fill="#f43f5e" font-family="monospace" font-size="16px" font-weight="700">Slot 3 [|]</text>
+    <text x="345" y="-12" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="16px">Slot 4</text>
+    <text x="445" y="-12" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="16px">Slot 5</text>
+    <text x="545" y="-12" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="16px">Slot 6</text>
+    <text x="645" y="-12" text-anchor="middle" fill="#f43f5e" font-family="monospace" font-size="16px" font-weight="700">Slot 7 [|]</text>
+    <text x="745" y="-12" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="16px">Slot 8</text>
+    <text x="845" y="-12" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="16px">Slot 9</text>
+
+    <!-- Slot 1: Star -->
+    <rect x="10" y="5" width="70" height="70" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+    <circle cx="45" cy="40" r="18" fill="#fbbf24" filter="url(#glowGold)"/>
+    <text x="45" y="47" text-anchor="middle" fill="#78350f" font-size="20px" font-weight="900">★</text>
+
+    <!-- Slot 2: Star -->
+    <rect x="110" y="5" width="70" height="70" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+    <circle cx="145" cy="40" r="18" fill="#fbbf24" filter="url(#glowGold)"/>
+    <text x="145" y="47" text-anchor="middle" fill="#78350f" font-size="20px" font-weight="900">★</text>
+
+    <!-- Slot 3: BAR 1 -->
+    <rect x="230" y="0" width="30" height="80" rx="6" fill="#e11d48" stroke="#f43f5e" stroke-width="2"/>
+    <text x="245" y="48" text-anchor="middle" fill="#ffffff" font-size="22px" font-weight="900">|</text>
+
+    <!-- Slot 4: Star -->
+    <rect x="310" y="5" width="70" height="70" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+    <circle cx="345" cy="40" r="18" fill="#fbbf24" filter="url(#glowGold)"/>
+    <text x="345" y="47" text-anchor="middle" fill="#78350f" font-size="20px" font-weight="900">★</text>
+
+    <!-- Slot 5: Star -->
+    <rect x="410" y="5" width="70" height="70" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+    <circle cx="445" cy="40" r="18" fill="#fbbf24" filter="url(#glowGold)"/>
+    <text x="445" y="47" text-anchor="middle" fill="#78350f" font-size="20px" font-weight="900">★</text>
+
+    <!-- Slot 6: Star -->
+    <rect x="510" y="5" width="70" height="70" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+    <circle cx="545" cy="40" r="18" fill="#fbbf24" filter="url(#glowGold)"/>
+    <text x="545" y="47" text-anchor="middle" fill="#78350f" font-size="20px" font-weight="900">★</text>
+
+    <!-- Slot 7: BAR 2 -->
+    <rect x="630" y="0" width="30" height="80" rx="6" fill="#e11d48" stroke="#f43f5e" stroke-width="2"/>
+    <text x="645" y="48" text-anchor="middle" fill="#ffffff" font-size="22px" font-weight="900">|</text>
+
+    <!-- Slot 8: Star -->
+    <rect x="710" y="5" width="70" height="70" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+    <circle cx="745" cy="40" r="18" fill="#fbbf24" filter="url(#glowGold)"/>
+    <text x="745" y="47" text-anchor="middle" fill="#78350f" font-size="20px" font-weight="900">★</text>
+
+    <!-- Slot 9: Star -->
+    <rect x="810" y="5" width="70" height="70" rx="10" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+    <circle cx="845" cy="40" r="18" fill="#fbbf24" filter="url(#glowGold)"/>
+    <text x="845" y="47" text-anchor="middle" fill="#78350f" font-size="20px" font-weight="900">★</text>
+
+    <!-- Result Bracket Labels -->
+    <path d="M 15 100 L 175 100" stroke="#38bdf8" stroke-width="3" fill="none"/>
+    <text x="95" y="130" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="20px" font-weight="700">Bin X1 = 2</text>
+
+    <path d="M 315 100 L 575 100" stroke="#10b981" stroke-width="3" fill="none"/>
+    <text x="445" y="130" text-anchor="middle" fill="#10b981" font-family="Inter, sans-serif" font-size="20px" font-weight="700">Bin X2 = 3</text>
+
+    <path d="M 715 100 L 875 100" stroke="#a855f7" stroke-width="3" fill="none"/>
+    <text x="795" y="130" text-anchor="middle" fill="#a855f7" font-family="Inter, sans-serif" font-size="20px" font-weight="700">Bin X3 = 2</text>
+
+    <rect x="910" y="25" width="130" height="60" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+    <text x="975" y="62" text-anchor="middle" fill="#22c55e" font-family="Inter, sans-serif" font-size="22px" font-weight="800">Sum = 7</text>
+  </g>
+
+  <!-- SCENARIO B: Adjacent Dividers / Zero Allowance (0 + 0 + 7 = 7) -->
+  <rect x="70" y="550" width="1060" height="280" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="90" y="565" width="410" height="36" rx="6" fill="#1e293b"/>
+  <text x="105" y="590" fill="#38bdf8" font-family="Inter, system-ui, sans-serif" font-size="18px" font-weight="700">CASE 2: Empty Bins Allowed (X1=0, X2=0, X3=7)</text>
+
+  <!-- 9 Total Slots Bar with Adjacent Dividers -->
+  <g transform="translate(100, 620)">
+    <!-- Slot 1: BAR 1 -->
+    <rect x="15" y="0" width="30" height="80" rx="6" fill="#e11d48" stroke="#f43f5e" stroke-width="2"/>
+    <text x="30" y="48" text-anchor="middle" fill="#ffffff" font-size="22px" font-weight="900">|</text>
+
+    <!-- Slot 2: BAR 2 (Directly Adjacent!) -->
+    <rect x="65" y="0" width="30" height="80" rx="6" fill="#e11d48" stroke="#f43f5e" stroke-width="2"/>
+    <text x="80" y="48" text-anchor="middle" fill="#ffffff" font-size="22px" font-weight="900">|</text>
+
+    <!-- 7 Stars in a row in Slots 3 to 9 -->
+    <g transform="translate(115, 5)">
+      <rect x="0" y="0" width="65" height="70" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <circle cx="32" cy="35" r="16" fill="#fbbf24"/>
+      <text x="32" y="42" text-anchor="middle" fill="#78350f" font-size="18px" font-weight="900">★</text>
+
+      <rect x="80" y="0" width="65" height="70" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <circle cx="112" cy="35" r="16" fill="#fbbf24"/>
+      <text x="112" y="42" text-anchor="middle" fill="#78350f" font-size="18px" font-weight="900">★</text>
+
+      <rect x="160" y="0" width="65" height="70" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <circle cx="192" cy="35" r="16" fill="#fbbf24"/>
+      <text x="192" y="42" text-anchor="middle" fill="#78350f" font-size="18px" font-weight="900">★</text>
+
+      <rect x="240" y="0" width="65" height="70" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <circle cx="272" cy="35" r="16" fill="#fbbf24"/>
+      <text x="272" y="42" text-anchor="middle" fill="#78350f" font-size="18px" font-weight="900">★</text>
+
+      <rect x="320" y="0" width="65" height="70" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <circle cx="352" cy="35" r="16" fill="#fbbf24"/>
+      <text x="352" y="42" text-anchor="middle" fill="#78350f" font-size="18px" font-weight="900">★</text>
+
+      <rect x="400" y="0" width="65" height="70" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <circle cx="432" cy="35" r="16" fill="#fbbf24"/>
+      <text x="432" y="42" text-anchor="middle" fill="#78350f" font-size="18px" font-weight="900">★</text>
+
+      <rect x="480" y="0" width="65" height="70" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
+      <circle cx="512" cy="35" r="16" fill="#fbbf24"/>
+      <text x="512" y="42" text-anchor="middle" fill="#78350f" font-size="18px" font-weight="900">★</text>
+    </g>
+
+    <!-- Result Bracket Labels -->
+    <text x="15" y="125" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="20px" font-weight="700">Bin X1 = 0</text>
+    <text x="80" y="150" text-anchor="middle" fill="#f43f5e" font-family="Inter, sans-serif" font-size="18px" font-weight="700">Empty (Between ||)</text>
+    <text x="80" y="125" text-anchor="middle" fill="#10b981" font-family="Inter, sans-serif" font-size="20px" font-weight="700">Bin X2 = 0</text>
+
+    <path d="M 120 100 L 650 100" stroke="#a855f7" stroke-width="3" fill="none"/>
+    <text x="385" y="130" text-anchor="middle" fill="#a855f7" font-family="Inter, sans-serif" font-size="20px" font-weight="700">Bin X3 = 7 All 7 Stars Here!</text>
+
+    <rect x="730" y="25" width="230" height="65" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="845" y="52" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="18px" font-weight="600">Total Valid Solutions:</text>
+    <text x="845" y="78" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="22px" font-weight="800">C(7+3-1, 2) = C(9, 2) = 36</text>
+  </g>
+</svg>

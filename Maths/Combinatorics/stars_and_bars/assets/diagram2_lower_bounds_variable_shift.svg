@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bgGrad2)"/>
+  <rect x="25" y="25" width="1150" height="850" rx="16" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Main Title -->
+  <text x="600" y="65" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="30px" font-weight="800">Counting With Constraints: Lower-Bound Variable Shift</text>
+  <text x="600" y="100" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="18px" font-weight="500">Problem: X1 + X2 + X3 = 10, with Mandatory Minimums: X1 ≥ 2, X2 ≥ 1, X3 ≥ 3</text>
+
+  <!-- STEP 1: PHYSICAL PRE-ALLOCATION -->
+  <rect x="70" y="130" width="1060" height="310" rx="14" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="90" y="145" width="460" height="36" rx="6" fill="#1e293b"/>
+  <text x="105" y="170" fill="#38bdf8" font-family="Inter, sans-serif" font-size="18px" font-weight="700">STEP 1: Pre-allocate Guaranteed Minimums Upfront</text>
+
+  <!-- 10 Initial Stars Shelf -->
+  <g transform="translate(100, 205)">
+    <text x="0" y="22" fill="#94a3b8" font-family="Inter, sans-serif" font-size="18px" font-weight="600">Total Supply N = 10:</text>
+    <g transform="translate(200, 0)">
+      <!-- 6 Reserved Stars -->
+      <rect x="0" y="0" width="280" height="44" rx="8" fill="#312e81" stroke="#6366f1" stroke-width="2"/>
+      <circle cx="25" cy="22" r="14" fill="#fbbf24"/>
+      <circle cx="65" cy="22" r="14" fill="#fbbf24"/>
+      <circle cx="115" cy="22" r="14" fill="#fbbf24"/>
+      <circle cx="165" cy="22" r="14" fill="#fbbf24"/>
+      <circle cx="215" cy="22" r="14" fill="#fbbf24"/>
+      <circle cx="255" cy="22" r="14" fill="#fbbf24"/>
+      <text x="140" y="-8" text-anchor="middle" fill="#a5b4fc" font-size="16px" font-weight="700">6 Reserved Stars (Pre-Paid)</text>
+
+      <!-- 4 Free Stars -->
+      <rect x="310" y="0" width="190" height="44" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+      <circle cx="335" cy="22" r="14" fill="#34d399"/>
+      <circle cx="380" cy="22" r="14" fill="#34d399"/>
+      <circle cx="425" cy="22" r="14" fill="#34d399"/>
+      <circle cx="470" cy="22" r="14" fill="#34d399"/>
+      <text x="405" y="-8" text-anchor="middle" fill="#6ee7b7" font-size="16px" font-weight="700">4 Free Stars Left</text>
+    </g>
+  </g>
+
+  <!-- 3 Buckets Receiving Minimums -->
+  <g transform="translate(100, 290)">
+    <!-- Bucket 1 -->
+    <rect x="30" y="0" width="240" height="120" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="150" y="30" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="20px" font-weight="800">Bucket X1 (min 2)</text>
+    <circle cx="120" cy="70" r="16" fill="#fbbf24"/>
+    <circle cx="170" cy="70" r="16" fill="#fbbf24"/>
+    <text x="150" y="105" text-anchor="middle" fill="#94a3b8" font-size="16px">2 Stars Locked</text>
+
+    <!-- Bucket 2 -->
+    <rect x="360" y="0" width="240" height="120" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="480" y="30" text-anchor="middle" fill="#10b981" font-family="Inter, sans-serif" font-size="20px" font-weight="800">Bucket X2 (min 1)</text>
+    <circle cx="480" cy="70" r="16" fill="#fbbf24"/>
+    <text x="480" y="105" text-anchor="middle" fill="#94a3b8" font-size="16px">1 Star Locked</text>
+
+    <!-- Bucket 3 -->
+    <rect x="690" y="0" width="240" height="120" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+    <text x="810" y="30" text-anchor="middle" fill="#a855f7" font-family="Inter, sans-serif" font-size="20px" font-weight="800">Bucket X3 (min 3)</text>
+    <circle cx="750" cy="70" r="16" fill="#fbbf24"/>
+    <circle cx="810" cy="70" r="16" fill="#fbbf24"/>
+    <circle cx="870" cy="70" r="16" fill="#fbbf24"/>
+    <text x="810" y="105" text-anchor="middle" fill="#94a3b8" font-size="16px">3 Stars Locked</text>
+  </g>
+
+  <!-- Downward Transformation Arrow -->
+  <path d="M 600 450 L 600 480" stroke="#f59e0b" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- STEP 2: SHIFTED NON-NEGATIVE VARIABLE EQUATION -->
+  <rect x="70" y="480" width="1060" height="360" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+  <rect x="90" y="495" width="530" height="36" rx="6" fill="#1e293b"/>
+  <text x="105" y="520" fill="#34d399" font-family="Inter, sans-serif" font-size="18px" font-weight="700">STEP 2: Substitute Yi = Xi - Li ≥ 0 (Standard Stars &amp; Bars)</text>
+
+  <!-- Algebraic Shift Row -->
+  <g transform="translate(100, 560)">
+    <rect x="0" y="0" width="980" height="60" rx="10" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <text x="30" y="38" fill="#f8fafc" font-family="Inter, sans-serif" font-size="22px" font-weight="700">Y1 + Y2 + Y3 = (10 - 2 - 1 - 3) = 4</text>
+    <rect x="680" y="10" width="280" height="40" rx="6" fill="#065f46"/>
+    <text x="820" y="37" text-anchor="middle" fill="#a7f3d0" font-family="Inter, sans-serif" font-size="18px" font-weight="700">All Yi ≥ 0 (Clean Form!)</text>
+  </g>
+
+  <!-- Visualizing Remaining 4 Stars Partition -->
+  <g transform="translate(100, 650)">
+    <!-- 4 Stars + 2 Dividers = 6 Slots -->
+    <rect x="0" y="0" width="80" height="65" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <circle cx="40" cy="32" r="16" fill="#34d399"/>
+    <text x="40" y="39" text-anchor="middle" fill="#064e3b" font-size="18px" font-weight="900">★</text>
+
+    <!-- Divider 1 -->
+    <rect x="110" y="-5" width="26" height="75" rx="5" fill="#ef4444"/>
+    <text x="123" y="40" text-anchor="middle" fill="#ffffff" font-size="22px" font-weight="900">|</text>
+
+    <rect x="160" y="0" width="80" height="65" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <circle cx="200" cy="32" r="16" fill="#34d399"/>
+    <text x="200" y="39" text-anchor="middle" fill="#064e3b" font-size="18px" font-weight="900">★</text>
+
+    <rect x="260" y="0" width="80" height="65" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <circle cx="300" cy="32" r="16" fill="#34d399"/>
+    <text x="300" y="39" text-anchor="middle" fill="#064e3b" font-size="18px" font-weight="900">★</text>
+
+    <!-- Divider 2 -->
+    <rect x="370" y="-5" width="26" height="75" rx="5" fill="#ef4444"/>
+    <text x="383" y="40" text-anchor="middle" fill="#ffffff" font-size="22px" font-weight="900">|</text>
+
+    <rect x="420" y="0" width="80" height="65" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <circle cx="460" cy="32" r="16" fill="#34d399"/>
+    <text x="460" y="39" text-anchor="middle" fill="#064e3b" font-size="18px" font-weight="900">★</text>
+
+    <!-- Calculation Box -->
+    <rect x="540" y="-5" width="440" height="85" rx="10" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="760" y="30" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="18px" font-weight="600">Total Combinations = C(4 + 3 - 1, 3 - 1)</text>
+    <text x="760" y="65" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="26px" font-weight="800">C(6, 2) = 15 Ways</text>
+  </g>
+
+  <!-- Footer Tip Box -->
+  <rect x="100" y="760" width="980" height="55" rx="8" fill="#1e293b"/>
+  <text x="120" y="794" fill="#f59e0b" font-family="Inter, sans-serif" font-size="18px" font-weight="700">Special Case (Xi ≥ 1):</text>
+  <text x="340" y="794" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="18px">Pre-allocating 1 star to all K bins leaves (N - K) stars: C((N-K)+K-1, K-1) = </text>
+  <text x="960" y="794" fill="#38bdf8" font-family="Inter, sans-serif" font-size="20px" font-weight="800">C(N - 1, K - 1)</text>
+</svg>
