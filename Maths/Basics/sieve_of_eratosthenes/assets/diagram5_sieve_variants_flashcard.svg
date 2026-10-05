@@ -49,7 +49,7 @@
   <text x="185" y="308" fill="#1d4ed8" font-size="15" font-weight="700" text-anchor="middle">1. Standard Sieve</text>
   
   <text x="70" y="355" fill="#0f172a" font-size="13" font-weight="700">When to Pick:</text>
-  <text x="70" y="378" fill="#334155" font-size="12">• N &le; 10⁷</text>
+  <text x="70" y="378" fill="#334155" font-size="12">• N ≤ 10⁷</text>
   <text x="70" y="398" fill="#334155" font-size="12">• Simple prime checks</text>
   <text x="70" y="418" fill="#334155" font-size="12">• Default Big Tech choice</text>
 
@@ -77,7 +77,7 @@
   <text x="470" y="308" fill="#b45309" font-size="15" font-weight="700" text-anchor="middle">2. Odd-Only Bitset</text>
   
   <text x="355" y="355" fill="#0f172a" font-size="13" font-weight="700">When to Pick:</text>
-  <text x="355" y="378" fill="#334155" font-size="12">• Tight memory limit (&le; 16MB)</text>
+  <text x="355" y="378" fill="#334155" font-size="12">• Tight memory limit (≤ 16MB)</text>
   <text x="355" y="398" fill="#334155" font-size="12">• N up to 10⁸</text>
   <text x="355" y="418" fill="#334155" font-size="12">• 2x cache speedup</text>
 
@@ -133,8 +133,8 @@
   <text x="1040" y="308" fill="#6d28d9" font-size="15" font-weight="700" text-anchor="middle">4. Segmented Sieve</text>
   
   <text x="925" y="355" fill="#0f172a" font-size="13" font-weight="700">When to Pick:</text>
-  <text x="925" y="378" fill="#334155" font-size="12">• Range [L, R] where R &le; 10¹²</text>
-  <text x="925" y="398" fill="#334155" font-size="12">• Window (R - L + 1) &le; 10⁶</text>
+  <text x="925" y="378" fill="#334155" font-size="12">• Range [L, R] where R ≤ 10¹²</text>
+  <text x="925" y="398" fill="#334155" font-size="12">• Window (R - L + 1) ≤ 10⁶</text>
   <text x="925" y="418" fill="#334155" font-size="12">• L is astronomically large</text>
 
   <line x1="925" y1="435" x2="1155" y2="435" stroke="#cbd5e1" stroke-width="1"/>

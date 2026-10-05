@@ -242,7 +242,7 @@
   <!-- Step p=7 STOP -->
   <rect x="640" y="455" width="490" height="85" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
   <text x="660" y="482" fill="#166534" font-size="16" font-weight="700">Prime p = 7 : 7² = 49 &gt; 36  ➔  STOP OUTER LOOP!</text>
-  <text x="660" y="505" fill="#15803d" font-size="13" font-weight="600">✓ All composite numbers &le; 36 have at least one prime factor &le; Sqrt(36) = 6.</text>
+  <text x="660" y="505" fill="#15803d" font-size="13" font-weight="600">✓ All composite numbers ≤ 36 have at least one prime factor ≤ Sqrt(36) = 6.</text>
   <text x="660" y="525" fill="#64748b" font-size="12">Hence outer loop terminating at Sqrt(N) is mathematically complete!</text>
 
 
