@@ -66,32 +66,32 @@
   <g fill="#1e40af" font-size="21" font-weight="700">
     <text x="655" y="162.85">Gabriel Lamé's Theorem (1844)</text>
   </g>
-  <g fill="#4b5563" font-size="15" font-weight="500">
+  <g fill="#4b5563" font-size="16" font-weight="500">
     <text x="655" y="197.75">Historical Fact: The very first complexity proof in computer science!</text>
   </g>
   <rect x="655" y="220" width="460" height="110" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
   <g fill="#1e40af" font-size="17" font-weight="500">
     <text x="670" y="249.45">Lamé's Bound:</text>
   </g>
-  <g fill="#1e293b" font-size="15" font-weight="500">
+  <g fill="#1e293b" font-size="16" font-weight="500">
     <text x="670" y="277.75">The number of division steps in Euclidean algorithm</text>
   </g>
-  <g fill="#b91c1c" font-size="15" font-weight="500">
+  <g fill="#b91c1c" font-size="16" font-weight="500">
     <text x="670" y="302.75">NEVER exceeds 5 x (number of decimal digits of min(a, b))</text>
   </g>
   <g fill="#0f172a" font-size="17" font-weight="500">
     <text x="655" y="364.45">Mathematical Intuition:</text>
   </g>
-  <g fill="#334155" font-size="15" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="655" y="392.75">- Consecutive steps form: a = 1*b + r  ==&gt;  a = b + r</text>
   </g>
-  <g fill="#7c3aed" font-size="15" font-weight="500">
+  <g fill="#7c3aed" font-size="16" font-weight="500">
     <text x="655" y="422.75">- This is the EXACT recurrence of Fibonacci numbers: F(k) = F(k-1) + F(k-2)</text>
   </g>
-  <g fill="#334155" font-size="15" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="655" y="452.75">- Since F(k) grows as phi^k where phi = (1 + sqrt(5))/2 = 1.618...</text>
   </g>
-  <g fill="#15803d" font-size="15" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="655" y="482.75">- Steps k &lt;= log_phi(b) = (ln 10 / ln phi) * log10(b) = 4.785 * D &lt;= 5 * D</text>
   </g>
   <g fill="#1d4ed8" font-size="16" font-weight="500">
