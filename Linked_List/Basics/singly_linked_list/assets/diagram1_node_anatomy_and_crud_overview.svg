@@ -33,231 +33,231 @@
   <g fill="#0f172a" font-size="22" font-weight="700">
     <text x="40" y="48.7">Singly Linked List — Node Anatomy &amp; Hardware Memory Model</text>
   </g>
-  <g fill="#64748b" font-size="14" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="40" y="71.9">A Visual Argument: Why Linked Lists trade cache locality for dynamic O(1) pointer updates</text>
   </g>
-  <g fill="#2563eb" font-size="13" font-weight="500">
+  <g fill="#2563eb" font-size="16" font-weight="500">
     <text x="40" y="111.05">LEVEL 1: PHYSICAL MEMORY FOOTPRINT (64-BIT ARCHITECTURE)</text>
   </g>
   <rect x="40" y="125" width="460" height="200" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#94a3b8" font-size="12" font-weight="500">
+  <g fill="#94a3b8" font-size="16" font-weight="500">
     <text x="55" y="145.2">// C++ Struct Definition &amp; Memory Layout Evidence</text>
   </g>
-  <g fill="#38bdf8" font-size="13" font-weight="500">
+  <g fill="#38bdf8" font-size="16" font-weight="500">
     <text x="55" y="171.05">struct ListNode {</text>
   </g>
-  <g fill="#f1f5f9" font-size="13" font-weight="500">
+  <g fill="#f1f5f9" font-size="16" font-weight="500">
     <text x="75" y="191.05">int val;         // 4 Bytes data</text>
   </g>
-  <g fill="#64748b" font-size="12" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="75" y="210.2">// [4 Bytes Padding for 8B alignment]</text>
   </g>
-  <g fill="#4ade80" font-size="13" font-weight="500">
+  <g fill="#4ade80" font-size="16" font-weight="500">
     <text x="75" y="231.05">ListNode* next;  // 8 Bytes pointer</text>
   </g>
-  <g fill="#fbbf24" font-size="13" font-weight="500">
+  <g fill="#fbbf24" font-size="16" font-weight="500">
     <text x="55" y="251.05">}; // TOTAL: 16 Bytes on 64-bit OS</text>
   </g>
-  <g fill="#f87171" font-size="12" font-weight="500">
+  <g fill="#f87171" font-size="16" font-weight="500">
     <text x="55" y="280.2">Array: 1M ints = 4 MB  |  Linked List = 16 MB (4x!)</text>
   </g>
   <rect x="530" y="125" width="630" height="200" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#334155" font-size="13" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="545" y="151.05">Node Internal Representation in 16-Byte Heap Slot:</text>
   </g>
   <rect x="545" y="170" width="140" height="70" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#2563eb" font-size="14" font-weight="600" text-anchor="middle">
+  <g fill="#2563eb" font-size="16" font-weight="600" text-anchor="middle">
     <text x="615" y="198">val = 42</text>
     <text x="615" y="216.9">[ 4 Bytes ]</text>
   </g>
   <rect x="685" y="170" width="120" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#94a3b8" font-size="13" font-weight="600" text-anchor="middle">
+  <g fill="#94a3b8" font-size="16" font-weight="600" text-anchor="middle">
     <text x="745" y="198.5">Padding</text>
     <text x="745" y="216.05">[ 4 Bytes ]</text>
   </g>
   <rect x="805" y="170" width="240" height="70" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#16a34a" font-size="14" font-weight="600" text-anchor="middle">
+  <g fill="#16a34a" font-size="16" font-weight="600" text-anchor="middle">
     <text x="925" y="198">next = 0x7FFEE040</text>
     <text x="925" y="216.9">[ 8 Bytes 64-bit Pointer ]</text>
   </g>
   <path d="M 1045 205 L 1115 205" fill="none" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
-  <g fill="#16a34a" font-size="11" font-weight="500">
+  <g fill="#16a34a" font-size="16" font-weight="500">
     <text x="1050" y="189.35">Points to next</text>
     <text x="1050" y="204.2">heap block</text>
   </g>
-  <g fill="#475569" font-size="12" font-weight="500">
+  <g fill="#475569" font-size="16" font-weight="500">
     <text x="545" y="270.2">• Memory Alignment: CPUs fetch 64-bit addresses faster when aligned on 8-byte boundaries.</text>
   </g>
-  <g fill="#475569" font-size="12" font-weight="500">
+  <g fill="#475569" font-size="16" font-weight="500">
     <text x="545" y="290.2">• Heap Indirection: Nodes are allocated dynamically via malloc()/new, scattered across RAM.</text>
   </g>
-  <g fill="#2563eb" font-size="13" font-weight="500">
+  <g fill="#2563eb" font-size="16" font-weight="500">
     <text x="40" y="371.05">LEVEL 2: HARDWARE CACHE PHENOMENON — CONTIGUOUS VS POINTER HOPPING</text>
   </g>
   <rect x="40" y="385" width="540" height="180" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#166534" font-size="14" font-weight="500">
+  <g fill="#166534" font-size="16" font-weight="500">
     <text x="55" y="411.9">Contiguous Array in Memory (L1 / L2 Cache Line Hit)</text>
   </g>
   <rect x="55" y="430" width="70" height="50" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#16a34a" font-size="13" font-weight="600" text-anchor="middle">
+  <g fill="#16a34a" font-size="16" font-weight="600" text-anchor="middle">
     <text x="90" y="457.27500000000003">[0]: 10</text>
   </g>
   <rect x="125" y="430" width="70" height="50" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#16a34a" font-size="13" font-weight="600" text-anchor="middle">
+  <g fill="#16a34a" font-size="16" font-weight="600" text-anchor="middle">
     <text x="160" y="457.27500000000003">[1]: 20</text>
   </g>
   <rect x="195" y="430" width="70" height="50" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#16a34a" font-size="13" font-weight="600" text-anchor="middle">
+  <g fill="#16a34a" font-size="16" font-weight="600" text-anchor="middle">
     <text x="230" y="457.27500000000003">[2]: 30</text>
   </g>
   <rect x="265" y="430" width="70" height="50" rx="2" fill="#bbf7d0" stroke="#16a34a" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#16a34a" font-size="13" font-weight="600" text-anchor="middle">
+  <g fill="#16a34a" font-size="16" font-weight="600" text-anchor="middle">
     <text x="300" y="457.27500000000003">[3]: 40</text>
   </g>
   <rect x="55" y="490" width="280" height="25" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="11" font-weight="600" text-anchor="middle">
+  <g fill="#15803d" font-size="16" font-weight="600" text-anchor="middle">
     <text x="195" y="504.425">Single 64-Byte CPU Cache Line (Pre-fetched!)</text>
   </g>
-  <g fill="#14532d" font-size="12" font-weight="500">
+  <g fill="#14532d" font-size="16" font-weight="500">
     <text x="55" y="540.2">✔ 1 Memory Access fetches 16 ints into CPU cache in ~1-4 ns.</text>
   </g>
   <rect x="620" y="385" width="540" height="180" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#991b1b" font-size="14" font-weight="500">
+  <g fill="#991b1b" font-size="16" font-weight="500">
     <text x="635" y="411.9">Linked List in Heap Memory (Cold Cache Line Miss)</text>
   </g>
   <rect x="635" y="430" width="110" height="45" rx="2" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#ef4444" font-size="12" font-weight="600" text-anchor="middle">
+  <g fill="#ef4444" font-size="16" font-weight="600" text-anchor="middle">
     <text x="690" y="454.59999999999997">10 | 0x8FA0</text>
   </g>
   <path d="M 745 452 L 785 452" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowhead-red)" stroke-linecap="round" stroke-linejoin="round" />
   <rect x="785" y="430" width="110" height="45" rx="2" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#ef4444" font-size="12" font-weight="600" text-anchor="middle">
+  <g fill="#ef4444" font-size="16" font-weight="600" text-anchor="middle">
     <text x="840" y="454.59999999999997">20 | 0x2A10</text>
   </g>
   <path d="M 895 452 L 935 452" fill="none" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowhead-red)" stroke-linecap="round" stroke-linejoin="round" />
   <rect x="935" y="430" width="110" height="45" rx="2" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#ef4444" font-size="12" font-weight="600" text-anchor="middle">
+  <g fill="#ef4444" font-size="16" font-weight="600" text-anchor="middle">
     <text x="990" y="454.59999999999997">30 | null</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="635" y="499.35">Heap Addr: 0x1040             Addr: 0x8FA0             Addr: 0x2A10</text>
   </g>
-  <g fill="#7f1d1d" font-size="12" font-weight="500">
+  <g fill="#7f1d1d" font-size="16" font-weight="500">
     <text x="635" y="540.2">✖ Every pointer jump travels to cold RAM: 100-200 CPU cycles latency!</text>
   </g>
-  <g fill="#2563eb" font-size="13" font-weight="500">
+  <g fill="#2563eb" font-size="16" font-weight="500">
     <text x="40" y="606.05">LEVEL 3: CRUD MASTER OPERATIONS TAXONOMY</text>
   </g>
   <rect x="40" y="620" width="265" height="245" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="15" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="55" y="647.75">🟢 CREATE (Insert)</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="55" y="676.05">• Head: O(1)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="70" y="694.35">newNode-&gt;next = head; head = new;</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="55" y="721.05">• Tail: O(1)* w/ tail ptr, O(N) w/o</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="70" y="739.35">tail-&gt;next = newNode; tail = new;</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="55" y="766.05">• Position K: O(K)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="70" y="784.35">Wire downstream first, upstream 2nd</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="55" y="811.05">• Sorted Insert: O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="70" y="829.35">Use Sentinel Dummy node!</text>
   </g>
   <rect x="325" y="620" width="265" height="245" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#1d4ed8" font-size="15" font-weight="500">
+  <g fill="#1d4ed8" font-size="16" font-weight="500">
     <text x="340" y="647.75">🔵 READ (Access)</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="340" y="676.05">• Display / Traverse: O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="355" y="694.35">while (curr) curr = curr-&gt;next;</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="340" y="721.05">• Search Key: O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="355" y="739.35">Linear scan; no binary search!</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="340" y="766.05">• Get K-th: O(K)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="355" y="784.35">Sequential step count check</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="340" y="811.05">• Middle Node: O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="355" y="829.35">Tortoise &amp; Hare (Fast &amp; Slow 1-pass)</text>
   </g>
   <rect x="610" y="620" width="265" height="245" rx="10" fill="#faf5ff" stroke="#a855f7" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#7e22ce" font-size="15" font-weight="500">
+  <g fill="#7e22ce" font-size="16" font-weight="500">
     <text x="625" y="647.75">🟣 UPDATE (Modify)</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="625" y="676.05">• Update Value: O(K) / O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="640" y="694.35">node-&gt;val = newVal;</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="625" y="721.05">• In-Place Reversal: O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="640" y="739.35">3 pointers: prev, curr, nextNode</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="625" y="766.05">• Rotate by K: O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="640" y="784.35">Connect tail to head, cut at N-K</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="625" y="811.05">• Auxiliary Space: O(1)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="640" y="829.35">Strictly zero extra node allocations</text>
   </g>
   <rect x="895" y="620" width="265" height="245" rx="10" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#be123c" font-size="15" font-weight="500">
+  <g fill="#be123c" font-size="16" font-weight="500">
     <text x="910" y="647.75">🔴 DELETE (Remove)</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="910" y="676.05">• Head: O(1)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="925" y="694.35">head = head-&gt;next; delete temp;</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="910" y="721.05">• Tail: O(N)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="925" y="739.35">Walk to (N-1)-th node to nullify next</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="910" y="766.05">• Key: O(N) (Dummy Node)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="925" y="784.35">curr-&gt;next = curr-&gt;next-&gt;next;</text>
   </g>
-  <g fill="#0f172a" font-size="13" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="910" y="811.05">• Given Ptr Only: O(1)</text>
   </g>
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="925" y="829.35">LeetCode 237 copy trick (fails on tail!)</text>
   </g>
 </svg>
