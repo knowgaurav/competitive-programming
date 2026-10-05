@@ -33,54 +33,54 @@
   <g fill="#0f172a" font-size="22" font-weight="700">
     <text x="40" y="53.7">Cherry Pickup — DP State Transitions &amp; 4 Joint Moves</text>
   </g>
-  <g fill="#64748b" font-size="13" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="40" y="76.05">Visual Argument: 2 independent 1-step decisions yield 4 simultaneous transitions with collision deduplication</text>
   </g>
   <rect x="440" y="95" width="320" height="55" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#2563eb" font-size="15" font-weight="600" text-anchor="middle">
+  <g fill="#2563eb" font-size="16" font-weight="600" text-anchor="middle">
     <text x="600" y="125.125">Current Joint State: (r1, c1, r2)</text>
   </g>
-  <g fill="#1e40af" font-size="11" font-weight="500">
+  <g fill="#1e40af" font-size="16" font-weight="500">
     <text x="445" y="167.35">Step t = r1 + c1 == r2 + c2  |  c2 is derived: r1 + c1 - r2</text>
   </g>
   <rect x="40" y="205" width="260" height="95" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="14" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="55" y="233.9">Branch 1: [Down, Down]</text>
   </g>
-  <g fill="#334155" font-size="12" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="55" y="257.2">A: (r1+1, c1)  |  B: (r2+1, c2)</text>
   </g>
-  <g fill="#16a34a" font-size="12" font-weight="500">
+  <g fill="#16a34a" font-size="16" font-weight="500">
     <text x="55" y="282.2">helper(r1+1, c1, r2+1)</text>
   </g>
   <rect x="325" y="205" width="260" height="95" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="14" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="340" y="233.9">Branch 2: [Down, Right]</text>
   </g>
-  <g fill="#334155" font-size="12" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="340" y="257.2">A: (r1+1, c1)  |  B: (r2, c2+1)</text>
   </g>
-  <g fill="#16a34a" font-size="12" font-weight="500">
+  <g fill="#16a34a" font-size="16" font-weight="500">
     <text x="340" y="282.2">helper(r1+1, c1, r2)</text>
   </g>
   <rect x="615" y="205" width="260" height="95" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="14" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="630" y="233.9">Branch 3: [Right, Down]</text>
   </g>
-  <g fill="#334155" font-size="12" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="630" y="257.2">A: (r1, c1+1)  |  B: (r2+1, c2)</text>
   </g>
-  <g fill="#16a34a" font-size="12" font-weight="500">
+  <g fill="#16a34a" font-size="16" font-weight="500">
     <text x="630" y="282.2">helper(r1, c1+1, r2+1)</text>
   </g>
   <rect x="900" y="205" width="260" height="95" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="14" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="915" y="233.9">Branch 4: [Right, Right]</text>
   </g>
-  <g fill="#334155" font-size="12" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="915" y="257.2">A: (r1, c1+1)  |  B: (r2, c2+1)</text>
   </g>
-  <g fill="#16a34a" font-size="12" font-weight="500">
+  <g fill="#16a34a" font-size="16" font-weight="500">
     <text x="915" y="282.2">helper(r1, c1+1, r2)</text>
   </g>
   <path d="M 470 150 L 170 205" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
@@ -88,7 +88,7 @@
   <path d="M 650 150 L 750 205" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 730 150 L 1030 205" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowhead)" stroke-linecap="round" stroke-linejoin="round" />
   <rect x="370" y="335" width="460" height="48" rx="10" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#8b5cf6" font-size="14" font-weight="600" text-anchor="middle">
+  <g fill="#8b5cf6" font-size="16" font-weight="600" text-anchor="middle">
     <text x="600" y="361.45">best_next = max( Branch 1, Branch 2, Branch 3, Branch 4 )</text>
   </g>
   <path d="M 170 300 L 400 335" fill="none" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrowhead-purple)" stroke-linecap="round" stroke-linejoin="round" />
@@ -96,88 +96,88 @@
   <path d="M 745 300 L 695 335" fill="none" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrowhead-purple)" stroke-linecap="round" stroke-linejoin="round" />
   <path d="M 1030 300 L 800 335" fill="none" stroke="#8b5cf6" stroke-width="1.5" marker-end="url(#arrowhead-purple)" stroke-linecap="round" stroke-linejoin="round" />
   <rect x="370" y="400" width="460" height="42" rx="10" fill="#fff3bf" stroke="#f59e0b" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#f59e0b" font-size="14" font-weight="600" text-anchor="middle">
+  <g fill="#f59e0b" font-size="16" font-weight="600" text-anchor="middle">
     <text x="600" y="423.45">dp[r1][c1][r2] = cherries + best_next</text>
   </g>
   <path d="M 600 383 L 600 400" fill="none" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowhead-purple)" stroke-linecap="round" stroke-linejoin="round" />
   <rect x="40" y="465" width="545" height="405" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#0f172a" font-size="15" font-weight="500">
+  <g fill="#0f172a" font-size="16" font-weight="500">
     <text x="60" y="497.75">🍒 CHERRY COLLISION &amp; DEDUPLICATION RULE</text>
   </g>
-  <g fill="#64748b" font-size="12" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="60" y="520.2">Wavefront synchrony guarantees r1 + c1 == r2 + c2 at every step t</text>
   </g>
   <rect x="60" y="535" width="505" height="145" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#1d4ed8" font-size="13" font-weight="500">
+  <g fill="#1d4ed8" font-size="16" font-weight="500">
     <text x="75" y="563.05">CASE 1: Same Cell Collision (r1 == r2)</text>
   </g>
-  <g fill="#1e293b" font-size="12" font-weight="500">
+  <g fill="#1e293b" font-size="16" font-weight="500">
     <text x="75" y="587.2">• Since c2 = r1 + c1 - r2, if r1 == r2, then c2 == c1 automatically!</text>
   </g>
-  <g fill="#334155" font-size="12" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="75" y="612.2">• Both Friend A and Friend B have stepped onto the exact same grid tile.</text>
   </g>
-  <g fill="#1d4ed8" font-size="12" font-weight="500">
+  <g fill="#1d4ed8" font-size="16" font-weight="500">
     <text x="75" y="637.2">• Single Harvest: There is only 1 cherry on this tile. Do NOT eat it twice!</text>
   </g>
-  <g fill="#2563eb" font-size="13" font-weight="500">
+  <g fill="#2563eb" font-size="16" font-weight="500">
     <text x="95" y="663.05">cherries = grid[r1][c1];   // Credit once!</text>
   </g>
   <rect x="60" y="695" width="505" height="150" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="13" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="75" y="723.05">CASE 2: Distinct Cells (r1 != r2)</text>
   </g>
-  <g fill="#1e293b" font-size="12" font-weight="500">
+  <g fill="#1e293b" font-size="16" font-weight="500">
     <text x="75" y="747.2">• If r1 != r2, then c1 != c2 on the same diagonal wavefront t.</text>
   </g>
-  <g fill="#334155" font-size="12" font-weight="500">
+  <g fill="#334155" font-size="16" font-weight="500">
     <text x="75" y="772.2">• Walkers are on separate parallel tiles across the grid.</text>
   </g>
-  <g fill="#15803d" font-size="12" font-weight="500">
+  <g fill="#15803d" font-size="16" font-weight="500">
     <text x="75" y="797.2">• Dual Harvest: Both cherries are collected independently.</text>
   </g>
-  <g fill="#16a34a" font-size="13" font-weight="500">
+  <g fill="#16a34a" font-size="16" font-weight="500">
     <text x="95" y="823.05">cherries = grid[r1][c1] + grid[r2][c2];   // Credit both!</text>
   </g>
   <rect x="615" y="465" width="545" height="405" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#f87171" font-size="15" font-weight="500">
+  <g fill="#f87171" font-size="16" font-weight="500">
     <text x="635" y="497.75">🌵 THE -10⁹ SENTINEL GUARD SHIELD</text>
   </g>
-  <g fill="#94a3b8" font-size="12" font-weight="500">
+  <g fill="#94a3b8" font-size="16" font-weight="500">
     <text x="635" y="520.2">Why returning -1 leads to silent path corruption and invalid solutions</text>
   </g>
-  <g fill="#64748b" font-size="12" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="635" y="550.2">// C++ Boundary &amp; Obstacle Sentinel Guard</text>
   </g>
-  <g fill="#38bdf8" font-size="12" font-weight="500">
+  <g fill="#38bdf8" font-size="16" font-weight="500">
     <text x="635" y="575.2">if (r1 &gt;= N || c1 &gt;= N || r2 &gt;= N || c2 &lt; 0 || c2 &gt;= N ||</text>
   </g>
-  <g fill="#38bdf8" font-size="12" font-weight="500">
+  <g fill="#38bdf8" font-size="16" font-weight="500">
     <text x="660" y="600.2">grid[r1][c1] == -1 || grid[r2][c2] == -1) {</text>
   </g>
-  <g fill="#f87171" font-size="12" font-weight="500">
+  <g fill="#f87171" font-size="16" font-weight="500">
     <text x="685" y="625.2">return -1e9;  // MUST use deep negative infinity!</text>
   </g>
-  <g fill="#38bdf8" font-size="12" font-weight="500">
+  <g fill="#38bdf8" font-size="16" font-weight="500">
     <text x="635" y="650.2">}</text>
   </g>
   <rect x="635" y="670" width="505" height="180" rx="10" fill="#1e293b" stroke="#dc2626" stroke-width="1" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#fca5a5" font-size="13" font-weight="500">
+  <g fill="#fca5a5" font-size="16" font-weight="500">
     <text x="650" y="701.05">💥 The Fatal Additive Cancellation Bug:</text>
   </g>
-  <g fill="#cbd5e1" font-size="12" font-weight="500">
+  <g fill="#cbd5e1" font-size="16" font-weight="500">
     <text x="650" y="725.2">Suppose cell had cherry (+1), and child returned -1 (wall).</text>
   </g>
-  <g fill="#f87171" font-size="12" font-weight="500">
+  <g fill="#f87171" font-size="16" font-weight="500">
     <text x="650" y="750.2">Result: +1 (cherry) + (-1) (dead end) = 0!</text>
   </g>
-  <g fill="#cbd5e1" font-size="12" font-weight="500">
+  <g fill="#cbd5e1" font-size="16" font-weight="500">
     <text x="650" y="775.2">The max() operator sees 0 as a viable legal score, allowing</text>
   </g>
-  <g fill="#cbd5e1" font-size="12" font-weight="500">
+  <g fill="#cbd5e1" font-size="16" font-weight="500">
     <text x="650" y="800.2">the walker to casually tunnel through solid thorn walls!</text>
   </g>
-  <g fill="#4ade80" font-size="12" font-weight="500">
+  <g fill="#4ade80" font-size="16" font-weight="500">
     <text x="650" y="828.2">With -10⁹:  +1 + (-10⁹) = -999,999,999  ==&gt;  max() rejects dead end!</text>
   </g>
 </svg>
