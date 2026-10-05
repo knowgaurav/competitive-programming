@@ -37,124 +37,124 @@
   <g fill="#0f172a" font-size="22" font-weight="700">
     <text x="40" y="48">Doubly Linked List — Node Anatomy &amp; 64-Bit Hardware Memory Model</text>
   </g>
-  <g fill="#64748b" font-size="14" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="40" y="72">A Visual Argument: Why Doubly Linked Lists trade 24 bytes per node and cold cache misses for O(1) bi-directional agility</text>
   </g>
 
   <!-- ================= LEVEL 1: PHYSICAL MEMORY FOOTPRINT ================= -->
-  <g fill="#2563eb" font-size="13" font-weight="600">
+  <g fill="#2563eb" font-size="16" font-weight="600">
     <text x="40" y="112">LEVEL 1: PHYSICAL MEMORY FOOTPRINT (64-BIT ARCHITECTURE &amp; 24-BYTE SLOTS)</text>
   </g>
 
   <!-- Code Definition Box -->
   <rect x="40" y="125" width="450" height="210" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1" filter="url(#card-shadow)" />
-  <g fill="#94a3b8" font-size="12" font-weight="500">
+  <g fill="#94a3b8" font-size="16" font-weight="500">
     <text x="55" y="146">// C++ Struct Definition &amp; Memory Layout</text>
   </g>
-  <g fill="#38bdf8" font-size="13" font-weight="600">
+  <g fill="#38bdf8" font-size="16" font-weight="600">
     <text x="55" y="172">struct Node {</text>
   </g>
-  <g fill="#c084fc" font-size="13" font-weight="500">
+  <g fill="#c084fc" font-size="16" font-weight="500">
     <text x="75" y="193">Node* prev;      // 8 Bytes pointer</text>
   </g>
-  <g fill="#f1f5f9" font-size="13" font-weight="500">
+  <g fill="#f1f5f9" font-size="16" font-weight="500">
     <text x="75" y="214">int val;          // 4 Bytes payload</text>
   </g>
-  <g fill="#64748b" font-size="12" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="75" y="234">// [4 Bytes Compiler Padding for 8B Alignment]</text>
   </g>
-  <g fill="#4ade80" font-size="13" font-weight="500">
+  <g fill="#4ade80" font-size="16" font-weight="500">
     <text x="75" y="255">Node* next;      // 8 Bytes pointer</text>
   </g>
-  <g fill="#fbbf24" font-size="13" font-weight="600">
+  <g fill="#fbbf24" font-size="16" font-weight="600">
     <text x="55" y="278">}; // TOTAL: 24 Bytes per Node on 64-bit OS</text>
   </g>
-  <g fill="#f87171" font-size="12" font-weight="500">
+  <g fill="#f87171" font-size="16" font-weight="500">
     <text x="55" y="312">1M ints: Vector = 4 MB | SLL = 16 MB | DLL = 24 MB (6x overhead!)</text>
   </g>
 
   <!-- Heap Slot Representation -->
   <rect x="510" y="125" width="650" height="210" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" filter="url(#card-shadow)" />
-  <g fill="#334155" font-size="13" font-weight="600">
+  <g fill="#334155" font-size="16" font-weight="600">
     <text x="525" y="150">Node Internal Representation in 24-Byte Heap Slot:</text>
   </g>
 
   <!-- [prev: 8B] -->
   <rect x="525" y="168" width="160" height="70" rx="8" fill="#f3e8ff" stroke="#8b5cf6" stroke-width="2" filter="url(#card-shadow)" />
-  <g fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle">
+  <g fill="#7c3aed" font-size="16" font-weight="700" text-anchor="middle">
     <text x="605" y="196">prev = 0x7FFA20</text>
-    <text x="605" y="215" font-size="11" font-weight="500">[ 8 Bytes Pointer ]</text>
+    <text x="605" y="215" font-size="16" font-weight="500">[ 8 Bytes Pointer ]</text>
   </g>
 
   <!-- [val: 4B] -->
   <rect x="690" y="168" width="100" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2" filter="url(#card-shadow)" />
-  <g fill="#1d4ed8" font-size="14" font-weight="700" text-anchor="middle">
+  <g fill="#1d4ed8" font-size="16" font-weight="700" text-anchor="middle">
     <text x="740" y="196">val = 42</text>
-    <text x="740" y="215" font-size="11" font-weight="500">[ 4 Bytes ]</text>
+    <text x="740" y="215" font-size="16" font-weight="500">[ 4 Bytes ]</text>
   </g>
 
   <!-- [padding: 4B] -->
   <rect x="795" y="168" width="100" height="70" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4" filter="url(#card-shadow)" />
-  <g fill="#64748b" font-size="13" font-weight="600" text-anchor="middle">
+  <g fill="#64748b" font-size="16" font-weight="600" text-anchor="middle">
     <text x="845" y="196">Padding</text>
-    <text x="845" y="215" font-size="11" font-weight="500">[ 4 Bytes ]</text>
+    <text x="845" y="215" font-size="16" font-weight="500">[ 4 Bytes ]</text>
   </g>
 
   <!-- [next: 8B] -->
   <rect x="900" y="168" width="160" height="70" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="13" font-weight="700" text-anchor="middle">
+  <g fill="#15803d" font-size="16" font-weight="700" text-anchor="middle">
     <text x="980" y="196">next = 0x7FFE90</text>
-    <text x="980" y="215" font-size="11" font-weight="500">[ 8 Bytes Pointer ]</text>
+    <text x="980" y="215" font-size="16" font-weight="500">[ 8 Bytes Pointer ]</text>
   </g>
 
   <!-- Bi-directional arrows from node -->
   <path d="M 525 203 L 485 203" fill="none" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#arrowhead-purple)" stroke-linecap="round" />
   <path d="M 1060 203 L 1100 203" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrowhead-green)" stroke-linecap="round" />
 
-  <g fill="#475569" font-size="12" font-weight="500">
+  <g fill="#475569" font-size="16" font-weight="500">
     <text x="525" y="265">• 8-Byte Boundary Alignment: The 4-byte padding guarantees the 8-byte pointer aligns on 64-bit word boundaries.</text>
     <text x="525" y="285">• Bidirectional Pointers: Enables bidirectional step traversal without recursing or allocating auxiliary call stacks.</text>
     <text x="525" y="305">• 6x Memory Penalty: 1,000,000 ints take 24 MB in DLL vs 4 MB in vector (say this out loud in interviews!).</text>
   </g>
 
   <!-- ================= LEVEL 2: HARDWARE CACHE PHENOMENON ================= -->
-  <g fill="#2563eb" font-size="13" font-weight="600">
+  <g fill="#2563eb" font-size="16" font-weight="600">
     <text x="40" y="365">LEVEL 2: HARDWARE CACHE COMPARISON — CONTIGUOUS CACHE HIT VS DUAL-POINTER HOPPING</text>
   </g>
 
   <!-- Contiguous Array Card -->
   <rect x="40" y="380" width="530" height="190" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" filter="url(#card-shadow)" />
-  <g fill="#166534" font-size="14" font-weight="600">
+  <g fill="#166534" font-size="16" font-weight="600">
     <text x="55" y="405">Contiguous Vector / Array (L1/L2 Hardware Cache Line Hit)</text>
   </g>
 
   <rect x="55" y="420" width="70" height="45" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
-  <g fill="#166534" font-size="12" font-weight="700" text-anchor="middle"><text x="90" y="447">[0]: 10</text></g>
+  <g fill="#166534" font-size="16" font-weight="700" text-anchor="middle"><text x="90" y="447">[0]: 10</text></g>
   <rect x="130" y="420" width="70" height="45" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
-  <g fill="#166534" font-size="12" font-weight="700" text-anchor="middle"><text x="165" y="447">[1]: 20</text></g>
+  <g fill="#166534" font-size="16" font-weight="700" text-anchor="middle"><text x="165" y="447">[1]: 20</text></g>
   <rect x="205" y="420" width="70" height="45" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
-  <g fill="#166534" font-size="12" font-weight="700" text-anchor="middle"><text x="240" y="447">[2]: 30</text></g>
+  <g fill="#166534" font-size="16" font-weight="700" text-anchor="middle"><text x="240" y="447">[2]: 30</text></g>
   <rect x="280" y="420" width="70" height="45" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.5" />
-  <g fill="#166534" font-size="12" font-weight="700" text-anchor="middle"><text x="315" y="447">[3]: 40</text></g>
+  <g fill="#166534" font-size="16" font-weight="700" text-anchor="middle"><text x="315" y="447">[3]: 40</text></g>
 
   <rect x="55" y="475" width="295" height="24" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1" />
-  <g fill="#15803d" font-size="11" font-weight="600" text-anchor="middle">
+  <g fill="#15803d" font-size="16" font-weight="600" text-anchor="middle">
     <text x="202" y="491">Single 64-Byte CPU Cache Line (Pre-fetched in 1-4 ns!)</text>
   </g>
-  <g fill="#14532d" font-size="12" font-weight="500">
+  <g fill="#14532d" font-size="16" font-weight="500">
     <text x="55" y="525">✔ 1 Single Memory Bus fetch loads up to 16 ints into ultra-fast L1/L2 cache.</text>
     <text x="55" y="545">✔ Mathematical random indexing via base address arithmetic: arr[i] = base + i * 4.</text>
   </g>
 
   <!-- Doubly Linked List Heap Card -->
   <rect x="590" y="380" width="570" height="190" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" filter="url(#card-shadow)" />
-  <g fill="#991b1b" font-size="14" font-weight="600">
+  <g fill="#991b1b" font-size="16" font-weight="600">
     <text x="605" y="405">Doubly Linked List in Heap (Cold RAM Cache Miss, But Bi-directional!)</text>
   </g>
 
   <!-- Node 1 -->
   <rect x="605" y="420" width="130" height="45" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
-  <g fill="#991b1b" font-size="11" font-weight="700" text-anchor="middle">
+  <g fill="#991b1b" font-size="16" font-weight="700" text-anchor="middle">
     <text x="670" y="447">null &lt; 10 &gt; 0x8FA0</text>
   </g>
   <!-- Bi-directional arrows -->
@@ -163,7 +163,7 @@
 
   <!-- Node 2 -->
   <rect x="790" y="420" width="140" height="45" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
-  <g fill="#991b1b" font-size="11" font-weight="700" text-anchor="middle">
+  <g fill="#991b1b" font-size="16" font-weight="700" text-anchor="middle">
     <text x="860" y="447">0x1040 &lt; 20 &gt; 0x3B20</text>
   </g>
   <path d="M 935 435 L 980 435" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrowhead-green)" />
@@ -171,68 +171,68 @@
 
   <!-- Node 3 -->
   <rect x="985" y="420" width="130" height="45" rx="4" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5" />
-  <g fill="#991b1b" font-size="11" font-weight="700" text-anchor="middle">
+  <g fill="#991b1b" font-size="16" font-weight="700" text-anchor="middle">
     <text x="1050" y="447">0x8FA0 &lt; 30 &gt; null</text>
   </g>
 
-  <g fill="#64748b" font-size="11" font-weight="500">
+  <g fill="#64748b" font-size="16" font-weight="500">
     <text x="605" y="488">Heap Addr: 0x1040                       Heap Addr: 0x8FA0                       Heap Addr: 0x3B20</text>
   </g>
-  <g fill="#7f1d1d" font-size="12" font-weight="500">
+  <g fill="#7f1d1d" font-size="16" font-weight="500">
     <text x="605" y="525">✖ Pointer hopping across heap addresses causes cold CPU cache line misses (~100-200 cycles).</text>
     <text x="605" y="545">✔ HUGE ADVANTAGE: True O(1) step backwards via prev pointer! Halves search to O(min(K, N-K)).</text>
   </g>
 
   <!-- ================= LEVEL 3: CRUD MASTER OPERATIONS TAXONOMY ================= -->
-  <g fill="#2563eb" font-size="13" font-weight="600">
+  <g fill="#2563eb" font-size="16" font-weight="600">
     <text x="40" y="605">LEVEL 3: CRUD MASTER OPERATIONS TAXONOMY (BIG TECH COMPLEXITY MATRIX)</text>
   </g>
 
   <!-- Column 1: CREATE -->
   <rect x="40" y="620" width="265" height="245" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5" filter="url(#card-shadow)" />
-  <g fill="#15803d" font-size="15" font-weight="700"><text x="55" y="647">🟢 CREATE (Insert)</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="55" y="675">• Head Insertion: O(1)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="70" y="692">new-&gt;next = head; head-&gt;prev = new;</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="55" y="718">• Tail Insertion: O(1)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="70" y="735">tail-&gt;next = new; new-&gt;prev = tail;</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="55" y="761">• Position K: O(min(K, N-K))</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="70" y="778">Branch on K &lt; N/2; 4-link rewire</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="55" y="804">• Before/After Node: O(1)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="70" y="821">No traversal needed if ptr given!</text></g>
+  <g fill="#15803d" font-size="16" font-weight="700"><text x="55" y="647">🟢 CREATE (Insert)</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="55" y="675">• Head Insertion: O(1)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="70" y="692">new-&gt;next = head; head-&gt;prev = new;</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="55" y="718">• Tail Insertion: O(1)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="70" y="735">tail-&gt;next = new; new-&gt;prev = tail;</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="55" y="761">• Position K: O(min(K, N-K))</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="70" y="778">Branch on K &lt; N/2; 4-link rewire</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="55" y="804">• Before/After Node: O(1)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="70" y="821">No traversal needed if ptr given!</text></g>
 
   <!-- Column 2: READ -->
   <rect x="325" y="620" width="265" height="245" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" filter="url(#card-shadow)" />
-  <g fill="#1d4ed8" font-size="15" font-weight="700"><text x="340" y="647">🔵 READ (Search &amp; Access)</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="340" y="675">• Forward Walk: O(N)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="355" y="692">Step via curr-&gt;next from head</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="340" y="718">• Backward Walk: O(N)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="355" y="735">Step via curr-&gt;prev from tail</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="340" y="761">• Access Index K: O(min(K, N-K))</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="355" y="778">Halves average search hops vs SLL</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="340" y="804">• Converging Middle: O(N)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="355" y="821">Head steps +1, Tail steps -1</text></g>
+  <g fill="#1d4ed8" font-size="16" font-weight="700"><text x="340" y="647">🔵 READ (Search &amp; Access)</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="340" y="675">• Forward Walk: O(N)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="355" y="692">Step via curr-&gt;next from head</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="340" y="718">• Backward Walk: O(N)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="355" y="735">Step via curr-&gt;prev from tail</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="340" y="761">• Access Index K: O(min(K, N-K))</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="355" y="778">Halves average search hops vs SLL</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="340" y="804">• Converging Middle: O(N)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="355" y="821">Head steps +1, Tail steps -1</text></g>
 
   <!-- Column 3: UPDATE -->
   <rect x="610" y="620" width="265" height="245" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" filter="url(#card-shadow)" />
-  <g fill="#b45309" font-size="15" font-weight="700"><text x="625" y="647">🟡 UPDATE (Modify &amp; Reverse)</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="625" y="675">• Update Index K: O(min(K, N-K))</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="640" y="692">Locate node via optimal half; set val</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="625" y="718">• Update by Value: O(N)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="640" y="735">Linear scan from head or tail</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="625" y="761">• In-Place Reversal: O(N)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="640" y="778">Swap prev &amp; next for each node</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="625" y="804">• Move to Front (LRU): O(1)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="640" y="821">Unlink + insert after dummyHead</text></g>
+  <g fill="#b45309" font-size="16" font-weight="700"><text x="625" y="647">🟡 UPDATE (Modify &amp; Reverse)</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="625" y="675">• Update Index K: O(min(K, N-K))</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="640" y="692">Locate node via optimal half; set val</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="625" y="718">• Update by Value: O(N)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="640" y="735">Linear scan from head or tail</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="625" y="761">• In-Place Reversal: O(N)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="640" y="778">Swap prev &amp; next for each node</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="625" y="804">• Move to Front (LRU): O(1)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="640" y="821">Unlink + insert after dummyHead</text></g>
 
   <!-- Column 4: DELETE -->
   <rect x="895" y="620" width="265" height="245" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" filter="url(#card-shadow)" />
-  <g fill="#b91c1c" font-size="15" font-weight="700"><text x="910" y="647">🔴 DELETE (Remove &amp; Free)</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="910" y="675">• Delete Head: O(1)</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="925" y="692">head = head-&gt;next; head-&gt;prev = null</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="910" y="718">• Delete Tail: O(1) [KILLER FEATURE!]</text></g>
-  <g fill="#16a34a" font-size="11" font-weight="600"><text x="925" y="735">DLL: O(1) vs SLL: O(N) due to prev!</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="910" y="761">• Delete Given Ptr: O(1) [TRUE O(1)]</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="925" y="778">p-&gt;prev-&gt;next = p-&gt;next; no copy hack!</text></g>
-  <g fill="#0f172a" font-size="12" font-weight="600"><text x="910" y="804">• Delete Pos K: O(min(K, N-K))</text></g>
-  <g fill="#64748b" font-size="11" font-weight="500"><text x="925" y="821">Locate node in optimal half &amp; unlink</text></g>
+  <g fill="#b91c1c" font-size="16" font-weight="700"><text x="910" y="647">🔴 DELETE (Remove &amp; Free)</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="910" y="675">• Delete Head: O(1)</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="925" y="692">head = head-&gt;next; head-&gt;prev = null</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="910" y="718">• Delete Tail: O(1) [KILLER FEATURE!]</text></g>
+  <g fill="#16a34a" font-size="16" font-weight="600"><text x="925" y="735">DLL: O(1) vs SLL: O(N) due to prev!</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="910" y="761">• Delete Given Ptr: O(1) [TRUE O(1)]</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="925" y="778">p-&gt;prev-&gt;next = p-&gt;next; no copy hack!</text></g>
+  <g fill="#0f172a" font-size="16" font-weight="600"><text x="910" y="804">• Delete Pos K: O(min(K, N-K))</text></g>
+  <g fill="#64748b" font-size="16" font-weight="500"><text x="925" y="821">Locate node in optimal half &amp; unlink</text></g>
 </svg>
