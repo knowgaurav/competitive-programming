@@ -25,6 +25,8 @@
 #include <climits>
 #include <cmath>
 
+using namespace std;
+
 namespace MathUtils {
 
     /**
@@ -38,8 +40,8 @@ namespace MathUtils {
      */
     long long gcdIterative(long long a, long long b) {
         // Handle negative inputs cleanly: gcd(a, b) = gcd(|a|, |b|)
-        a = std::abs(a);
-        b = std::abs(b);
+        a = abs(a);
+        b = abs(b);
 
         while (b != 0) {
             long long remainder = a % b;
@@ -56,8 +58,8 @@ namespace MathUtils {
      * Space Complexity: O(log(min(a, b))) call stack depth
      */
     long long gcdRecursive(long long a, long long b) {
-        a = std::abs(a);
-        b = std::abs(b);
+        a = abs(a);
+        b = abs(b);
         if (b == 0) {
             return a;
         }
@@ -75,7 +77,7 @@ namespace MathUtils {
      * 
      * Returns: tuple<g, x, y>
      */
-    std::tuple<long long, long long, long long> extendedGcd(long long a, long long b) {
+    tuple<long long, long long, long long> extendedGcd(long long a, long long b) {
         if (b == 0) {
             // Base case: a * 1 + 0 * 0 = a (when a >= 0)
             if (a < 0) {
@@ -143,7 +145,7 @@ namespace MathUtils {
 
             // Now both a and b are odd. Ensure a <= b
             if (a > b) {
-                std::swap(a, b);
+                swap(a, b);
             }
 
             // b = b - a (which is even since odd - odd = even)
@@ -164,8 +166,8 @@ namespace MathUtils {
      */
     long long lcm(long long a, long long b) {
         if (a == 0 || b == 0) return 0;
-        a = std::abs(a);
-        b = std::abs(b);
+        a = abs(a);
+        b = abs(b);
         long long g = gcdIterative(a, b);
         return (a / g) * b;
     }
@@ -176,9 +178,9 @@ namespace MathUtils {
      * Invariant: gcd(a1, a2, a3, ...) = gcd(a1, gcd(a2, gcd(a3, ...)))
      * Monotonicity: GCD never increases as more numbers are added.
      */
-    long long gcdArray(const std::vector<long long>& nums) {
+    long long gcdArray(const vector<long long>& nums) {
         if (nums.empty()) return 0;
-        long long result = std::abs(nums[0]);
+        long long result = abs(nums[0]);
         for (size_t i = 1; i < nums.size(); ++i) {
             result = gcdIterative(result, nums[i]);
             if (result == 1) {
@@ -230,9 +232,9 @@ int main() {
     assert(lcm(1000000000LL, 2000000000LL) == 2000000000LL);
 
     // Test 7: Array GCD
-    std::vector<long long> arr = {24, 60, 36, 120};
+    vector<long long> arr = {24, 60, 36, 120};
     assert(gcdArray(arr) == 12);
 
-    std::cout << "All GCD & LCM unit tests passed successfully!" << std::endl;
+    cout << "All GCD & LCM unit tests passed successfully!" << endl;
     return 0;
 }

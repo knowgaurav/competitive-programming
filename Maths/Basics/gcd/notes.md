@@ -259,12 +259,14 @@ Review this table on mobile before entering your interview:
 #include <tuple>
 #include <cmath>
 
+using namespace std;
+
 namespace MathUtils {
 
     // 1. Standard Iterative Euclidean GCD: O(log(min(a, b))) time, O(1) space
     long long gcd(long long a, long long b) {
-        a = std::abs(a);
-        b = std::abs(b);
+        a = abs(a);
+        b = abs(b);
         while (b != 0) {
             long long r = a % b;
             a = b;
@@ -276,14 +278,14 @@ namespace MathUtils {
     // 2. Safe LCM with Division-First Ordering: Prevents premature overflow
     long long lcm(long long a, long long b) {
         if (a == 0 || b == 0) return 0;
-        a = std::abs(a);
-        b = std::abs(b);
+        a = abs(a);
+        b = abs(b);
         return (a / gcd(a, b)) * b;
     }
 
     // 3. Extended Euclidean Algorithm: Computes gcd and Bezout coefficients (x, y)
     // Satisfies: a * x + b * y = gcd(a, b)
-    std::tuple<long long, long long, long long> extendedGcd(long long a, long long b) {
+    tuple<long long, long long, long long> extendedGcd(long long a, long long b) {
         if (b == 0) {
             return {a >= 0 ? a : -a, a >= 0 ? 1 : -1, 0};
         }

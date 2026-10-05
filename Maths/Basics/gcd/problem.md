@@ -74,7 +74,7 @@ next_review:
 2. **Both Arguments are Zero (`a == 0 && b == 0`)**:
    - *Verbal Script*: *"Mathematically, every non-zero integer divides 0, so $\gcd(0, 0)$ is formally undefined or conventionally set to 0. I clarify with the interviewer whether we should return 0 or throw an exception."*
 3. **Negative Numbers (`a < 0` or `b < 0`)**:
-   - *Verbal Script*: *"GCD is strictly defined as a positive integer: $\gcd(-a, b) = \gcd(a, b)$. Furthermore, in C++ and Java, the `%` operator retains the sign of the numerator (e.g. `-48 % 18 = -12`). To prevent negative remainder cycles, I apply `std::abs()` to both numbers upfront."*
+   - *Verbal Script*: *"GCD is strictly defined as a positive integer: $\gcd(-a, b) = \gcd(a, b)$. Furthermore, in C++ and Java, the `%` operator retains the sign of the numerator (e.g. `-48 % 18 = -12`). To prevent negative remainder cycles, I apply `abs()` to both numbers upfront."*
 4. **The `INT_MIN` Overflow Hazard**:
    - *Verbal Script*: *"In signed 32-bit integers, `abs(INT_MIN)` causes undefined behavior because $|-2^{31}| = 2^{31}$, which exceeds `INT_MAX` ($2^{31}-1$). I cast inputs to 64-bit `long long` before taking the absolute value."*
 5. **Initial Order Inverted (`a < b`, e.g., $\gcd(18, 48)$)**:
@@ -148,13 +148,13 @@ next_review:
    ```cpp
    // FATAL BUG: a * b overflows 32-bit (and potentially 64-bit) integers!
    long long badLcm(long long a, long long b) {
-       return (a * b) / std::gcd(a, b); 
+       return (a * b) / gcd(a, b); 
    }
 
    // PRO FIX: Divide BEFORE multiplying!
    long long safeLcm(long long a, long long b) {
        if (a == 0 || b == 0) return 0;
-       return (a / std::gcd(a, b)) * b;
+       return (a / gcd(a, b)) * b;
    }
    ```
    *Explanation*: Because $\gcd(a, b)$ divides $a$ cleanly with remainder 0, `(a / gcd)` is guaranteed to be an exact integer. Performing the division first keeps intermediate numbers small and completely eliminates premature overflow!
@@ -162,8 +162,8 @@ next_review:
 2. ⚠️ **Negative Modulo in C++ and Java**:
    In C++ and Java, `-48 % 18` evaluates to `-12`. If you don't take `abs()` beforehand, your loop may pass negative values into subsequent iterations or fail the `b != 0` check.
 
-3. ⚠️ **`std::abs(INT_MIN)` Undefined Behavior**:
-   In 32-bit systems, `INT_MIN` is `-2147483648`, while `INT_MAX` is `+2147483647`. Calling `std::abs(-2147483648)` overflows and triggers compiler undefined behavior. Always cast to `long long` before taking `std::abs()`.
+3. ⚠️ **`abs(INT_MIN)` Undefined Behavior**:
+   In 32-bit systems, `INT_MIN` is `-2147483648`, while `INT_MAX` is `+2147483647`. Calling `abs(-2147483648)` overflows and triggers compiler undefined behavior. Always cast to `long long` before taking `abs()`.
 
 4. ⚠️ **Zero Division in LCM**:
    If either input is 0, $\text{lcm}(a, 0)$ is 0. If you write `(a / gcd(a, 0)) * b` when $a = 0, b = 0$, you divide by $\gcd(0, 0) = 0$, crashing the process with `SIGFPE` (Floating Point Exception). Always check `if (a == 0 || b == 0) return 0;` first.
