@@ -28,8 +28,18 @@ next_review:
 
 # Character Encoding — Big Tech Interview Field Notes
 
+[Study home](../../Study_Home.md) · [Maths roadmap](../../Topics/Maths.md) · [Stars and bars](../../Patterns/stars_and_bars.md) · [Inclusion–exclusion](../../Patterns/inclusion_exclusion.md) · [Modular arithmetic](../../Patterns/modular_arithmetic.md)
+
+**Study budget (mentor estimate):** learn 40 min · recall 10 min · timed re-solve 25 min. **This file:** about 10 min to read; selected reading is included in the learning budget. Existing review properties remain unassessed until actual study is reported.
+
+| Implemented approach | Query time | Space | Read and trace |
+| --- | --- | --- | --- |
+| [Stars and bars + inclusion–exclusion visual guide](./stars_and_bars_pie.md) | Θ(min(n, floor(k/m)) + 1) | Θ(1) extra per query; Θ(FMAX) tables | 20 min |
+
+The [saved implementation](./solution.cpp) has one approach, reads a single `n m k` query, and precomputes fixed-size factorial tables. The illustrative implementation below adds a capacity check; the saved source relies on inclusion–exclusion cancellation. Its combination table requires `max(n, k+n−1) < FMAX`.
+
 > **Quick Pitch (Say this before you code)**:
-> *"We need the number of solutions to $x_1 + x_2 + \dots + x_n = k$ where each variable is bounded by $0 \le x_i < m$. Rather than an intractable $\mathcal{O}(n \cdot k)$ dynamic programming table, we invert the constraint: without upper bounds, Stars and Bars yields $\binom{k + n - 1}{n - 1}$. For each subset of $j$ variables violating the upper bound ($x_i \ge m$), we pre-allocate $m$ units upfront to reduce the sum to $k - j \cdot m$. Applying the Principle of Inclusion-Exclusion (PIE) across all possible violation counts $j \in [0, \min(n, \lfloor k/m \rfloor)]$ computes the exact answer in $\mathcal{O}(\min(n, k/m))$ time with precomputed factorials."*
+> *"I count unrestricted nonnegative sums with Stars and Bars, then cancel upper-bound violations using inclusion–exclusion. For a selected subset of $j$ positions, I reserve $jm$ units and count the residual sum across all $n$ positions. Grouping equal-sized subsets gives $\Theta(\min(n,\lfloor k/m\rfloor)+1)$ query time after factorial preprocessing."*
 
 ---
 
@@ -44,8 +54,8 @@ next_review:
 * **The Interviewer's Trap (The 2D DP Table Trap)**:
   * 🗣️ **Interviewer**: *"Could you frame this as a bounded knapsack / coin-change DP? Define $dp[i][s]$ as the number of ways to pick the first $i$ characters summing to $s$. Using prefix sums, each state transition is $\mathcal{O}(1)$."*
   * 🧑‍💻 **The Real-Talk Pro Answer**: *"While that dynamic programming formulation is mathematically sound, it is an algorithmic death trap in an interview! 
-    The DP state space requires $n \times k$ cells. With constraints $n, k \le 10^5$, the state table requires $10^{10}$ integers. Even if you optimize memory to 1D rolling arrays of size $\mathcal{O}(k)$, the time complexity is still $\mathcal{O}(n \cdot k) = 10^{10}$ CPU operations! That causes an instant **Time Limit Exceeded (TLE)** (taking over 10 seconds).
-    Interviewers ask this specifically to see if you recognize that this is an exact closed-form combinatorics problem solvable via **Stars and Bars** and the **Principle of Inclusion-Exclusion (PIE)** in just $\mathcal{O}(\min(n, k/m))$ iterations—executing in under 2 milliseconds!"*
+    A full table has $(n+1)(k+1)$ states. For example, at $n=k=10^5$, that is roughly $10^{10}$ states. Rolling rows reduce storage to $\mathcal{O}(k)$, but prefix-sum DP still takes $\mathcal{O}(n\cdot k)$ time.
+    Uniform bounds let Stars and Bars plus the Principle of Inclusion-Exclusion replace that table with $\min(n,\lfloor k/m\rfloor)+1$ constant-work iterations after factorial preprocessing. Whether either method meets a time limit depends on the constraints and environment; no wall-clock benchmark is asserted here."*
 
 * **The Core Mental Leap (Inverting Upper Bounds with Stars & Bars)**:
   1. **Unconstrained Stars & Bars**:
@@ -66,6 +76,8 @@ next_review:
 ---
 
 ## 2. Big Tech Interviewer Phrasings (Real-World Stories)
+
+These are hypothetical interview framings, not verified descriptions of company production systems.
 
 * 🚗 **Uber (Ride Token & Driver Incentive Budget Allocation)**:
   > *"In Uber's driver incentive allocation engine, a total promotional budget of $k$ currency units must be distributed across an $n$-segment multi-leg driver quest. Fraud-prevention policies mandate that no individual trip leg may receive $m$ or more promotional units ($0 \le x_i < m$) to avoid driver collusion and gaming. How many distinct compliant bonus distribution schedules can be generated for an upcoming weekend surge campaign?"*
@@ -106,7 +118,7 @@ next_review:
 ## 4. Common Cross-Questions & Probing Q&A
 
 * 🗣️ **Interviewer**: *"Why can't we just do Dynamic Programming: $dp[i][s] = \sum_{v=0}^{m-1} dp[i-1][s-v]$?"*
-  * 🧑‍💻 **Candidate Answer**: *"The dynamic programming state space is $n \times k$. With $n, k \le 10^5$, that requires an array of $10^{10}$ elements. Even with prefix-sum optimizations and rolling arrays reducing space to $\mathcal{O}(k)$, the time complexity remains $\mathcal{O}(n \cdot k) = 10^{10}$ operations, which exceeds the standard 1-second time limit by two orders of magnitude. Stars and Bars + PIE collapses the calculation from $\mathcal{O}(n \cdot k)$ down to $\mathcal{O}(k / m)$ iterations in $\mathcal{O}(1)$ runtime memory."*
+  * 🧑‍💻 **Candidate Answer**: *"Prefix-sum DP has $\mathcal{O}(n\cdot k)$ time and can use $\mathcal{O}(k)$ rolling storage. When that state count is too large, uniform bounds let PIE use only $\min(n,\lfloor k/m\rfloor)+1$ iterations. Each query needs $\mathcal{O}(1)$ additional memory, while the saved program retains $\Theta(FMAX)$ factorial-table storage."*
 
 * 🗣️ **Interviewer**: *"What is the generating function algebraic derivation of this formula?"*
   * 🧑‍💻 **Candidate Answer**: *"Each variable $x_i \in [0, m-1]$ is represented by the polynomial $P(x) = 1 + x + x^2 + \dots + x^{m-1} = \frac{1 - x^m}{1 - x}$.
@@ -123,7 +135,7 @@ next_review:
 * 🗣️ **Interviewer**: *"How do we compute $\binom{a}{b} \pmod{10^9+7}$ in $\mathcal{O}(1)$ time? Why does Fermat's Little Theorem apply?"*
   * 🧑‍💻 **Candidate Answer**: *"By definition:
     $$\binom{a}{b} = \frac{a!}{b! (a - b)!} \equiv a! \times (b!)^{-1} \times ((a - b)!)^{-1} \pmod{MOD}$$
-    Because $MOD = 10^9 + 7$ is a prime number and all factorials $x! < MOD$ are coprime to $MOD$, Fermat's Little Theorem guarantees that:
+    Because $MOD = 10^9 + 7$ is prime and every factorial index satisfies $x < MOD$, none of the factors in $x!$ is divisible by $MOD$. The factorial residue is therefore nonzero and invertible; the factorial itself need not be smaller than $MOD$. Fermat's Little Theorem guarantees that:
     $$x^{-1} \equiv x^{MOD - 2} \pmod{MOD}$$
     We precompute `fact[i]` in $\mathcal{O}(\text{MAX})$ linearly, compute `invFact[MAX - 1] = power(fact[MAX - 1], MOD - 2)`, and backward propagate `invFact[i - 1] = invFact[i] * i % MOD` in linear time. Then any subsequent query $\binom{a}{b}$ executes in strictly $\mathcal{O}(1)$ time."*
 
@@ -147,7 +159,7 @@ next_review:
     Let $y_i = x_i - L_i$. Then $0 \le y_i \le U_i - L_i$.
     The new equation becomes:
     $$\sum_{i=1}^{n} y_i = k' \quad \text{where} \quad k' = k - \sum_{i=1}^{n} L_i$$
-    If $k' < 0$, it is impossible to satisfy the minimums, so return 0 immediately. Otherwise, the problem reduces identically to Character Encoding with new target $k'$ and new ceiling $m' = U - L + 1$."*
+    If $k' < 0$, no assignment satisfies the minimums. The shifted bounds are uniform only if every width $U_i-L_i$ is the same. In that case, use $m'=U-L+1$ and the new target. Otherwise, the heterogeneous upper-bound follow-up still applies."*
 
 * 🎯 **Round 2 Escalation 3: Composite Modulo (MOD is not a Prime Number)**:
   - *Interviewer Prompt*: *"What if $MOD$ is not prime (e.g., $MOD = 10^6$ or an arbitrary composite)? Fermat's Little Theorem no longer holds because modular inverses may not exist."*
@@ -228,9 +240,9 @@ int countCharacterEncodings(int n, int m, int k) {
 
 | Approach | Precomputation | Per-Query Time | Auxiliary Space | Mental Complexity | When to Pick in an Interview |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Stars & Bars + PIE (Recommended)** | $\mathcal{O}(k + n)$ | $\mathcal{O}(\min(n, k/m))$ | $\mathcal{O}(k + n)$ | Low-Medium | **Optimal Standard Choice**: Elegant, optimal runtime, effortlessly handles $10^5$ constraints. |
-| **Prefix-Sum Dynamic Programming** | $\mathcal{O}(1)$ | $\mathcal{O}(n \cdot k)$ | $\mathcal{O}(k)$ | Low | Suitable only when $n, k \le 2000$. TLE on $10^5$. |
-| **Polynomial NTT / Generating Functions** | $\mathcal{O}(1)$ | $\mathcal{O}(k \log k)$ | $\mathcal{O}(k)$ | High | Massive implementation overhead; overkill when PIE gives closed formula. |
+| **Stars & Bars + PIE (Saved)** | $\Theta(FMAX+\log MOD)$ | $\Theta(\min(n,\lfloor k/m\rfloor)+1)$ | $\Theta(FMAX)$ tables; $\Theta(1)$ extra per query | Low-Medium | Uniform bounds and combination indices fitting the table. |
+| **Prefix-Sum Dynamic Programming** | $\mathcal{O}(1)$ | $\mathcal{O}(n \cdot k)$ | $\mathcal{O}(k)$ | Low | When the product $n\cdot k$ fits the time budget; not implemented here. |
+| **Polynomial / Generating Functions** | Depends on multiplication and modulus strategy | Depends on degree truncation and exponentiation strategy | Depends on strategy | High | Useful alternative viewpoint; no polynomial algorithm is implemented here. |
 | **Bitmask PIE** | $\mathcal{O}(1)$ | $\mathcal{O}(2^n)$ | $\mathcal{O}(1)$ | Medium | Only when $n \le 20$ and bounds $U_i$ are non-identical. |
 
 ---
@@ -239,6 +251,8 @@ int countCharacterEncodings(int n, int m, int k) {
 
 1. ⚠️ **Modulo Subtraction Underflow in C++**:
    ```cpp
+   using namespace std;
+
    // BUG: (ans - term) can be negative, producing a negative result in C++!
    ans = (ans - term) % MOD; 
 
@@ -264,15 +278,15 @@ int countCharacterEncodings(int n, int m, int k) {
 ## 8. Complexity in Plain English
 
 * **Time Complexity**:
-  - **Precomputation**: $\mathcal{O}(MAX) = \mathcal{O}(k + n)$ operations to compute factorials and inverse factorials up to $200,000$. This executes once in $\approx 3$ milliseconds.
+  - **Precomputation**: $\Theta(FMAX + \log MOD)$ for two linear table passes and one modular exponentiation. The saved code always uses `FMAX = 200005`, independently of the current query.
   - **Per-Query Solver**: 
     The loop runs for $j = 0, 1, \dots, \min(n, \lfloor k / m \rfloor)$.
     Total iterations: $\min\left(n, \lfloor \frac{k}{m} \rfloor\right) + 1$.
     Inside the loop, computing two combinations takes $\mathcal{O}(1)$ lookups and arithmetic operations.
-    Total per-query runtime is strictly $\mathcal{O}\left(\min\left(n, \frac{k}{m}\right)\right)$, which takes less than **0.5 milliseconds** for $10^5$ constraints!
+    Total per-query runtime is $\Theta\left(\min\left(n,\lfloor k/m\rfloor\right)+1\right)$. The `+1` includes the unrestricted term when $k=0$ or $m>k$.
 
 * **Space Complexity**:
   - **Auxiliary Tables**: 
-    Two arrays `fact` and `invFact` of size $200,005 \times 8 \text{ bytes} \approx 3.2 \text{ MB}$ of memory.
+    Two arrays `fact` and `invFact`, each holding 200005 64-bit entries because of the saved macro: 3200080 bytes in total, about 3.05 MiB. Total table space is $\Theta(FMAX)$.
   - **Query Execution Space**: 
     $\mathcal{O}(1)$ additional memory. Zero recursion call stack, zero heap allocation.
