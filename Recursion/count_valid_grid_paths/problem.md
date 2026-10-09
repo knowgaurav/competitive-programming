@@ -31,14 +31,16 @@ next_review:
 **Study budget (mentor estimate):** learn 60 min · recall 15 min · timed re-solve 35 min.
 **This file:** about 12 min to read, included in the learning budget.
 
-| Implemented approach | Source implementation | Time / auxiliary space | Key pruning mechanism |
-| :--- | :--- | :--- | :--- |
-| Backtracking with Geometric Pruning | [`helper` in solution.cpp](./solution.cpp) | $\mathcal{O}(3^K)$ pruned search (collapses $4^{48}$ to $\sim 10^7$ calls) / $\mathcal{O}(N^2)$ stack frames | Wall-hit T-split detection + Early destination guard |
+| Implemented approach | Visual guide / reading budget | Source implementation | Time / auxiliary space | Key pruning mechanism |
+| :--- | :--- | :--- | :--- | :--- |
+| Backtracking with Geometric Pruning | [Concrete board and branch walkthrough](./backtracking.md) · 18 min | [`helper` in solution.cpp](./solution.cpp) | O(T) helper calls; loose O(3^K) bound / O(K + 49) auxiliary space | Wall-hit T-split detection + early destination guard |
+
+Here K = 48 and T is the actual number of calls for the input. The fixed board has 49 cells and the deepest route has 49 active helper frames. `N` in the saved program stores the pattern length. The visual guide's reading time is included in the learning budget, not added to it.
 
 Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after recall. Generating notes does not record a completed review.
 
 > **Quick Pitch (Say this before you code)**:
-> *"A naive depth-first search on a $7 \times 7$ grid explores $4^{48} \approx 8.8 \times 10^{28}$ paths. Because we must visit all 49 cells ending at $(6, 0)$ in exactly 48 steps, we prune aggressively: (1) hitting $(6, 0)$ before step 48 aborts immediately, and (2) hitting a wall or visited cell that forces a choice between two open perpendicular paths splits the remaining board into two disconnected components—pruning that entire branch instantly."*
+> *"I count self-avoiding 48-move routes on a $7 \times 7$ grid. A loose four-way decision tree has $4^{48}$ leaves before legality checks. I discard early arrivals at $(6,0)$ and states where two opposite neighbors are blocked while both perpendicular neighbors are open. Those splits strand unfinished cells. I restore both the visited tile and each temporary wildcard choice when backtracking."*
 
 ---
 
@@ -49,33 +51,19 @@ You are given a $7 \times 7$ grid. You start at the top-left corner $(0, 0)$ and
 
 You are also given a pattern string $S$ of length $48$ consisting of characters `'U'` (Up), `'D'` (Down), `'L'` (Left), `'R'` (Right), and `'?'` (any valid direction). Your task is to calculate the total number of valid paths that match this description.
 
-```
-(0,0) Start ───> ...
-  │
-  │   7 x 7 Grid (49 cells total)
-  │   Each cell visited exactly once!
-  v
-(6,0) Target (Must arrive at step 48)
-```
+See the numbered [complete-route diagram](./assets/backtracking_diagram1_complete_route.svg) and its explanation in [the visual guide](./backtracking.md).
 
 ### The Interviewer's Trap: The Exponential Explosion ($4^{48}$)
 Why can't you just write a standard DFS backtracking solver?
 - At each cell, there are up to 4 possible moves.
-- For a path of length 48, the naive search tree has $4^{48} \approx 8.8 \times 10^{28}$ leaves!
-- Even skipping immediately visited cells, a simple DFS makes over $1.3 \times 10^{12}$ recursive calls. On a modern CPU processing $10^8$ operations per second, a naive solution takes **hours or days** to finish!
+- A completely unconstrained four-way decision tree has $4^{48} \approx 7.9 \times 10^{28}$ leaves. This is a loose bound, not the number of legal grid paths.
+- Once visited cells are excluded, the previous cell blocks at least one direction. A loose bound becomes O(3^K), with at most two first moves at the corner. Fixed directions and geometric pruning reduce actual work further; timings and call counts require measurements.
 - Greedy heuristics do not help because this is an exact path-counting problem, not an optimization problem.
 
-```
-Naive DFS:
-Root (0,0)
- ├── R ──> (0,1) ──> [4 branches...]
- ├── D ──> (1,0) ──> [4 branches...]
- ...
- Depth 48: 4^48 operations -> TLE by a factor of 10^20!
-```
+The [recursion-state diagram](./assets/backtracking_diagram4_history_tree.svg) shows the first two actual wildcard levels and the different histories behind equal endpoints.
 
 ### The Core Mental Leap
-The breakthrough comes from **two geometric invariants** that prove a partial path can *never* complete a full Hamiltonian traversal, allowing us to prune the search tree by over $99.999\%$:
+The breakthrough comes from **two rejection rules** that prove a partial path cannot complete the required traversal. They remove entire doomed subtrees without assuming a universal speedup percentage:
 
 1. **Early Target Pruning**:
    - The cell $(6, 0)$ is the designated terminal cell.
@@ -94,11 +82,13 @@ The breakthrough comes from **two geometric invariants** that prove a partial pa
 
 ## 2. Big Tech Interviewer Phrasings (Real-World Stories)
 
+These are hypothetical interview analogies, not verified descriptions of these companies' production systems.
+
 | Company | Production Context & Engineering Scenario |
 | :--- | :--- |
 | 🚗 **Uber** | **Autonomous Street-Sweeper & Street-Audit Routing**<br>In autonomous municipal mapping, a scanning vehicle is dispatched to sweep every single block of a $7 \times 7$ grid district exactly once before docking at the depot $(6, 0)$. When testing route generators against partial driver constraints ($S$), detecting topological bottlenecks (where a path splits unmapped sectors into disconnected islands) prevents executing doomed simulation batches. |
 | 🏢 **Meta** | **Distributed Shard Ring Audit & Cache Warm-Up**<br>During a cold-start cluster recovery, an automated coordinator audits 49 memory shards arranged in an 2D interconnect mesh. The audit must visit every shard once to verify cryptographic parity before terminating at the gateway node. Pruning paths that partition the uninspected mesh saves compute cycles in cluster schedulers. |
-| 🔍 **Google** | **Planetary Surface Exploration Rover / Chip Floorplanning**<br>In VLSI wire routing or robotic rover mapping with limited battery reserves, a trace must cover all functional units without self-intersecting. Pruning branches that hit walls and bisect remaining silicon area ensures polynomial search time on constrained routing subproblems. |
+| 🔍 **Google** | **Planetary Surface Exploration Rover / Chip Floorplanning**<br>In a hypothetical routing puzzle, a trace must cover all functional units without self-intersecting. Pruning branches that bisect the unfinished area removes doomed work; the worst-case search remains exponential. |
 | 📦 **Amazon** | **Kiva Warehouse Robotic Cycle Counting**<br>An automated fulfillment bot must traverse every storage rack in a mezzanine zone to read RFID tags before reporting to the recharge pad at $(6, 0)$. If the bot enters an aisle configuration that isolates uncounted pods on either flank, the route scheduler rejects that candidate route immediately. |
 
 ---
@@ -138,11 +128,11 @@ The breakthrough comes from **two geometric invariants** that prove a partial pa
 
 ### 🗣️ Question 2: *"Could we solve this with Dynamic Programming / Memoization instead of Backtracking with Pruning?"*
 🧑‍💻 **The Real-Talk Pro Answer**:
-> *"In theory, this is a shortest/Hamiltonian path on a graph, which has state `(r, c, steps, visited_mask)`.
+> *"This is Hamiltonian path counting with a pattern constraint. A full memoization state could use `(r, c, steps, visited_mask)`; `(r,c,steps)` alone loses which cells are blocked.
 > - However, the grid has 49 cells. A bitmask of visited cells requires $2^{49}$ states—that is approximately $5.6 \times 10^{14}$ states!
 > - Even with 64-bit integers, an array or hash table of size $10^{14}$ would require hundreds of terabytes of RAM.
-> - Memoization is completely impossible here due to the state-space explosion.
-> - Backtracking with geometric pruning is the correct technique: it uses only $\mathcal{O}(N^2)$ stack memory and collapses the reachable state tree into around $10^7$ calls."*
+> - A dense cache is infeasible. Sparse memoization is theoretically possible, but reachable-state counts and overhead would need measurement.
+> - The saved backtracking search reuses one board and needs O(K + 49) auxiliary space. Its actual call count depends on the pattern."*
 
 ---
 
@@ -150,6 +140,7 @@ The breakthrough comes from **two geometric invariants** that prove a partial pa
 🧑‍💻 **The Real-Talk Pro Answer**:
 > *"In the user's implementation:
 > ```cpp
+> using namespace std;
 > S[steps] = dir[k];
 > res += helper(new_r, new_c, steps+1);
 > S[steps] = '?'; // Backtracking invariant
@@ -160,11 +151,7 @@ The breakthrough comes from **two geometric invariants** that prove a partial pa
 
 ### 🗣️ Question 4: *"How much does this geometric pruning actually cut down the runtime?"*
 🧑‍💻 **The Real-Talk Pro Answer**:
-> *"The difference is astronomical:
-> - **Unpruned search**: $4^{48} \approx 8.8 \times 10^{28}$ theoretical operations.
-> - **Boundary + Visited checks only**: $\sim 1.3 \times 10^{12}$ operations (still takes several hours in C++).
-> - **With Early Target + Wall-Splitting Pruning**: Reduces the total recursive calls down to $\sim 10^7$ operations.
-> On standard C++ benchmarks (such as CSES under 1.0s limit), this pruning allows the solution to finish in **under 0.3–0.6 seconds**!"*
+> *"Each detected split rejects all possible descendants of that prefix. The gain depends on how many branches the pattern allows and how often they become trapped. I would instrument helper calls and time this exact program on representative inputs before quoting a call count or runtime. Pruning changes practical search size, not its exponential worst-case bound."*
 
 ---
 
@@ -173,8 +160,7 @@ The breakthrough comes from **two geometric invariants** that prove a partial pa
 ### 🎯 Round 2 Escalation 1: Dead-End Lookahead (Corridor / 3-Wall Trap Pruning)
 - **Interviewer Prompt**: *"Suppose an empty neighbor cell (not our destination) currently has only 1 unvisited neighbor left. What happens if we don't move into it right now?"*
 - **Candidate Strategy**:
-  > *"If an unvisited cell $C \ne (6, 0)$ has only 1 open neighbor, it has become a **dead end**. If our current move does not visit $C$, its sole remaining exit is eliminated, making $C$ permanently unreachable in any full traversal!
-  > By adding a quick check: if any unvisited cell has $\le 1$ unvisited neighbor (and it's not our target), we are forced to move to it immediately if adjacent, or prune if not adjacent. This optimization reduces the search tree by another $80\%$."*
+  > *"Count neighbors in the graph containing the current endpoint and all unvisited cells. A non-target unvisited cell must eventually have both an entry and an exit. If it has degree less than two there, completion is impossible. If it is adjacent to the current endpoint and has exactly one other unvisited neighbor, we must enter it now: after leaving the endpoint, that entry edge disappears. Multiple incompatible forced moves or a pattern conflict also kill the branch. The target is an exception because it needs an entry but no exit. This lookahead is not implemented, and its speedup would need measurement."*
 
 ### 🎯 Round 2 Escalation 2: 64-Bit Bitmask Grid Representation & Bitwise Operations
 - **Interviewer Prompt**: *"The 2D vector `vector<vector<int>> grid(7, vector<int>(7, 0))` introduces pointer indirection and cache overhead. How would you optimize this for high-frequency trading or embedded hardware?"*
@@ -182,16 +168,13 @@ The breakthrough comes from **two geometric invariants** that prove a partial pa
   > *"Since $7 \times 7 = 49 \le 64$, we can represent the entire visited grid as a single `uint64_t` bitmask!
   > - Setting visited: `mask |= (1ULL << (r * 7 + c))`
   > - Checking visited: `(mask >> (r * 7 + c)) & 1ULL`
-  > - Adding a 1-cell border of permanently 'visited' bits turns a $7 \times 7$ grid into a $9 \times 9$ grid (or padded 1D array), eliminating bounds checking (`r >= 0 && r < 7`) entirely.
-  > This eliminates heap allocations, fits the entire board inside a single CPU register, and boosts speed by $4\times$ to $6\times$."*
+  > - A padded 9×9 board is a separate idea: its 81 positions do not fit in a single 64-bit mask. A padded array or a wider representation is needed.
+  > A 49-bit mask can replace the visited matrix, but the recursive call stack still consumes O(K) space. Neither representation alone promises a particular speedup."*
 
 ### 🎯 Round 2 Escalation 3: Symmetry Exploitation (All `'?'` Pattern)
 - **Interviewer Prompt**: *"If the entire input string is 48 question marks (`"????..."`), can we halve the runtime?"*
 - **Candidate Strategy**:
-  > *"Yes! The $7 \times 7$ grid is symmetric across the main diagonal running from $(0, 0)$ to $(6, 6)$.
-  > - Moving Right from $(0, 0)$ to $(0, 1)$ produces the exact mirror image of moving Down from $(0, 0)$ to $(1, 0)$.
-  > - Therefore, for an unconstrained all-`'?'` pattern, we can force the first move to be `'R'`, compute the total paths, and simply multiply by 2!
-  > This cuts the search time precisely in half."*
+  > *"Not by swapping the first R and D move. Reflection across the main diagonal preserves `(0,0)` but takes the required destination `(6,0)` to `(0,6)`. It maps us to a different endpoint problem, so it does not justify doubling first-R counts. Any symmetry optimization must preserve the endpoints and the pattern, or establish a separate valid bijection."*
 
 ---
 
@@ -274,11 +257,11 @@ int count_paths(int r, int c, int steps, const string& S, vector<vector<int>>& g
 
 | Approach | Time Complexity | Auxiliary Space | Mental Complexity | When to Pick in an Interview |
 | :--- | :--- | :--- | :--- | :--- |
-| **Backtracking + Geometric Pruning (Implemented)** | $\sim 10^7$ recursive steps ($< 0.5$s) | $\mathcal{O}(N^2)$ stack frames ($\approx 48$ frames) | Medium | **Optimal choice**: Clear geometric intuition, easy to code and explain. |
-| **Bitmask Backtracking (Optimized)** | $\sim 3 \times 10^6$ operations ($< 0.1$s) | $\mathcal{O}(1)$ auxiliary space (`uint64_t` state) | High | **Competitive Programming**: When time limit is extremely tight ($\le 0.2$s). |
-| **Dead-End Lookahead (Corridor Pruning)** | $\sim 2 \times 10^6$ operations | $\mathcal{O}(N^2)$ | High | Mention verbally as Round 2 optimization; harder to implement bug-free in 20 min. |
-| **Naive DFS (No Pruning)** | $4^{48} \approx 8.8 \times 10^{28}$ | $\mathcal{O}(N^2)$ | Low | Never; will Time Out astronomically. |
-| **Dynamic Programming with Bitmask** | $\mathcal{O}(N^2 \cdot 2^{N^2}) \approx 10^{16}$ | $\mathcal{O}(N^2 \cdot 2^{N^2})$ RAM | Very High | Infeasible due to RAM exhaustion ($2^{49}$ bits is $\approx 64$ Terabytes). |
+| **Backtracking + Geometric Pruning (Implemented)** | O(T) calls; loose O(3^K) bound | O(K + 49); up to 49 helper frames | Medium | Clear split proof and exact state restoration. |
+| **Bitmask Backtracking (Not Implemented)** | Same exponential bound without stronger pruning | O(K) stack plus one 49-bit board mask | High | Discuss representation costs; measure practical differences. |
+| **Dead-End Lookahead (Not Implemented)** | Exponential; potentially fewer explored states | O(K + 49) with local lookahead | High | Explain degree rules and target exceptions before coding. |
+| **DFS Without Geometric Pruning (Not Implemented)** | Loose O(3^K) self-avoiding bound; O(4^K) before legality checks | O(K + 49) | Low | Explain why rejecting proven dead branches matters. |
+| **Dense Dynamic Programming with Bitmask (Not Implemented)** | O(n² · 2^(n²)) state bound for a generalized n×n board | O(n² · 2^(n²)) cached counts | Very High | A dense cache is infeasible here: even one bit for each of 2^49 subsets needs 64 TiB, before endpoint states and count storage. |
 
 ---
 
@@ -296,23 +279,21 @@ int count_paths(int r, int c, int steps, const string& S, vector<vector<int>>& g
    - *Bug*: Checking only horizontal wall collisions `(up_blocked && down_blocked)` and omitting vertical collisions `(left_blocked && right_blocked)`.
    - *Explanation*: The board can be bisected both horizontally and vertically. Both conditions are required to prune all disconnected component traps.
 
-4. ⚠️ **Checking Pruning Before Early Target Check**:
-   - *Bug*: Placing `check_current(r, c)` before `if (r == 6 && c == 0) return steps == 48;`.
-   - *Explanation*: At cell $(6, 0)$, Down is out of bounds and Left is out of bounds, which might trigger edge conditions. Always handle the terminal cell base case first!
+4. ⚠️ **Reading the Pattern Before the Step-Limit Guard**:
+   - *Bug*: Accessing `S[steps]` when `steps == 48`, or continuing to move after a terminal return.
+   - *Explanation*: Terminal cases settle the count before branching. The exact two split conditions cannot fire at the bottom-left corner because Down and Left are both blocked; do not invent a target-corner split as the reason for this ordering.
 
 ---
 
 ## 8. Complexity in Plain English
 
-### Time Complexity: $\mathcal{O}(\text{Pruned Search Space}) \approx 10^7$ Operations
-- **Theoretical Upper Bound**: Without pruning, a 48-step path has $4^{48} \approx 8.8 \times 10^{28}$ possible states.
-- **Pruned Reality**:
-  - The in-bounds check reduces the average branching factor from $4$ to $\approx 2.5$.
-  - The early-arrival guard at $(6, 0)$ eliminates all subtrees that cross the terminal cell prematurely.
-  - The geometric wall-splitting check (`check_current`) prunes any path that creates two unreachable islands of unvisited cells.
-  - In practice, the pruned search visits $\sim 10^7$ nodes, running in **$0.2$ to $0.5$ seconds** in C++.
+### Time Complexity: O(T), with a Loose O(3^K) Bound
+- T counts the actual calls for the input; each call does constant local work.
+- K = 48. The start has at most two children, and the visited predecessor leaves at most three choices afterward.
+- Fixed directions, boundaries, early destination arrival, and the two geometric split patterns cut the explored tree. They do not guarantee polynomial runtime, detect every possible dead end, or imply a fixed benchmark.
 
-### Space Complexity: $\mathcal{O}(N^2)$ Auxiliary Space
-- **Call Stack**: The recursion depth is bounded strictly by the path length, which is exactly $48$ frames.
-- **Visited Matrix**: The $7 \times 7$ grid uses $49 \times 8 \text{ bytes} \approx 392 \text{ bytes}$ of memory.
-- **Total RAM**: Less than **$10\text{ KB}$**, effortlessly satisfying any embedded or competitive programming memory limit.
+### Space Complexity: O(K + 49) Auxiliary Space
+- **Call stack:** up to 49 simultaneously active helper frames, for arrival steps 0 through 48.
+- **Visited matrix:** one shared 7×7 board. With the source's integer macro, cell payload is 392 bytes, plus vector storage overhead.
+- **Input:** one shared 48-character string; children do not copy it or the board. Input storage is excluded from the auxiliary bound.
+- **Generalization:** an n×n board with K = n²−1 would need O(n²) auxiliary space. The saved program is hardcoded for 7×7; its `N` variable is the string length.
