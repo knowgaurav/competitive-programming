@@ -31,16 +31,18 @@ next_review:
 
 **Study budget (mentor estimate):** learn 50 min · recall 12 min · timed re-solve 25 min. **This file:** about 10 min to read, included in learning.
 
-| Implemented approach | Code reference | Time / auxiliary space | Mental complexity |
+| Implemented approach and visual guide | Code reference | Time / auxiliary space, excluding graph storage | Read and trace |
 | :--- | :--- | :--- | :--- |
-| `All-Pairs BFS (Cross-Edge Level Collision)` | [solution.cpp](./solution.cpp) | $\mathcal{O}(V(V + E))$ / $\mathcal{O}(V + E)$ | Moderate — BFS tree layer collision, parent guard, and distance summation |
+| [BFS from every root: queue, shared stems, and global girth](./all_roots_bfs.md) | [solution.cpp](./solution.cpp) | O(V(V + E)) / O(V) | 20 min, included in learning |
 
-The complete implementation is in [solution.cpp](./solution.cpp). This graph girth problem frequently appears in tier-1 Big Tech algorithmic interviews under production aliases such as *"Smallest Deadlock Loop in Distributed Dependency Graphs"*, *"Tightest Mutual Referral Ring"*, *"Minimum Packet Recirculation Loop"*, and *"Autonomous Robot Route Choke Detection"*.
+The complete implementation is in [solution.cpp](./solution.cpp). The company stories below are hypothetical practice exercises for **unweighted, undirected** networks, not verified production examples. Directed wait-for dependencies require a different cycle algorithm.
+
+> **Source interpretation:** `get_min_cycle(s)` returns a minimum BFS candidate, which can include a shared stem twice; it does not always return a simple cycle through s. The minimum over all roots is the graph girth. The saved sentinel `2510` relies on the source comment's N <= 2500 assumption, and no pruning or early exit is implemented. The visual guide follows the code without modifying it.
 
 Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after recall. Generating notes does not record a completed review.
 
 > **Quick Pitch (Say this out loud before you code)**:
-> *"To find the shortest cycle (girth) in an unweighted undirected graph, DFS fails because back-edges can detect arbitrarily large cycles rather than the minimum one. Instead, we run a Breadth-First Search (BFS) rooted at every vertex $1 \dots V$. Because BFS expands level by level, when we encounter an edge $(u, v)$ to an already visited node $v$ that is NOT the direct parent of $u$, the two BFS tree branches have collided to form the shortest cycle passing through the current root. The cycle length is exactly $\text{dist}[u] + \text{dist}[v] + 1$. Taking the minimum over all vertices yields the global girth in $\mathcal{O}(V(V + E))$ time and linear $\mathcal{O}(V + E)$ auxiliary space."*
+> *"I run BFS from every vertex to get shortest edge-count distances. A visited non-parent neighbor gives candidate `dist[u] + dist[v] + 1`. It can overcount a shared stem, but no candidate undercuts a real cycle, and a root on a shortest cycle gives an exact minimum. Across all roots, I get the girth in O(V(V + E)) time and O(V) extra space, excluding the graph. If no candidate beats the sentinel, I return -1."*
 
 ---
 
@@ -49,10 +51,10 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 * **Problem in Plain English**:
   Given an unweighted, undirected graph $G = (V, E)$ with $V$ vertices and $M$ edges, find the length of the shortest cycle in the entire graph (known in graph theory as the **girth** of the graph). If the graph contains no cycles (i.e., it is a forest or a tree), return `-1`.
 
-* **The Interviewer's Trap (Why DFS Fails to Find the SHORTEST Cycle)**:
+* **The Interviewer's Trap (Why Returning the First DFS Cycle Is Insufficient)**:
   * 🗣️ **Interviewer**: *"You mentioned cycle detection. We usually detect cycles using DFS and back-edges. Can't we just run a single DFS, record the cycle when we hit a back-edge, and return its length?"*
-  * 🧑‍💻 **The Real-Talk Pro Answer**: *"That is a trap that knocks out many candidates! A DFS traversal explores as deeply as possible before backtracking. If node $1$ has a triangle $1 - 2 - 3 - 1$ (cycle of length 3), but DFS dives deep through a long alternate loop $1 - 4 - 5 - 6 - \dots - 100 - 1$, DFS will identify the back-edge for the giant cycle of length 100 first!*
-  * *DFS provides zero guarantee on shortest path distances in unweighted graphs. To guarantee finding the shortest path or shortest loop, BFS is mathematically required because BFS expands outwards in concentric rings of uniform edge distance $\mathcal{O}(1), \mathcal{O}(2), \dots$."*
+  * 🧑‍💻 **The Real-Talk Pro Answer**: *"A DFS traversal explores as deeply as possible before backtracking. If node 1 has triangle 1—2—3—1, but adjacency order sends DFS through the much longer loop 1—4—5—6—…—100—1 first, the first discovered cycle is not the minimum.*
+  * *An arbitrary DFS cycle is not a shortest-cycle guarantee. BFS gives shortest unweighted distances naturally, making repeated BFS a straightforward solution. Other correct approaches exist, so I would not claim BFS is the only possible method."*
 
 * **The Core Mental Leap (BFS Tree Cross-Edge Collisions)**:
   * **Invariant 1: Concentric Wavefronts**:
@@ -60,10 +62,9 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
   * **Invariant 2: Cycle Formation via Cross-Edges**:
     Suppose vertex $u$ is currently being expanded and looks at an adjacent neighbor $v$:
     1. If $v$ is unvisited: we set $\text{dist}[v] = \text{dist}[u] + 1$ and record $u$ as $v$'s parent in the BFS tree.
-    2. If $v$ is already visited AND $v \neq \text{parent}[u]$: we have discovered an alternate path from the root $s$ to $v$ that does not simply retrace the edge $(parent[u], u)$!
-  * **Invariant 3: The Shortest Cycle Formula**:
-    The path from root $s$ to $u$ has length $\text{dist}[u]$. The path from root $s$ to $v$ has length $\text{dist}[v]$. The cross-edge between $u$ and $v$ adds $1$. Thus, the total cycle length formed through root $s$ is:
-    $$\text{Cycle Length} = \text{dist}[u] + \text{dist}[v] + 1$$
+    2. If v is already visited and is not `parent[u]`, this is a non-tree edge under the simple-graph assumption. It joins two root paths, which may share a prefix.
+  * **Invariant 3: A Candidate, Not Always the Simple-Cycle Length**:
+    The source uses `candidate = dist[u] + dist[v] + 1`. If the two tree paths share a prefix ending at vertex a, the actual fundamental cycle has length `candidate - 2*dist[a]`. The candidate is therefore an upper bound on that real cycle. The [shared-stem diagram](./all_roots_bfs.md) shows candidate 7 around a triangle of length 3.
   * **Invariant 4: Why All-Pairs BFS is Necessary**:
     If we only ran BFS from one arbitrary vertex $s$, and the shortest cycle in the graph lived far away in another connected component, or did not pass through $s$, our formula would measure paths from $s$ to the cycle and back, overcounting the cycle length. By initiating an independent BFS from *every* vertex $i \in [1 \dots V]$, we are guaranteed that when $i$ is chosen as a node residing on the true shortest cycle, the collision directly measures the exact girth!
 
@@ -71,8 +72,8 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ## 2. Big Tech Interviewer Phrasings (Real-World Stories)
 
-* 🚗 **Uber (Deadlocked Distributed Locks & Microservice Call Loops)**:
-  > *"Our distributed ride-dispatch microservices acquire mutual locks on spatial geospatial shards. If microservice $A$ waits on $B$, which waits on $C$, which waits on $A$, a cyclic distributed deadlock occurs. To implement an automated dead-letter monitor, find the tightest (shortest) dependency loop among active locks so engineers can break the cycle with minimal transaction rollback cost."*
+* 🚗 **Uber (Bidirectional Street-Network Practice)**:
+  > *"Imagine a simplified neighborhood where every street is bidirectional and each segment counts as one step. Find the shortest closed route using distinct streets and vertices. Real travel-time or one-way-road constraints would change the model."*
 
 * 🏢 **Meta (Tightest Social Mutual-Connection Pods & Fraud Rings)**:
   > *"In social network fraud analysis, organized syndicates create reciprocal follow/friend loops to artificially inflate trust scores and bypass bot heuristics. Detect the smallest closed referral loop in an unweighted friendship subgraph to isolate tightly clustered bot farms."*
@@ -104,12 +105,9 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ## 4. Common Cross-Questions & Probing Q&A
 
-### Dialogue 1: Why does `dist[curr] + dist[neighbour] + 1` give the exact cycle length?
+### Dialogue 1: Is `dist[curr] + dist[neighbour] + 1` always exact?
 * 🗣️ **Interviewer**: *"Walk me through the geometry of that formula. Why is it guaranteed to be a cycle, and why doesn't it double-count edges?"*
-* 🧑‍💻 **The Real-Talk Pro Answer**: *"Think of the BFS tree rooted at $s$. There is a unique tree path from $s$ to $curr$, and a unique tree path from $s$ to $neighbour$.*
-* *Because $curr$ and $neighbour$ are connected by a direct edge, joining those two paths creates a closed walk. When $s$ lies on the shortest cycle itself, the path from $s$ to $curr$ and the path from $s$ to $neighbour$ diverge immediately at $s$ (they don't share any intermediate vertices). Therefore, the cycle consists of:*
-  $$\text{length}(s \to curr) + \text{length}(s \to neighbour) + \text{edge}(curr, neighbour) = \text{dist}[curr] + \text{dist}[neighbour] + 1$$
-* *Because neither path can be shortened (BFS guarantees shortest paths from $s$), this cycle is minimal for that root."*
+* 🧑‍💻 **The Real-Talk Pro Answer**: *"Not always. The two tree paths can share a stem, which the formula counts twice. Their connecting non-tree edge still creates a real cycle, so the candidate cannot be below the graph's girth. For a root on a shortest cycle of length g, distances are no longer than the shorter cycle arcs; some non-tree cycle edge then gives a candidate at most g. Those bounds prove the global minimum is exact. I do not need every per-root candidate to describe a simple cycle through its root."*
 
 ### Dialogue 2: What happens if the root $s$ is NOT on the cycle?
 * 🗣️ **Interviewer**: *"What if the cycle is a triangle $\{A, B, C\}$, but we started our BFS at an external node $s$ connected to $A$ via a long chain of 10 edges?"*
@@ -118,14 +116,13 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ### Dialogue 3: Can we stop the BFS early once a cycle is detected?
 * 🗣️ **Interviewer**: *"In your code, the BFS continues even after finding a cycle. Can we break early to optimize runtime?"*
-* 🧑‍💻 **The Real-Talk Pro Answer**: *"We can prune early, but we must be careful! When a cross-edge is discovered at layer $d$, it proves there is a cycle of length $2d + 1$ (if $\text{dist}[u] = \text{dist}[v]$) or $2d + 2$ (if $\text{dist}[v] = d+1$).*
-* *Could there be an even shorter cycle found later in the same BFS? No, because any subsequent nodes popped from the queue will have distance $\ge d$, so any future cycle will have length $\ge 2d + 1$. However, another cross-edge at the current level could give an odd cycle ($2d + 1$) instead of an adjacent-level even cycle ($2d + 2$).*
-* *Furthermore, once our current BFS exploration depth $d$ reaches $\lfloor (\text{res} - 1) / 2 \rfloor$, any new cycle discovered from this root would have length $\ge 2d + 1 \ge \text{res}$, meaning it could never beat our best global answer so far! We can terminate that BFS immediately. This provides a massive practical speedup on dense or clustered graphs."*
+* 🧑‍💻 **The Real-Talk Pro Answer**: *"Returning at the first collision is unsafe: the visual example offers candidate 4 and then candidate 3 in the same vertex's adjacency scan. The saved code keeps taking the minimum and finishes the queue.*
+* *For a separate optimization, when popping distance d, every adjacent reachable vertex has distance at least d-1. Thus 2*d is a conservative lower bound on any candidate from this and later pops. If a known best answer satisfies `2*d >= best`, remaining work cannot improve it. The former floor threshold was unsafe: with best=4 and d=1, a same-level edge can still offer 3. No such pruning is implemented here, and I would not promise a speedup without measurements."*
 
 ### Dialogue 4: How does this compare to finding the shortest cycle in a Directed Graph?
 * 🗣️ **Interviewer**: *"How would your approach change if the graph were directed instead of undirected?"*
 * 🧑‍💻 **The Real-Talk Pro Answer**: *"In a directed graph, finding the shortest cycle through vertex $s$ is actually simpler conceptually! We run a standard BFS starting at $s$, and our goal is to find the shortest directed path that leads back to $s$.*
-* *We initialize $\text{dist}[s] = 0$, but do not mark $s$ visited initially, or we initialize the queue with all outgoing neighbors of $s$ with distance 1. The first time the BFS reaches $s$ again, $\text{dist}[s]$ is the shortest cycle containing $s$. The undirected case is trickier specifically because edges are two-way, requiring parent-tracking to distinguish between a genuine cycle and an immediate backtrack."*
+* *One clean directed variant runs ordinary BFS with s marked visited, then checks incoming edges v → s from reachable v and minimizes `dist[v] + 1`. These are return paths with the correct direction. The undirected parent-guard formula cannot simply be reused for directed graphs."*
 
 ---
 
@@ -136,23 +133,23 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
   * *Solution*: When the optimal cross-edge $(u, v)$ is found during BFS from root $s$, backtrack using the `parent` array:
     1. Collect path $1$: $u \to \text{parent}[u] \to \dots \to s$.
     2. Collect path $2$: $v \to \text{parent}[v] \to \dots \to s$.
-    3. Reverse path 1, concatenate $v$, and follow path 2 back to $s$ to produce the complete simple cycle.
+    3. Find the paths' last shared ancestor, discard the common stem, join their disjoint portions, and close with edge u—v. Save the winning root's parent data before the next call replaces it. Simply concatenating both full root paths can repeat the stem.
 
 * 🎯 **Curveball 2: Weighted Graph Girth (Shortest Weighted Cycle)**:
   * *Interviewer Twist*: *"Now each edge has a positive real/integer weight $w(u, v) > 0$. Find the cycle with the minimum sum of edge weights."*
   * *Solution*: BFS no longer guarantees shortest paths. Instead:
-    - **Approach A (Edge-Removal Dijkstra)**: For each edge $e = (u, v)$ with weight $w$, temporarily remove $e$ from the graph. Run Dijkstra's algorithm to find the shortest path between $u$ and $v$. The cycle weight is $\text{dist}(u, v) + w(u, v)$. Total time: $\mathcal{O}(E(E + V \log V))$.
-    - **Approach B (Floyd-Warshall modification)**: In $\mathcal{O}(V^3)$, during the outer loop $k$ of Floyd-Warshall, compute $\min_{i < k, j < k} (d[i][j] + w[i][k] + w[k][j])$.
+    - **Approach A (Edge-Removal Dijkstra, not implemented)**: Remove one identified edge u—v and run Dijkstra between its endpoints; add that edge's weight to the remaining-path distance. A binary-heap implementation gives O(E(V + E) log V) time across the searches.
+    - **Approach B (Floyd-Warshall modification, not implemented)**: For a simple undirected graph, before relaxing through k, test distinct i < j < k using the prior distances and original edges i—k and k—j. Checking before the k relaxation prevents the path from already containing k. This costs O(V³) time and O(V²) space.
 
 * 🎯 **Curveball 3: Scaling to Large Sparse Graphs ($V = 10^5, E = 10^5$)**:
   * *Interviewer Twist*: *"What if $V = 10^5$ and running $V$ BFS passes takes $\approx 10^{10}$ operations and TLEs? How can we optimize?"*
-  * *Solution*: Use **Bidirectional / Depth-Bounded BFS**. If the problem guarantees that the shortest cycle is small (e.g., girth $\le 6$), we only run BFS up to depth $3$. Any BFS tree exceeding depth 3 is pruned. Alternatively, run BFS on the edge-dual: iterating over edges rather than vertices, or removing degree-0 and degree-1 vertices recursively (topological peeling) since leaves can never be part of any cycle!
+  * *Discussion*: A proven girth bound can justify a depth limit; a current best answer can justify candidate-bound pruning. Peeling degree-0/1 vertices preserves all cycles, while searching smaller components reduces traversal work. These changes are not implemented and do not guarantee a fast solution for every large graph. Switching to edge-removal searches costs O(E(V + E)) in general; it is an alternative, not a universal speedup.
 
 ---
 
 ## 6. Alternative Solutions & Trade-off Matrix
 
-### Recommended Approach Snippet: BFS Layer Collision (C++ Style, No `std::`)
+### BFS Layer-Collision Snippet (Illustrative, Not the Saved Signature)
 
 ```cpp
 using namespace std;
@@ -190,10 +187,10 @@ int get_min_cycle(int start_node, int n, const vector<vector<int>>& adjL) {
 
 | Approach | Time Complexity | Auxiliary Space | Mental Complexity | When to Pick in an Interview |
 | :--- | :--- | :--- | :--- | :--- |
-| **DFS Back-Edge Traversal** | $\mathcal{O}(V + E)$ | $\mathcal{O}(V)$ | Low | **Fails**. Only finds *an* arbitrary cycle, not the *shortest* cycle. Use only to point out why it is flawed. |
-| **Floyd-Warshall (APSP)** | $\mathcal{O}(V^3)$ | $\mathcal{O}(V^2)$ | Low (3 nested loops) | Good for small dense graphs ($V \le 400$). TLEs on $V \ge 1000$. |
-| **All-Pairs BFS (Current Code)** | $\mathcal{O}(V(V + E))$ | $\mathcal{O}(V + E)$ | Moderate (BFS tree invariants) | **The Gold Standard**. Optimal for unweighted graphs with $V \le 2500$. Standard FAANG expected answer. |
-| **Edge-Removal BFS** | $\mathcal{O}(E(V + E))$ | $\mathcal{O}(V + E)$ | Moderate (Remove edge, BFS end-to-end) | Ideal when $E \ll V$ (very sparse graphs) or when extending to weighted edges with Dijkstra. |
+| **Return the first DFS cycle (not implemented)** | O(V + E) | O(V) | Low | Correct for finding some cycle, insufficient for minimum length. |
+| **Floyd-Warshall girth modification (not implemented)** | O(V³) | O(V²) | Moderate | Consider for small dense graphs; ordinary APSP alone is not a girth algorithm. |
+| **BFS from every root (current code)** | O(V(V + E)) | O(V), excluding graph | Moderate | A straightforward exact method under the stated graph and sentinel assumptions; assess V and E together. |
+| **Edge-removal BFS (not implemented)** | O(E(V + E)) | O(V), excluding graph | Moderate | Makes a cycle into an endpoint-to-endpoint path; choose based on edge count and reconstruction needs. |
 
 ---
 
@@ -201,16 +198,16 @@ int get_min_cycle(int start_node, int n, const vector<vector<int>>& adjL) {
 
 1. **Arbitrary Sentinel Value Underflow / Collision**:
    * *Bug*: In the raw implementation, `int cycle_length = 2510;` is used because the problem had $N \le 2500$.
-   * *Consequence*: If testing on testcases where $N > 2500$, or if the graph has an acyclic component, hardcoded magic numbers lead to subtle bugs or false positives. Always use a clear sentinel like `INF = 1e9` or `1e18` and define it explicitly.
+   * *Consequence*: The sentinel is safe for finite cycle lengths below 2510. A single cycle of length 2510 or more can be reported as -1; merely having an acyclic component does not cause a false positive. A future general implementation should use a bound safely above every possible answer. The saved code is unchanged.
 2. **Missing Parent Guard (`nbr != parent[curr]`)**:
    * *Bug*: Forgetting to verify `nbr != parent[curr]` in the visited branch.
-   * *Consequence*: In an undirected graph, every edge $(u, v)$ is symmetric. Without checking the parent, $curr$ will immediately see its parent as visited and compute $\text{dist}[curr] + \text{dist}[parent] + 1 = d + (d - 1) + 1 = 2d$, falsely claiming a 2-cycle on every single edge!
+   * *Consequence*: The reverse adjacency entry reuses the same edge, offering a fake candidate `d + (d - 1) + 1 = 2*d`. At a child of the root this is 2, so even a tree would be reported as cyclic.
 3. **Queue Push vs. Pop Visited Marking**:
    * *Bug*: Marking `visited[node] = true` when popping from the queue instead of when pushing.
-   * *Consequence*: Multiple adjacent nodes can push the same unvisited neighbor into the queue multiple times in the same level, causing exponential queue blowup, redundant work, and corrupting the `dist` array. Always mark visited at the moment of `q.push()`.
+   * *Consequence*: Multiple neighbors can enqueue the same vertex before its first pop, producing redundant work and possibly overwriting its parent or distance. The exact behavior depends on the pop-time guards. The saved code avoids this by marking at enqueue time.
 4. **Leaf Nodes Slowing Down Execution**:
    * *Bug*: Running full BFS from degree-0 or degree-1 vertices.
-   * *Consequence*: A vertex with degree 0 or degree 1 can never be part of any simple cycle! While running BFS from them is technically correct (it simply finds no cross-edges or finds cycles deeper in the component), skipping nodes with degree $< 2$ or pruning leaves with Kahn's algorithm is an easy 2x speedup to mention to the interviewer.
+   * *Consequence*: Such roots cannot lie on a simple cycle. They may still reach cycles and produce inflated candidates. Skipping those roots or peeling leaves can save work, but neither is implemented and there is no measured speedup here.
 
 ---
 
@@ -218,13 +215,13 @@ int get_min_cycle(int start_node, int n, const vector<vector<int>>& adjL) {
 
 * **Time Complexity**:
   * **Graph Representation**: Building the adjacency list takes $\mathcal{O}(V + E)$ time.
-  * **BFS Traversal per Root**: Each BFS visits each reachable vertex at most once and inspects each incident edge at most twice. Thus, each single BFS runs in $\mathcal{O}(V + E)$ time.
+  * **BFS per Root**: Initializes three full-length V+1 vectors, visits each reachable vertex once, and scans both adjacency entries of each reachable edge. A call is O(V + E), including initialization; [BFS's shortest-distance and traversal properties](https://cp-algorithms.com/graph/breadth-first-search.html) justify this part of the approach.
   * **All-Pairs BFS Loop**: We launch exactly $V$ BFS runs (one rooted at each vertex $1 \dots V$).
   * **Total Time**: $\mathcal{O}(V \cdot (V + E))$.
-  * **Practical Benchmark**: For $V = 2500$ and $E = 2500$ (typical Big Tech constraints), total operations are $\approx 2500 \times 5000 \approx 1.25 \times 10^7$ operations. In C++, this completes in $\approx 35\text{ ms}$, comfortably within standard 1.0–2.0 second runtime limits.
+  * **Concrete Work Count**: On the guide's connected five-vertex, five-edge graph, all roots together perform 25 queue pops and 50 adjacency-entry checks, plus vector initialization. No wall-clock benchmark was measured. Dense inputs can make the O(V(V + E)) bound much larger than sparse inputs with the same V.
 
 * **Space Complexity**:
   * **Adjacency List**: Stores $V$ vertex vectors with $2E$ total directed entries: $\mathcal{O}(V + E)$ memory.
   * **Auxiliary BFS Buffers**: The `dist`, `parent`, and `visited` arrays each require size $V + 1$ ($\approx 3 \times 2500 \times 8\text{ bytes} \approx 60\text{ KB}$).
   * **Queue**: The FIFO queue holds at most $V$ integers at any moment ($\approx 20\text{ KB}$).
-  * **Total Auxiliary Space**: $\mathcal{O}(V + E)$, consuming less than $2\text{ MB}$ of memory in production, well within the standard 256MB limit.
+  * **Total Auxiliary Space**: O(V) excluding adjacency storage; O(V + E) including it. Calls run sequentially and release their local buffers, so there is no stored V-by-V distance table. Payload estimates above exclude allocator and container overhead; no measured total-memory claim is made.
