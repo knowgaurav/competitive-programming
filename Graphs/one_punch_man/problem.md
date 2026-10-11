@@ -20,7 +20,7 @@ note_read_min: 10
 first_learn_min: 40
 recall_min: 10
 solve_min: 20
-estimate_basis: "0-1 BFS deque mechanics, 2x2 punch obstacle destruction footprint, Chebyshev/Manhattan boundary exclusion, and linear O(N * M) grid traversal"
+estimate_basis: "0-1 BFS deque mechanics, the corner-excluded 5x5 punch footprint, duplicate records, and linear O(N * M) grid traversal"
 status: unassessed
 last_reviewed:
 next_review:
@@ -34,16 +34,18 @@ next_review:
 
 | Implemented approach and visual guide | Code reference | Time / auxiliary space, excluding graph storage | Read and trace |
 | :--- | :--- | :--- | :--- |
-| [0-1 BFS with Deque on 2D Punch Footprint](./solution.cpp) | [solution.cpp](./solution.cpp) | O(N * M) / O(N * M) | 10 min, included in learning |
+| [0-1 BFS and punch geometry](./zero_one_bfs.md) | [solution.cpp](./solution.cpp) | O(N * M) / O(N * M) | 18 min, included in learning |
 
 The complete implementation is in [solution.cpp](./solution.cpp). The company stories below frame the problem in emergency clearing, autonomous robotics, warehouse automated guided vehicles (AGVs), and urban logistics.
 
-> **Source interpretation:** The problem is set on an $N \times M$ grid of open cells (`.`) and obstacle walls (`#`). From $(0, 0)$ to $(N-1, M-1)$, walking orthogonally onto an adjacent open cell costs $0$ punches, while destroying a $2 \times 2$ block of walls allows reaching any cell within a $5 \times 5$ footprint minus the four corner extremes for a cost of $1$ punch. A double-ended queue (`std::deque`) handles 0-cost moves with `push_front` and 1-cost moves with `push_back`, achieving optimal linear time.
+> **Source interpretation:** The problem is set on an $N \times M$ grid of open cells (`.`) and obstacle walls (`#`). From $(0, 0)$ to $(N-1, M-1)$, walking orthogonally onto an adjacent open cell costs $0$ punches. Clearing an accessible $2 \times 2$ square gives one-punch macro-edges within a $5 \times 5$ footprint minus its four extreme corners. A double-ended queue (`deque`) handles 0-cost improvements with `push_front` and 1-cost improvements with `push_back`, achieving linear time. The saved program keeps the original grid unchanged and processes the full deque.
+
+The [official statement](https://atcoder.jp/contests/abc213/tasks/abc213_e) guarantees $2 \le N,M \le 500$ and open start and goal cells. The [official editorial](https://atcoder.jp/contests/abc213/editorial/2409) explains delaying punches until needed and replacing them with local one-cost transitions. The company settings below are hypothetical interview practice analogies.
 
 Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after recall. Generating notes does not record a completed review.
 
 > **Quick Pitch (Say this out loud before you code)**:
-> *"This is a 0-1 shortest path problem on a grid. Moving to an adjacent open cell costs 0 punches, while punching a $2 \times 2$ block of walls lets us reach any cell within a 21-cell neighborhood at cost 1 punch. Because all edge weights are strictly $0$ or $1$, Dijkstra's logarithmic priority queue is an antipattern. Instead, using a double-ended queue (`std::deque`) with `push_front` for cost 0 and `push_back` for cost 1 maintains strictly monotonic distance ordering, solving the problem in optimal $\mathcal{O}(N \cdot M)$ linear time."*
+> *"This is a 0-1 shortest path problem on a grid. Walking onto an adjacent open cell costs zero punches. A punch gives local one-cost transitions in a 21-offset footprint, including an ineffective self-transition. Dijkstra would work, but a deque avoids its heap overhead. I send free improvements to the front and paid improvements to the back, finalize cells at their first unprocessed pop, and skip later duplicates. Each cell's fixed-size neighborhood is expanded once, giving O(N*M) time and space."*
 
 ---
 
@@ -61,21 +63,21 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
   * 🗣️ **Interviewer**: *"Should we simulate the punch by actually modifying the grid strings (turning '#' into '.') and running BFS?"*
   * 🧑‍💻 **The Real-Talk Pro Answer**: *"Modifying the grid creates combinatorial state explosion! If we mutate the grid, each grid configuration becomes a distinct state, ballooning our state space to $2^{NM}$, which is utterly intractable.*
   * *Instead, the 'Aha!' insight is to realize that punching is simply a **macro-edge transition**: standing at $(x, y)$, a single punch allows us to jump directly to any cell that could be reached by clearing some $2 \times 2$ block adjacent to or containing $(x, y)$.*
-  * *Furthermore, candidates often jump to Dijkstra's algorithm because edges have weights 0 and 1. But Dijkstra incurs an unnecessary $\mathcal{O}((NM) \log(NM))$ heap overhead. With only binary weights $\{0, 1\}$, a **0-1 BFS with `std::deque`** achieves true linear $\mathcal{O}(N \cdot M)$ time."*
+  * *Dijkstra is correct, with $\mathcal{O}((NM) \log(NM))$ heap overhead. With binary weights $\{0, 1\}$, a **0-1 BFS with `deque`** achieves linear $\mathcal{O}(N \cdot M)$ time."*
 
 * **The Core Mental Leap (The 21-Cell Punch Footprint & Deque Mechanics)**:
   * **Invariant 1: The Geometry of a $2 \times 2$ Punch**:
     From current cell $(x, y)$, what cells $(nx, ny)$ can you reach after destroying some $2 \times 2$ block of cells?
-    - To punch through an obstacle, the $2 \times 2$ block must touch or be adjacent to your current cell $(x, y)$.
-    - A $2 \times 2$ square starting within $\pm 1$ step can cover cells up to distance $|di| \le 2$ and $|dj| \le 2$.
-    - However, the four extreme diagonal corners $(x \pm 2, y \pm 2)$ would require a $3 \times 3$ clearing or two separate punches.
-    - Therefore, the reachable area from 1 punch is precisely the $5 \times 5$ square centered at $(x, y)$, **excluding the 4 extreme diagonal corners**:
+    - The statement permits any square; after delaying punches until useful, consider a square containing or orthogonally adjoining your current position.
+    - Such a $2 \times 2$ square can cover cells at offsets $|di| \le 2$ and $|dj| \le 2$.
+    - None can contain an extreme corner $(x \pm 2, y \pm 2)$ while also being orthogonally accessible from $(x,y)$. These are excluded **direct edges**; further free walking can still reach an excluded corner with one punch on some grids.
+    - Therefore, the direct one-punch footprint is the $5 \times 5$ square centered at $(x, y)$, **excluding the 4 extreme diagonal corners**, clipped by the grid boundaries:
       $$\{ (di, dj) \mid -2 \le di, dj \le 2 \text{ and } (|di| \ne 2 \lor |dj| \ne 2) \}$$
-      This gives exactly $25 - 4 = 21$ reachable cells (including the current cell).
+      This gives $25 - 4 = 21$ offsets before boundary checks, including the ineffective current-cell offset.
   * **Invariant 2: Deque Distance Monotonicity**:
     - Weight 0 edge (normal walk to adjacent `.`): `dq.push_front({nx, ny})`.
     - Weight 1 edge (punch to any of the 20 valid neighbor cells): `dq.push_back({nx, ny})`.
-    Because cost 0 states are inserted at the head, the deque always contains vertices with distance $D$ at the front and $D + 1$ at the back. It behaves exactly like a bucketed priority queue with zero sorting overhead!
+    Valid first expansions occur in nondecreasing punch counts. Historical insertion costs follow adjacent layers $D$ and $D+1$. However, the deque stores coordinates only: an old record's latest `dist` may have decreased while it remains near the back. Its better record is processed first; the old duplicate is skipped by `done`.
 
 ---
 
@@ -97,12 +99,12 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ## 3. Critical Edge Cases (Say These Out Loud to Your Interviewer!)
 
-1. **Start Already at Destination ($N = 1, M = 1$)**:
-   - *Verbal Script*: *"If the grid is $1 \times 1$, $(0, 0)$ is already $(N-1, M-1)$. The loop terminates immediately and outputs `0` punches."*
+1. **Start Already at Destination (Generalization Only)**:
+   - *Verbal Script*: *"Official dimensions are at least two. A generalized open $1 \times 1$ input would return zero; the saved program still runs its loops and has no early return."*
 2. **Completely Clear Grid (Zero Walls)**:
-   - *Verbal Script*: *"If the entire grid contains only `.` cells, normal orthogonal steps explore the entire grid via `push_front`. The algorithm outputs `0` punches without ever triggering a punch transition."*
-3. **Destination Cell is a Wall (`town[N-1][M-1] == '#'`)**:
-   - *Verbal Script*: *"The destination itself can be a wall! The problem statement allows destroying walls and standing on cleared cells. Because our punch transition evaluates all valid $(nx, ny)$ regardless of whether they are `.` or `#`, we can land directly on the destination cell via a punch at cost `dist + 1`."*
+   - *Verbal Script*: *"The final answer is zero. The punch loop can still queue temporary cost-one candidates before free walking reaches them; those values improve to zero."*
+3. **Intermediate Cell was Originally a Wall**:
+   - *Verbal Script*: *"Start and goal are open by the official promise, but intermediate paid landings can be original walls. The grid stays unchanged. From such a coordinate, I can walk for free onto an adjacent original open cell because the walk guard checks the destination only."*
 4. **Diagonal Corner Restriction ($|di| == 2 \land |dj| == 2$)**:
    - *Verbal Script*: *"We must strictly exclude the four outer diagonal corners $(\pm 2, \pm 2)$. A $2 \times 2$ square cannot simultaneously touch $(x, y)$ and reach $(x+2, y+2)$ without an extra step."*
 5. **Visited / Done Check Upon Deque Pop**:
@@ -112,13 +114,10 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ## 4. Common Cross-Questions & Probing Q&A
 
-### Dialogue 1: Why does 0-1 BFS maintain monotonic order in a `std::deque`?
+### Dialogue 1: What ordering does the deque actually guarantee?
 * 🗣️ **Interviewer**: *"In standard BFS with a normal queue, edge weights are all 1. How does putting weight-0 edges at the front and weight-1 edges at the back guarantee that we always pop elements in increasing order of distance?"*
-* 🧑‍💻 **The Real-Talk Pro Answer**: *"At any point during execution, the deque contains elements with at most two distinct distances: $D$ and $D + 1$.*
-* *When we pop an element with distance $D$ from the front:
-  - If it traverses a 0-cost edge, the neighbor has distance $D + 0 = D$. Pushing it to the **front** keeps it alongside other distance-$D$ elements. It will be popped before any distance-$(D + 1)$ elements!
-  - If it traverses a 1-cost edge, the neighbor has distance $D + 1$. Pushing it to the **back** places it behind all distance-$D$ elements.
-* *Therefore, the deque is always partitioned into a prefix of $D$ values and a suffix of $D + 1$ values. No element of distance $D + 2$ is ever created until all distance-$D$ elements are exhausted. This guarantees strict monotonicity without any sorting overhead!"*
+* 🧑‍💻 **The Real-Talk Pro Answer**: *"A valid expansion at cost D puts free improvements at the front at cost D and paid improvements at the back at cost D+1. All valid work at D finishes before valid work at D+1. That makes first unprocessed pops safe to finalize.*
+* *The saved deque stores only coordinates, including duplicates. Historical insertion-cost tickets obey the adjacent-layer ordering; the latest distance array values at every raw queue position need not be sorted. A coordinate can improve while its old copy remains at the back. The better front copy is expanded first, and `done` skips the later copy."*
 
 ### Dialogue 2: Why can a punch land on ANY cell in the 21-cell footprint?
 * 🗣️ **Interviewer**: *"What if the path to that cell within the $2 \times 2$ square was completely blocked by walls? Can you really jump across walls in 1 punch?"*
@@ -129,7 +128,7 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 ### Dialogue 3: Can we push-front a node if its distance is improved?
 * 🗣️ **Interviewer**: *"What if a node is already in the deque with distance 3 (from a punch), but later we discover a 0-cost walk that reaches it with distance 2?"*
 * 🧑‍💻 **The Real-Talk Pro Answer**: *"When we discover the 0-cost path, `dist[x][y] < dist[nx][ny]` evaluates to true ($2 < 3$). We update `dist[nx][ny] = 2` and execute `dq.push_front({nx, ny})`!*
-* *Now, `{nx, ny}` with distance 2 will be popped and processed first. When the old, stale entry with distance 3 eventually reaches the front of the deque, `if (done[x][y]) continue;` instantly discards it. The algorithm remains 100% correct and optimal."*
+* *The new coordinate record is processed first at distance 2. The old record does not store a historical price of 3: both copies read the shared distance array. When the old copy reaches the front, `done` is already true and skips repeated neighbor scans."*
 
 ### Dialogue 4: How does 0-1 BFS compare with Dial's Algorithm?
 * 🗣️ **Interviewer**: *"How does 0-1 BFS relate to Dial's algorithm (Bucket Dijkstra)?"*
@@ -142,11 +141,11 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 * 🎯 **Curveball 1: Variable Punch Size (Punch clears a $K \times K$ block)**:
   * *Interviewer Twist*: *"What if Takahashi can punch a $K \times K$ block of walls instead of $2 \times 2$?"*
-  * *Solution*: The punch reach extends to $|di| \le K$ and $|dj| \le K$. The excluded outer boundary corners become any offset $(di, dj)$ where $(|di| + |dj| > 2K - 1)$ or cells that cannot be contained within a single $K \times K$ box touching $(x, y)$. The transition count per cell becomes $\mathcal{O}(K^2)$, retaining $\mathcal{O}(N \cdot M \cdot K^2)$ total time.
+  * *Solution*: Derive the footprint from placements of an orthogonally accessible square; do not assume a Manhattan-radius formula generalizes the saved guard. There are $\mathcal{O}(K^2)$ distinct possible landing offsets, so a precomputed footprint gives $\mathcal{O}(N \cdot M \cdot K^2)$ transition work. This is an unimplemented extension.
 
 * 🎯 **Curveball 2: Limited Punch Budget ($K$ Punches, Minimize Walk Distance)**:
   * *Interviewer Twist*: *"You have a maximum budget of $K$ punches ($K \le 10$). Find the path with the minimum total walking steps that uses at most $K$ punches."*
-  * *Solution*: This changes the objective function: walk steps are the primary weight ($w = 1$), punches are a constrained resource ($k \le K$). Model the state space as $(x, y, p)$ where $p$ is punches used. Run standard Dijkstra or 2D DP in $\mathcal{O}(N \cdot M \cdot K)$.
+  * *Solution*: Clarify whether “steps” means physical footsteps or macro transitions. The saved punch edge hides several physical steps, and previously cleared walls can matter when minimizing footsteps. The position-only reduction needs a fresh proof for that objective. If the interviewer instead specifies independent local transitions plus a punch budget, `(x,y,p)` is a useful state; heap Dijkstra has a logarithmic factor. Do not promise the original linear bound for a changed problem.
 
 * 🎯 **Curveball 3: Reconstructing the Complete Path with Punch Locations**:
   * *Interviewer Twist*: *"Print the exact step-by-step movement path, including where each punch was centered."*
@@ -156,7 +155,9 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ## 6. Alternative Solutions & Trade-off Matrix
 
-### Recommended Approach: 0-1 BFS with Deque (Saved Code Pattern)
+### Recommended Approach: 0-1 BFS with Deque (Suggested Early-Return Variant)
+
+The function below illustrates the same transitions and adds a goal return after finalization. The authoritative [saved implementation](./solution.cpp) instead empties the entire deque; it is not rewritten by this guide.
 
 ```cpp
 using namespace std;
@@ -218,7 +219,7 @@ int solve_01_bfs(int n, int m, const vector<string>& grid) {
 ```cpp
 using namespace std;
 
-// Standard Dijkstra replacing std::deque with priority_queue<tuple<int, int, int>, ...>
+// Standard Dijkstra replacing deque with priority_queue<tuple<int, int, int>, ...>
 // Incurs O((NM) log(NM)) time and larger memory allocations
 ```
 
@@ -228,7 +229,7 @@ using namespace std;
 | :--- | :--- | :--- | :--- | :--- |
 | **0-1 BFS with Deque (Saved Code)** | $\mathcal{O}(N \cdot M)$ | $\mathcal{O}(N \cdot M)$ | Low | **Recommended**. Optimal linear time, no sorting overhead, clean transitions. |
 | **Dijkstra Priority Queue** | $\mathcal{O}((N \cdot M) \log(NM))$ | $\mathcal{O}(N \cdot M)$ | Low | Overkill. Unnecessary logarithmic factor on binary weights $\{0, 1\}$. |
-| **A* Search with Manhattan Heuristic** | $\mathcal{O}(N \cdot M)$ average | $\mathcal{O}(N \cdot M)$ | Moderate | Great in video game development, but unnecessary for interview grids under $N, M \le 500$. |
+| **A* with zero heuristic** | $\mathcal{O}((N \cdot M) \log(NM))$ | $\mathcal{O}(N \cdot M)$ | Moderate | Equivalent to heap Dijkstra. Manhattan distance overestimates punch cost on an open corridor, so it is not an admissible heuristic here. |
 | **Dial's Algorithm ($W = 1$)** | $\mathcal{O}(N \cdot M)$ | $\mathcal{O}(N \cdot M)$ | Low–Moderate | Functionally equivalent to 0-1 BFS, but requires managing circular array buckets. |
 
 ---
@@ -237,30 +238,29 @@ using namespace std;
 
 1. **Forgetting to Exclude the Four Diagonal Corners**:
    * *Bug*: Looping `di, dj \in [-2, 2]` without `if (abs(di) == 2 && abs(dj) == 2) continue;`.
-   * *Consequence*: Reaching cells at $(\pm 2, \pm 2)$ requires destroying a cell that cannot be part of a single $2 \times 2$ block touching $(x, y)$. Omitting this check allows illegal 2-punch moves to be executed in 1 punch, causing Wrong Answer (WA).
+   * *Consequence*: This adds unsupported direct edges. A target two rows and two columns away, surrounded by walls, needs more than one punch; the unchecked edge falsely charges one. Free continuations can make a corner reachable with one punch on other grids, but that does not justify a direct edge on every grid.
 2. **Pushing Weight-0 Moves to the Back of the Deque**:
    * *Bug*: Writing `dq.push_back({nx, ny})` for both walk moves and punch moves.
    * *Consequence*: Turns the deque into a standard FIFO queue. Distance monotonicity is violated because weight-0 and weight-1 transitions intermix randomly, producing suboptimal paths. Always use `push_front` for weight 0!
-3. **Restricting Punch Destinations to Obstacles Only**:
-   * *Bug*: Adding `if (grid[nx][ny] != '#') continue;` inside the punch loop.
-   * *Consequence*: A punch destroys a $2 \times 2$ block, allowing you to traverse through that block to land on an empty cell `.` that was previously blocked. Restricting landings to walls only prevents valid detours.
+3. **Confusing a Punch with a One-Step Move**:
+   * *Bug*: Only checking four adjacent destinations for the paid transition.
+   * *Consequence*: A cleared square can carry you farther. From `(2,2)`, clearing rows `1..2`, columns `3..4` lets you exit at `(1,4)` for one punch. The saved footprint includes both original walls and roads. A wall-only paid-landing variant can also be correct if it retains free road moves: land on the last original wall in the cleared-square traversal, then walk along its original-open suffix. That is a separate proof, not a required source change.
 4. **Marking `done` at Push Time Instead of Pop Time**:
-   * *Bug*: Setting `done[nx][ny] = true` when pushing to the deque.
-   * *Consequence*: If a node is pushed with cost 1 via a punch and marked done, a subsequent 0-cost open walk cannot update it to cost 0! In 0-1 BFS, you must mark `done[x][y] = true` only upon popping.
+   * *Bug*: Treating first discovery as final and rejecting later improvements, or using a push-time flag with the saved pop-time skip guard.
+   * *Consequence*: A cost-one discovery can later improve to zero, as the all-open `2×3` example shows. With the saved guard, marking at push time also skips the cell's first expansion. Finalize at the first unprocessed pop.
 
 ---
 
 ## 8. Complexity in Plain English
 
 * **Time Complexity**:
-  * **State Space**: The grid has $N \times M$ cells. Each cell is popped from the front of the deque at most once when its minimal distance is finalized.
-  * **Walk Transitions**: For each popped cell, we inspect at most 4 orthogonal neighbors ($\mathcal{O}(1)$).
-  * **Punch Transitions**: For each popped cell, we inspect $21$ neighbor cells within the $5 \times 5$ subgrid ($\mathcal{O}(1)$).
-  * **Total Transitions per Cell**: At most $4 + 21 = 25$ constant operations.
-  * **Total Time**: $\mathcal{O}(25 \cdot N \cdot M) = \mathcal{O}(N \cdot M)$ operations. For $N, M \le 500$ ($2.5 \times 10^5$ cells), this executes in $\approx 20\text{ ms}$, effortlessly within typical $2.0\text{ s}$ limits.
+  * **State Space**: The grid has $N \times M$ cells. Each cell is expanded once at its first unprocessed pop. Duplicate pops are skipped before its transition loops.
+  * **Walk Transitions**: Each expansion runs four orthogonal-direction iterations.
+  * **Punch Transitions**: Each expansion runs 25 offset iterations, skips four corners, and considers 21 candidates including the ineffective center. Boundaries reject more candidates.
+  * **Deque Work**: Every successful relaxation inserts one record; constant outgoing work per expanded cell bounds total insertions and duplicate pops by $\mathcal{O}(NM)$.
+  * **Total Time**: $\mathcal{O}(N \cdot M)$. No runtime benchmark is claimed.
 
 * **Space Complexity**:
-  * **Distance Matrix (`dist`)**: Size $N \times M$: $500 \times 500 \times 8\text{ bytes} \approx 2\text{ MB}$.
-  * **Visited Matrix (`done`)**: Size $N \times M$: $500 \times 500 \times 1\text{ byte} \approx 0.25\text{ MB}$.
-  * **Double-Ended Queue (`dq`)**: Contains at most $\mathcal{O}(N \cdot M)$ pending coordinate pairs: $\approx 2.5 \times 10^5 \times 16\text{ bytes} \approx 4\text{ MB}$.
-  * **Total Auxiliary Space**: $\mathcal{O}(N \cdot M)$ total RAM ($\approx 6.5\text{ MB}$), well within typical $256\text{ MB}$ memory limits.
+  * **Distance and Done Matrices**: Each has $N \times M$ entries. The source uses 64-bit numeric types; `vector<bool>` is specialized storage, not a guaranteed byte per flag.
+  * **Double-Ended Queue (`dq`)**: At most $\mathcal{O}(N \cdot M)$ pending coordinate records, including duplicates.
+  * **Total Auxiliary Space**: $\mathcal{O}(N \cdot M)$. Exact bytes depend on container overhead and peak queue occupancy; the input grid is another $\mathcal{O}(NM)$.
