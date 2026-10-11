@@ -31,9 +31,9 @@ next_review:
 
 **Study budget (mentor estimate):** learn 55 min · recall 12 min · timed re-solve 25 min. **This file:** about 10 min to read, included in learning.
 
-| Implemented approach | Code reference | Time / auxiliary space | Mental complexity |
-| :--- | :--- | :--- | :--- |
-| `Reversed Kahn's Algorithm (Max-Heap + Backward Labelling)` | [solution.cpp](./solution.cpp) | $\mathcal{O}(M + N \log N)$ / $\mathcal{O}(N + M)$ | High — Counter-intuitive reverse greedy invariant on graph transpose |
+| Implemented approach | Visual guide / reading budget | Code reference | Time / auxiliary space | Mental complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| `Reversed Kahn's Algorithm (Max-Heap + Backward Labelling)` | [Reverse Kahn walkthrough](./reverse_kahn.md) · 18 min | [solution.cpp](./solution.cpp) | $\mathcal{O}(M + N \log N)$ / $\mathcal{O}(N + M)$ | High — Counter-intuitive reverse greedy invariant on graph transpose |
 
 The complete implementation is in [solution.cpp](./solution.cpp). This graph labelling pattern frequently appears in tier-1 Big Tech algorithmic interviews under production aliases such as *"Optimal Distributed Service Startup Staging"*, *"Monorepo Build Target Epoch Numbering"*, *"Workflow Priority Scheduling"*, and *"Warehouse Dispatch Wave Permutations"*.
 
@@ -166,7 +166,7 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ## 6. Alternative Solutions & Trade-off Matrix
 
-### Recommended Approach Snippet: Reversed Kahn's with Max-Heap (No `std::`)
+### Recommended Approach Snippet: Reversed Kahn's with Max-Heap (C++)
 
 ```cpp
 using namespace std;
