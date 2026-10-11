@@ -33,11 +33,13 @@ next_review:
 
 | Implemented approach and visual guide | Code reference | Time / auxiliary space, excluding graph storage | Read and trace |
 | :--- | :--- | :--- | :--- |
-| [DFS Component Counting & Spanning Forest Optimization](./solution.cpp) | [solution.cpp](./solution.cpp) | O(N + M) / O(N) | 10 min, included in learning |
+| [DFS Component Counting & Spanning Forest Optimization — visual guide](./dfs_components.md) | `dfs(node)`, `solve()` in [solution.cpp](./solution.cpp) | O(N + M) / O(N) | 15 min, included in learning |
 
 The complete implementation is in [solution.cpp](./solution.cpp). The company stories below frame the problem in realistic distributed infrastructure and disaster-recovery contexts.
 
 > **Source interpretation:** The problem is parameterized by $N$ cities, $M$ repairable bidirectional roads, facility (library/station) cost $c$, and road repair cost $r$. The code determines the size $S$ of each disconnected component using DFS. If $r > c$, it builds a facility in every city ($S \times c$); otherwise, it builds exactly 1 facility and repairs $S - 1$ spanning-tree edges ($c + (S - 1) \times r$). All intermediate arithmetic uses 64-bit integers (`long long`).
+
+The implementation computes and prints this minimum cost; it does not output facility locations or repaired roads. It builds and traverses `adjL` in both price branches. The [visual guide](./dfs_components.md) traces its actual call stack and accumulator.
 
 Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after recall. Generating notes does not record a completed review.
 
@@ -73,7 +75,7 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
     $$\text{Cost} = k \cdot c + (S - k) \cdot r = S \cdot r + k \cdot (c - r)$$
     - If $r > c$, then $(c - r) < 0$. To minimize cost, we maximize $k$, setting $k = S$ (every city gets a facility, 0 roads).
     - If $r \le c$, then $(c - r) \ge 0$. To minimize cost, we minimize $k$, setting $k = 1$ (exactly 1 facility, $S - 1$ roads).
-    **There is never an optimal state where $1 < k < S$!** The decision is strictly binary based on the sign of $(c - r)$.
+    An endpoint is always optimal. When $r = c$, every $k$ from $1$ to $S$ ties, including intermediate facility counts. The implementation chooses $k = 1$ at equality because it tests `r > c`.
 
 ---
 
@@ -117,12 +119,13 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 
 ### Dialogue 2: Can placing multiple libraries in one component ever be cheaper?
 * 🗣️ **Interviewer**: *"What if a component has $1000$ cities? Can placing 2 or 3 libraries reduce the number of roads and save money?"*
-* 🧑‍💻 **The Real-Talk Pro Answer**: *"No, mathematically never! Every additional facility replaces exactly one road edge:*
+* 🧑‍💻 **The Real-Talk Pro Answer**: *"With uniform prices, adding facilities never strictly beats both endpoint strategies. Every additional facility replaces exactly one road edge:*
 * *With 1 facility, we need $S - 1$ roads: $\text{Cost}_1 = c + (S - 1)r$.*
 * *With 2 facilities, we need $S - 2$ roads: $\text{Cost}_2 = 2c + (S - 2)r$.*
 * *The difference is $\text{Cost}_2 - \text{Cost}_1 = c - r$.*
 * *If $r < c$, then $c - r > 0$, meaning every extra facility strictly increases the cost by $c - r$.*
 * *If $r > c$, then $c - r < 0$, so we should replace ALL roads with facilities, reaching $S$ facilities.*
+* *If $r = c$, then $c - r = 0$: every facility count ties, including 2 or 3 facilities when the component is large enough.*
 * *Because the marginal trade-off $(c - r)$ is constant, the objective function is linear. The optimum always lies at an extreme point: either $1$ facility or $S$ facilities."*
 
 ### Dialogue 3: What if roads have different repair costs?
