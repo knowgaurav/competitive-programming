@@ -34,16 +34,20 @@ next_review:
 
 | Implemented approach and visual guide | Code reference | Time / auxiliary space, excluding graph storage | Read and trace |
 | :--- | :--- | :--- | :--- |
-| [Dijkstra Multi-State DP on Shortest Path DAG](./solution.cpp) | [solution.cpp](./solution.cpp) | O((N + M) log N) / O(N) | 10 min, included in learning |
+| [Dijkstra Multi-State DP — visual guide](./dijkstra_path_metrics.md) | `solve()` in [solution.cpp](./solution.cpp) | O(N + M + M log(M + 2) + R) / O(N + M) | 18 min, included in learning |
+
+Here `R` is the total number of outgoing edge inspections across all queue pops, including obsolete entries. The saved implementation has no stale-entry guard, so `R` can be O(M²) with parallel flights. The guarded variant below has the usual near-linear heap runtime; it is not the saved source. See the [heap trace and precise bounds](./dijkstra_path_metrics.md#3-the-actual-heap-old-prices-are-still-waiting).
 
 The complete implementation is in [solution.cpp](./solution.cpp). The company stories below frame the problem in realistic distributed routing, multi-objective dispatch, and travel itinerary optimization contexts.
 
 > **Source interpretation:** The problem is modeled on a directed network of $N$ cities and $M$ flight connections with positive integer costs. From source city $1$ to destination city $N$, we compute four metrics: the minimum cost, the number of minimum-cost paths modulo $10^9 + 7$, the minimum number of flights (hops) in an optimal path, and the maximum number of flights in an optimal path. If city $N$ is unreachable, the program outputs `-1`. Intermediate edge relaxations maintain all four state vectors simultaneously.
 
+The [official CSES statement](https://cses.fi/problemset/task/1202/) guarantees destination reachability, with $N \le 10^5$, $M \le 2\cdot10^5$, and prices from $1$ to $10^9$. The `-1` branch is additional handling in the saved program. The guide's five-city network is a separate worked example.
+
 Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after recall. Generating notes does not record a completed review.
 
 > **Quick Pitch (Say this out loud before you code)**:
-> *"Because all flight prices are strictly positive, any edge belonging to a minimum-price route strictly increases the total distance from source city 1. Thus, the subgraph of all optimal flight paths forms a Directed Acyclic Graph (DAG)—cycles are impossible. Dijkstra's min-heap naturally extracts vertices in topological order of this DAG. By maintaining four DP arrays—`cost`, `ways` (mod $10^9+7$), `min_hops`, and `max_hops`—we update states dynamically during edge relaxation: overwriting when a strictly cheaper route is found, and accumulating counts and extremal hops when an equal-price alternative arrives. The entire problem is solved in a single $\mathcal{O}((N + M) \log N)$ pass."*
+> *"Positive flight prices make every shortest-path edge increase distance, so the shortest-path subgraph is a DAG. Dijkstra's valid queue expansions process its predecessors first. I keep `cost`, `ways`, `min_hops`, and `max_hops`: a cheaper candidate replaces all four fields, while a tie adds counts and merges hop extremes without a new queue push. With a stale-entry guard, this takes O(N + M + M log(M + 2)) time. My saved version computes the same answers but also scans obsolete records, so its runtime includes that extra work."*
 
 ---
 
@@ -81,7 +85,7 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
     - $ways[v] = (ways[v] + ways[u]) \pmod{10^9 + 7}$ *(Merge disjoint path counts)*
     - $min\_hops[v] = \min(min\_hops[v], min\_hops[u] + 1)$
     - $max\_hops[v] = \max(max\_hops[v], max\_hops[u] + 1)$
-    - **Do NOT push to the priority queue!** $cost[v]$ did not decrease, so $v$ already has a pending or completed expansion in the heap.
+    - **Do NOT push to the priority queue!** For a positive-weight shortest-path edge, $v$'s valid expansion is still pending: its distance is greater than $u$'s. Duplicate fresh entries would propagate its full route count repeatedly.
 
 ---
 
@@ -108,7 +112,7 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 2. **Single City or Source Equals Destination ($N = 1$)**:
    - *Verbal Script*: *"If $N = 1$, the traveler is already at the destination. The minimum cost is 0, there is 1 valid route (the empty route), 0 minimum hops, and 0 maximum hops. Our base initialization (`cost[1]=0, ways[1]=1, min_hops[1]=0, max_hops[1]=0`) handles this cleanly."*
 3. **64-Bit Integer Cost Overflow**:
-   - *Verbal Script*: *"With $N, M \le 10^5$ and edge costs up to $10^9$, the total path cost can reach $10^5 \times 10^9 = 10^{14}$. This will overflow standard 32-bit signed integers ($2 \times 10^9$). We must use 64-bit `long long` for all cost arrays, priority queue elements, and path sums."*
+   - *Verbal Script*: *"A minimum route needs at most $N-1$ flights because all prices are positive. With $N \le 10^5$ and each price at most $10^9$, its sum can approach $10^{14}$, beyond signed 32-bit range. The saved integer macro makes costs and queue values 64-bit."*
 4. **Modulo Arithmetic on Path Counts**:
    - *Verbal Script*: *"The number of minimum-cost paths can grow exponentially with graph depth. While $cost$, $min\_hops$, and $max\_hops$ are kept as exact integers, `ways` must be modulo-reduced by $10^9 + 7$ at every addition to prevent 64-bit integer overflow."*
 5. **Multiple Parallel Flights Between the Same Pair of Cities**:
@@ -129,19 +133,20 @@ Revisit after actual learning at roughly 1, 3, 7, 14, and 30 days; adjust after 
 * 🗣️ **Interviewer**: *"What if some flights are free promotional legs with cost $w = 0$?"*
 * 🧑‍💻 **The Real-Talk Pro Answer**: *"If $w = 0$ is permitted, the algorithm completely breaks!*
 * *First, if two nodes have an edge with $w = 0$, $cost[v] = cost[u] + 0 = cost[u]$. Dijkstra could pop them in arbitrary order, meaning $u$ might relax $v$ before $u$'s own paths are finalized.*
-* *Second, if a directed cycle of zero-cost edges exists ($u \to v \to u$ with total cost $0$), a traveler can loop infinitely around the cycle with zero additional cost. The number of minimum-cost paths becomes infinite, and minimum/maximum hops become unbounded!*
-* *With non-negative ($w \ge 0$) weights, 0-weight edges require condensing 0-weight strongly connected components or running a separate topological DP pass."*
+* *Second, a zero-cost cycle on a cheapest source-to-destination walk allows arbitrarily many repetitions. Walk count and maximum hops become unbounded; minimum hops can remain finite.*
+* *If the shortest-path subgraph remains acyclic, an explicit topological DP handles zero-price edges. With cycles, we must first clarify walks versus simple paths; condensing a cycle alone does not preserve path counts or hop extremes."*
 
 ### Dialogue 3: Why don't you push to the priority queue when `cost[neighbour] == curr_cost + w`?
 * 🗣️ **Interviewer**: *"In the `else if (cost[neighbour] == curr_cost + neighbour.S)` branch, you update `ways`, `min_hops`, and `max_hops`, but you don't push into the priority queue. Why not?"*
 * 🧑‍💻 **The Real-Talk Pro Answer**: *"Because the distance `cost[neighbour]` did NOT improve!*
 * *The node `neighbour` was already inserted into the priority queue with this exact same minimum distance when the first optimal path reaching it was discovered.*
-* *If we pushed it again, we would produce duplicate queue entries with the same key, causing Dijkstra to needlessly pop and re-expand the same vertex multiple times. That would degrade runtime from $\mathcal{O}(M \log N)$ towards $\mathcal{O}(M \cdot N)$."*
+* *If we pushed it again, duplicate fresh entries would re-expand the vertex's complete route count. That can overcount its descendants: in the guide's example, two fresh entries for city 4 would report 6 cheapest routes to city 5 instead of 4. A stale-distance check would not remove those equal-key duplicates."*
 
 ### Dialogue 4: Should we skip stale entries with `if (curr_cost > cost[curr_city]) continue;`?
 * 🗣️ **Interviewer**: *"In your priority queue loop, I don't see `if (curr_cost > cost[curr_city]) continue;`. Is that safe?"*
 * 🧑‍💻 **The Real-Talk Pro Answer**: *"In standard Dijkstra, vertices can be pushed multiple times when shorter paths are discovered. Stale entries with `curr_cost > cost[curr_city]` will eventually pop. Adding `if (curr_cost > cost[curr_city]) continue;` is a vital optimization that prunes these dead entries in $\mathcal{O}(1)$ time.*
-* *Without this check, the code still gives correct answers on this problem because stale entries satisfy neither $cost[v] > curr\_cost + w$ nor $cost[v] == curr\_cost + w$ for strictly optimal neighbors. However, in production or competitive programming, omitting the guard performs redundant edge loops, increasing runtime by a constant factor. Adding `if (curr_cost > cost[curr_city]) continue;` is best practice."*
+* *Without the check, a lower-cost record for the same city has already scanned every outgoing edge. Thus $cost[v] \le cost[u]+w < curr\_cost+w$, and the stale record can neither improve nor tie a neighbor.*
+* *The extra work need not be a constant factor. Let $p_u$ count all records popped for city $u$: the program performs $R=\sum_u p_u\,outdegree(u)$ edge inspections. Descending-price parallel flights can make $R$ quadratic in $M$. The saved solution omits the guard; the recommended variant below includes it."*
 
 ---
 
@@ -242,8 +247,9 @@ using namespace std;
 
 | Approach | Time Complexity | Auxiliary Space | Mental Complexity | When to Pick in an Interview |
 | :--- | :--- | :--- | :--- | :--- |
-| **Single-Pass Dijkstra DP (Saved Code)** | $\mathcal{O}((N + M) \log N)$ | $\mathcal{O}(N + M)$ | Low–Moderate | **Recommended**. Cleanest, lowest memory, computes all 4 outputs in a single traversal. |
-| **Two-Pass (Dijkstra + DAG Kahn's DP)** | $\mathcal{O}((N + M) \log N)$ | $\mathcal{O}(N + M)$ | Moderate | Great if the interviewer asks for a strict conceptual separation between shortest path and DAG DP. |
+| **Single-Pass Dijkstra DP (Saved Code, no stale guard)** | O(N + M + M log(M + 2) + R) | O(N + M) | Low–Moderate | Preserved implementation; correct with positive weights but may rescan many obsolete records. |
+| **Single-Pass Dijkstra DP with stale guard (suggested variant)** | O(N + M + M log(M + 2)) | O(N + M) | Low–Moderate | Same transitions, with obsolete records rejected before scanning outgoing edges. |
+| **Two-Pass (guarded Dijkstra + DAG Kahn's DP)** | O(N + M + M log(M + 2)) | O(N + M) | Moderate | Useful when separating distances from path-count DP; not implemented in the saved source. |
 | **SPFA / Bellman-Ford DP** | $\mathcal{O}(N \cdot M)$ | $\mathcal{O}(N + M)$ | Low | Never recommended for graphs with all-positive weights; will TLE on $N = 10^5$. |
 
 ---
@@ -260,21 +266,22 @@ using namespace std;
    * *Bug*: Setting `ways[1] = 0` or forgetting that `min_hops[1] = 0` and `max_hops[1] = 0`.
    * *Consequence*: Initializing `ways[1] = 0` causes all downstream path counts to remain 0. The source node must start with `ways[1] = 1`.
 4. **32-Bit Arithmetic Overflow on Distance**:
-   * *Bug*: Declaring `cost` as `vector<int>` or queue entries as `pair<int, int>`.
-   * *Consequence*: $10^5$ edges of weight $10^9$ accumulate to $10^{14}$, overflowing 32-bit signed integers and producing negative costs or infinite loops. Always use 64-bit `long long`.
+   * *Bug*: Using ordinary 32-bit integers for costs or queue prices without the saved code's integer macro.
+   * *Consequence*: A route sum can approach $10^{14}$. In this source, `#define int long long` makes `vector<int>` and `pii` use 64-bit values; a rewrite without that macro must choose 64-bit types explicitly.
 
 ---
 
 ## 8. Complexity in Plain English
 
-* **Time Complexity**:
-  * **Graph Representation**: Building the directed adjacency list takes $\mathcal{O}(N + M)$ operations.
-  * **Priority Queue Operations**: Every vertex is pushed into the min-heap at most $\mathcal{O}(M)$ times (once upon each distance improvement). Extracting the minimum element from the binary heap takes $\mathcal{O}(\log N)$.
-  * **Edge Relaxations**: Each directed edge $(u, v)$ is inspected when vertex $u$ is popped. Performing $\mathcal{O}(1)$ state updates (`ways`, `min_hops`, `max_hops`) takes $\mathcal{O}(M)$ total arithmetic operations.
-  * **Total Time**: $\mathcal{O}((N + M) \log N)$. For $N, M \le 10^5$, this executes in $\approx 65\text{ ms}$, easily beating standard $1.0\text{ s}$ execution limits.
+* **Time for the saved source**:
+  * Building `adjL` and initializing arrays costs O(N + M).
+  * There are at most M strict distance improvements, plus the source record. A lazy heap can contain O(M) entries; total heap work is O((M + 1) log(M + 2)).
+  * Let `p[u]` count every pop for city `u`, including obsolete records. The neighbor loop performs `R = sum(p[u] * outdegree(u))` inspections.
+  * Total time is O(N + M + (M + 1) log(M + 2) + R). A directed multigraph can force R = O(M²); simple directed graphs give R = O(N*M).
+  * Adding the suggested stale guard makes R = O(M), giving O(N + M + M log(M + 2)). No runtime benchmark is implied by these bounds.
 
-* **Space Complexity**:
-  * **Adjacency List (`adjL`)**: Stores $N + 1$ vectors with $M$ directed edge pairs: $\approx 10^5 \times 16\text{ bytes} \approx 1.6\text{ MB}$.
-  * **State Vectors (`cost`, `ways`, `min_hops`, `max_hops`)**: Four 64-bit arrays of size $N + 1$: $4 \times 10^5 \times 8\text{ bytes} \approx 3.2\text{ MB}$.
-  * **Priority Queue**: At most $\mathcal{O}(M)$ pending elements in the worst case: $\approx 10^5 \times 16\text{ bytes} \approx 1.6\text{ MB}$.
-  * **Total Auxiliary Space**: $\mathcal{O}(N + M)$ total RAM ($\approx 6.4\text{ MB}$), well within typical $256\text{ MB}$ memory limits.
+* **Space for the saved source**:
+  * `adjL` stores N + 1 vectors and M directed `(destination, weight)` pairs: O(N + M).
+  * The four state vectors occupy O(N).
+  * The priority queue can hold O(M) records, including obsolete prices.
+  * Auxiliary space excluding `adjL` is therefore O(N + M); total space including it is also O(N + M). Container overhead and reserved capacity affect exact bytes.
