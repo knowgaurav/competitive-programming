@@ -27,63 +27,67 @@ next_review:
 
 # Three-Tier Transit Network — Revision Sheet
 
-[Study home](../../Study_Home.md) · [Graphs roadmap](../../Topics/Graphs.md) · [Dijkstra](../../Patterns/dijkstra.md) · [Source implementation](./solution.cpp)
+[Home](../../Study_Home.md) · [Graphs](../../Topics/Graphs.md) · [Dijkstra](../../Patterns/dijkstra.md) · [Hub reduction](../../Patterns/state_reduction.md) · [Source](./solution.cpp)
 
-**Revision budget:** 3 min read · 6 min recall (reading included). Timed re-solve: 20 min.
+**Budgets:** read 3 min · complete review 6 min · first learning 35 min · timed re-solve 20 min.
 
 | Main approach | Time / auxiliary space | Read and trace |
 | --- | --- | --- |
-| [6 Pseudo-Nodes + Multi-Source Dijkstra](./solution.cpp) | O((N + M) log(N + M)) / O(N + M) | 3 min |
+| [Split hubs + multi-source Dijkstra](./hub_dijkstra.md) | O((N + M) log(N + M)) / O(N + M) | 4 min |
 
-**Core review:** problem/pitch, Concept and Mistakes (1 min), Form and Tactics (1 min), recall (2 min). First learning: 35 min.
+**Core review:** pitch, Concept and Mistakes (1 min), main guide (4 min), recall (1 min). Reading and diagram tracing are included in these 6 minutes.
 
-**Problem + Quick pitch:**
-Given $N$ cities divided into three developmental tiers ($tier[u] \in \{1, 2, 3\}$), $M$ bidirectional road connections with non-negative weights, and inter-tier flight costs ($T1 \leftrightarrow T2$ is $a$, $T2 \leftrightarrow T3$ is $b$, $T3 \leftrightarrow T1$ is $c$), find the minimum cost for each city to reach *any* Tier 1 city (or `-1` if unreachable). Direct intra-tier flights do not exist.
-*Quick pitch:* "Dense flight cliques between tiers cause $\mathcal{O}(N^2)$ explosion. We compress inter-tier flights using 6 directed pseudo-nodes ($Tk_{in}, Tk_{out}$), then run Multi-Source Dijkstra backward from all Tier 1 cities in $\mathcal{O}((N + M) \log(N + M))$."
+**Problem in plain English:** Three city tiers share bidirectional roads and flights. Every cross-tier city pair can fly: `1↔2` costs `a`, `2↔3` costs `b`, `3↔1` costs `c`. Direct same-tier flights do not exist. Return each city's minimum cost to any Tier 1 city, or `-1`. Costs are nonnegative.
+
+**Quick pitch:** “Compress flights with six directional hubs; seed Dijkstra with every Tier 1 city.”
 
 ### 1. Concept — what knowledge applies?
-- **Dummy / Pseudo-Node Graph Reduction**: Compress all-to-all bipartite or tripartite transitions from $\mathcal{O}(N^2)$ edges into $\mathcal{O}(N)$ star connections.
-- **Node Splitting ($In$ / $Out$)**: Decouple arrival from departure to block 0-cost intra-tier teleportation shortcuts.
-- **Multi-Source Dijkstra**: Compute distances to a target set simultaneously by seeding the priority queue with all set members at distance 0.
+
+- **Group hub reduction:** Share identical flight choices rather than constructing every city pair.
+- **Multi-source Dijkstra:** Nearest seeded city under nonnegative weights.
 
 ### 2. Framework — how do I recognize it?
-- All members of group $A$ connect to all members of group $B$ at uniform cost $\to$ add intermediate hub nodes instead of full pairwise edges.
-- Flight cost applies across groups but not within groups $\to$ split hub into $Tk_{out}$ (departure) and $Tk_{in}$ (arrival); omit intra-tier bridge $Tk_{out} \to Tk_{in}$.
-- Symmetrical undirected roads and flights $\to$ distance from $u$ to any Tier 1 city equals distance from Tier 1 set to $u$.
 
-**Hypothetical company stories:** Uber airport-shuttle pooling, Meta data-center tier caching (Edge, Regional, Backbone), Google Spanner cross-zone transit routing, Amazon multi-tier fulfillment hubs.
+- Uniform all-to-all tier costs → O(N²) naive flight edges → shared hubs.
+- No direct same-tier flights → separate arrival and departure → no internal bridge.
+- Symmetric travel → city-to-Tier 1 equals Tier 1-to-city distance. Auxiliary edges remain directed; no transpose is needed.
+
+**Hypothetical company stories:** Uber shuttles, Meta caches, Google services, Amazon hubs: shared group transfers versus individual links.
 
 ### 3. Form — which reusable solution shape?
-- **Pattern**: 6 Pseudo-Nodes graph transformation + Multi-Source Dijkstra.
-- **Key Invariant**: A flight path must depart via $Tk_{out}$ and arrive via $Tj_{in}$ ($k \neq j$). No path can go $u \to Tk_{out} \to Tk_{in} \to v$ at cost 0.
-- **Steps**:
-  1. Allocate 6 auxiliary vertices: $T1_{in}, T1_{out}, T2_{in}, T2_{out}, T3_{in}, T3_{out}$.
-  2. For each city $u$ in tier $k$: add directed $u \to Tk_{out}$ (weight 0) and $Tk_{in} \to u$ (weight 0).
-  3. Add directed inter-tier airway edges: $T1_{out} \leftrightarrow T2_{in}$ (cost $a$), $T2_{out} \leftrightarrow T3_{in}$ (cost $b$), $T3_{out} \leftrightarrow T1_{in}$ (cost $c$).
-  4. Seed priority queue with all Tier 1 cities at $dist = 0$.
-  5. Run standard Dijkstra relaxation. Return $dist[1 \dots N]$ (replacing $\infty$ with `-1`).
+
+**Invariant:** Each compressed flight represents a legal inter-tier flight of equal cost; arriving and departing again requires a real city.
+
+1. Keep both directions of every road. Allocate `t1_in/out`, `t2_in/out`, `t3_in/out` beyond `n`.
+2. Add `city → tier_out` and `tier_in → city`, each costing zero.
+3. For each tier pair, add reciprocal `out → other_in` arcs: e.g., `t1_out → t2_in` and `t2_out → t1_in` cost `a`.
+4. Seed all Tier 1 cities at zero. Relax improving distances; skip popped records when `d > dist[u]`.
+5. Return original-city distances, replacing `INF` with `-1`.
 
 ### 4. Tactics — what should I reuse elsewhere?
-- **Directional Hub Splitting**: When group entry and exit are free but within-group teleportation is forbidden, always create separate `in` and `out` super-nodes.
-- **Transfer Handling**: Connecting through Tier 2 ($T3 \to T2 \to T1$ at cost $b + a$) is automatically explored if cheaper than direct $c$, because $T2_{in} \to \text{city } v \to T2_{out}$ costs $0 + 0 = 0$.
-- **64-bit Accumulation**: Flight and road costs up to $10^9$ can sum to $> 2 \cdot 10^9$; use `long long` for all distance arrays and queue weights.
+
+- Split hubs when shared entry/exit must not imply free within-group movement.
+- Compare roads, direct flights and transfers together; no greedy choice of transportation mode.
+- Use `long long`; finite path costs must remain below `INF = 1e18` without overflowing additions.
 
 ### 5. Mistakes & distinctions — what could go wrong?
-- **Single dummy node trap** $\to$ using only 3 nodes ($T1, T2, T3$) allows $u \in T1 \to T1 \to v \in T1$ with cost $0$, destroying road graph fidelity. Must split into 6 nodes.
-- **Connecting $Tk_{out} \to Tk_{in}$** $\to$ creates a 0-cost loop within tier $k$, allowing free flights between cities of the same tier.
-- **Multiple single-source Dijkstra passes** $\to$ running Dijkstra for each city individually takes $\mathcal{O}(N(N + M) \log(N + M))$, which causes TLE. Multi-source Dijkstra takes $\mathcal{O}((N + M) \log(N + M))$ once.
-- **Edge cases to say aloud:** no Tier 1 cities exist (return all `-1`); disconnected cities with no roads or airport access; direct airway $c$ being strictly worse than transfer $a + b$.
 
-**Complexity:** $\mathcal{O}((N + M) \log(N + M))$ time and $\mathcal{O}(N + M)$ auxiliary space: graph has $N + 6$ vertices and $M + 2N + 6$ directed edges; each edge relaxed at most once.
+- One hub or a zero-cost `out → in` bridge → invented same-tier shortcut.
+- Empty transfer tier → no city connects its arrival and departure hubs; `a + b` may be unavailable.
+- No Tier 1 → all outputs `-1`. With Tier 1 present and finite flight costs, even road-isolated cities can reach it. Tier 1 cities cost zero.
+- **Demo comment mismatch:** city `3` costs **25**, via city `4`'s cost-5 road, rather than 30. Outputs: `[0,20,25,20,30]`.
 
-**Round 2 / alternative trade-offs:** If intra-tier flights have an explicit non-zero cost $w_k$, add a directed edge $Tk_{out} \to Tk_{in}$ with weight $w_k$. If only a subset of cities have airports, only airport cities get edges to $Tk_{out}$ and from $Tk_{in}$.
+**Complexity:** `N + 6` vertices and `2M + 2N + 6` directed edges. The lazy heap can store O(N + M) records: O((N + M) log(N + M)) time and O(N + M) auxiliary space including adjacency.
+
+**Round 2 / alternative trade-offs:** Explicit same-tier flight cost `w` → add `out → in` costing `w`. Airports restricted to a subset → connect only those cities. One Dijkstra per city repeats work.
 
 **Recall check:**
 <details>
-<summary>🗣️ Interviewer Asks — why 6 pseudo-nodes instead of 3, and why multi-source Dijkstra?</summary>
+<summary>🗣️ Interviewer Asks — why split, why these sources, and which demo route wins?</summary>
 
 **🧑‍💻 The Real-Talk Pro Answer:**
 
-1. If we used only 3 nodes, city $u$ could board $Tk$ and city $v$ could disembark from $Tk$ with total cost $0 + 0 = 0$, giving free intra-tier teleportation. Splitting into $Tk_{in}$ and $Tk_{out}$ without an internal edge forces every flight to pay an inter-tier crossing cost.
-2. Because the network is bidirectional and symmetric, shortest path from $u$ to the Tier 1 set equals shortest path from the Tier 1 set to $u$. Seeding all Tier 1 cities at distance 0 solves all $N$ destinations in a single Dijkstra sweep.
+1. One shared hub permits a zero-cost same-tier shortcut.
+2. Physical travel is symmetric, so seeding all Tier 1 cities solves the nearest-target question.
+3. Flight to city `4`, then its road to city `3`, costs `20 + 5 = 25`.
 </details>
