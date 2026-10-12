@@ -24,57 +24,62 @@ next_review:
 
 # Farthest Zero from Any 1 — Revision Sheet
 
-[Study home](../../Study_Home.md) · [Graphs roadmap](../../Topics/Graphs.md) · [Source implementation](./solution.cpp)
+[Study home](../../Study_Home.md) · [Graphs roadmap](../../Topics/Graphs.md) · [Multi-source BFS](../../Patterns/multi_source_bfs.md) · [Source implementation](./solution.cpp)
 
 **Revision budget:** 3 min read · 6 min recall (reading included). Timed re-solve: 20 min.
 
+| Main approach | Time / auxiliary space | Read and trace |
+| --- | --- | --- |
+| [Multi-source BFS](./multi_source_bfs.md) — both saved functions | O(NM) / O(NM) | 3 min |
+
+**Core review:** problem/pitch, Concept and Mistakes (1 min), main guide (3 min), recall (2 min). Reading and tracing are included in these 6 minutes. First learning: 35 min.
+
 **Problem + Quick pitch:**
-Given an $N \times M$ grid of `0`s (water) and `1`s (land), return coordinates $(r, c)$ of a `0` cell whose distance to its closest `1` is maximized (return `{-1, -1}` if missing either).
-*Say out loud:* "Distance to a set is distance to the nearest element ($\min$), so we want $\arg\max_0 \min_1 d(0, 1)$. Multi-source BFS from all 1s reveals the most isolated 0 as the last reached cell in $\mathcal{O}(NM)$."
+Given a rectangular $N \times M$ binary grid, return a zero's coordinates maximizing its Manhattan distance to the closest `1`; missing either value returns `{-1, -1}`. `findFarthestZeroWithDetails` also returns distance, or `-1`.
+*Quick pitch:* "Seed all ones together; BFS discovers zeros by nearest-source distance. The last discovery maximizes that distance in O(NM)."
 
 ### 1. Concept — what knowledge applies?
-- **Multi-Source BFS**: Concentric outward traversal from multiple simultaneous sources in an unweighted grid.
+- **Multi-source BFS**: Expand together from all sources in an unweighted grid.
 - **Set Distance (Max-Min)**: Distance to set $S$ is $\min_{s \in S} d(u, s)$.
 
 ### 2. Framework — how do I recognize it?
 - Multiple sources, unit weights $\to$ BFS level order computes shortest paths without Dijkstra.
 - Maximize distance to nearest source $\to$ Max-min; expand outward from all 1s concurrently.
-- Locate target cell $(r, c)$ $\to$ Track the unvisited 0 reached in the final BFS layer.
+- Need coordinates $\to$ track the final discovered zero.
+
+**Hypothetical company stories:** Uber pickups, Meta caches, Google services, Amazon depots: find the location farthest from its nearest facility.
 
 ### 3. Form — which reusable solution shape?
 - **Pattern**: Multi-source BFS wavefront.
-- **Key Invariant**: Cells are reached via shortest paths from their nearest `1`. The last cell enqueued has the maximum shortest-distance.
+- **Invariant**: First arrival gives nearest-`1` distance; the final zero discovery maximizes it.
 - **Steps**:
   1. Enqueue all `1`s, count `0`s. If `q.empty() || zeroCount == 0`, return `{-1, -1}`.
   2. Process level by level (`sz = q.size()`), checking 4 cardinal neighbors.
-  3. For unvisited `0` neighbors: flip to `1`, set `lastZero = {nr, nc}`, and enqueue.
-  4. Return `lastZero` and layer depth.
+  3. For unvisited `0` neighbors: flip to `1`, set `farthestZero = {nr, nc}`, and enqueue.
+  4. Return `farthestZero`; the details version also returns `currentDist` after processing the final layer.
 
 ### 4. Tactics — what should I reuse elsewhere?
-- **Mark visited on push**: Prevents adjacent cells from re-enqueuing the same neighbor, avoiding an $\mathcal{O}(4^{NM})$ queue explosion.
+- **Mark visited on push**: Prevents duplicate queue entries and guarantees one discovery per cell.
 - **Simultaneous $t=0$ seed**: Enqueues all sources at once ($\mathcal{O}(NM)$ total time vs $\mathcal{O}(K \cdot NM)$).
-- **Track latest frontier cell**: Updating `lastZero` on valid pushes guarantees holding the farthest cell when BFS finishes.
+- **Track latest frontier cell**: Updating `farthestZero` on valid pushes retains a farthest cell when BFS finishes.
 
 ### 5. Mistakes & distinctions — what could go wrong?
 - **$\max_0 \max_1$ trap** $\to$ pairing 0 with farthest 1 fails; a 0 bordering a 1 has distance 1 despite distant 1s. Always minimize to closest 1 first.
-- **Degenerate grid** $\to$ all 0s or all 1s return `{-1, -1}`; guard with `q.empty() || zeroCount == 0`.
-- **Late visited marking** $\to$ marking on pop causes duplicate enqueuing; flip `grid[nr][nc] = 1` immediately on push.
-- **Layer counter offset** $\to$ starting at 0 causes an off-by-one; initialize `dist = -1` so layer 0 advances to 0.
+- **Edge cases to say aloud:** empty grid/first row, all zeros, or all ones return sentinel values; tied answers follow discovery order.
+- **Late marking / input reuse** $\to$ duplicates or lost original zeros; flip on push and copy the grid when needed.
+- **Layer counter offset** $\to$ initialize `currentDist = -1`, increment before each layer, and process the final queued cells.
 
-**Complexity:** $\mathcal{O}(NM)$ time (each cell entered $\le 1$ time; $4NM$ transitions) and $\mathcal{O}(NM)$ auxiliary space (queue holding wavefront perimeter).
+**Complexity:** O(NM) time and auxiliary space: one enqueue per cell, four neighbor checks, and a queue that can initially hold nearly every cell.
+
+**Round 2 / alternative trade-offs:** weights require shortest-path relaxation; obstacles require reachable path distance. Separate searches repeat work that multi-source BFS shares.
 
 **Recall check:**
 <details>
-<summary>1. Why is this max-min rather than max-max?</summary>
-Distance to "any 1" means distance to the closest 1; bordering a 1 means distance 1 regardless of distant 1s.
-</details>
+<summary>🗣️ Interviewer Asks — max-min, final cell, and early marking: why?</summary>
 
-<details>
-<summary>2. Why does the last pushed cell have maximum distance?</summary>
-BFS explores in non-decreasing distance order. The last reached 0 belongs to the deepest layer.
-</details>
+**🧑‍💻 The Real-Talk Pro Answer:**
 
-<details>
-<summary>3. Why mark visited on push instead of pop?</summary>
-Shared neighbors are enqueued repeatedly if not marked immediately, causing MLE.
+1. Nearest-source distance measures isolation; bordering a `1` means distance one despite distant sources.
+2. BFS discoveries have non-decreasing nearest-source distances; the final discovered zero is farthest.
+3. Flipping before enqueue prevents repeated discovery through another parent.
 </details>
