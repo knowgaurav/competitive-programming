@@ -18,7 +18,7 @@ note_read_min: 3
 first_learn_min: 30
 recall_min: 6
 solve_min: 20
-estimate_basis: "Prefix match state machine (DFA) tracking indices 0..3 of forbidden subsequence 'hard' with 2-way keep/delete choice in O(N) time"
+estimate_basis: "Four prefix-match states; complete review includes selected problem sections, three visual traces, and active recall"
 status: unassessed
 last_reviewed:
 next_review:
@@ -30,62 +30,64 @@ next_review:
 
 **Budgets:** read 3 min · complete review 6 min · first learning 30 min · timed re-solve 20 min.
 
-**Core review:** pitch, Concept, Form, and Mistakes (3 min), recall check (3 min). Total 6 minutes.
+| Approach | Time | Auxiliary space | Read + trace |
+| --- | --- | --- | --- |
+| [Memoized subsequence avoidance — main guide](./memoized_subsequence.md) | O(4N) | O(N) | 3 min |
 
-**Problem in plain English:** Given a string $s$ of length $N$ and an array $cost$ where removing $s[i]$ costs $cost[i]$, find the minimum total cost to delete characters so that `"hard"` does NOT appear as a subsequence in the remaining string.
+**Core review:** pitch, Concept, Form, and Mistakes (1 min), main guide including diagrams (3 min), recall (2 min). Total 6 minutes; reading and tracing are included, not added again.
 
-**Quick pitch:** “Model the 4 progress stages of `'h','a','r','d'` as a DFA; at each matching character, either pay its cost to delete it or advance the match state, pruning state 4 as invalid.”
+**Problem in plain English:** Delete characters from `s` at nonnegative `cost[i]` so the remaining string has no `hard` subsequence. Minimize the total deletion cost.
+
+**Quick pitch:** “Track how much of `hard` the kept characters match; delete the next matching character or advance, rejecting state 4.”
 
 ### 1. Concept — what knowledge applies?
 
-- **State Machine DP (DFA):** Collapsing exponential deletion combinations ($2^N$) into a bounded 4-state prefix matching variable `matchIdx` $\in \{0, 1, 2, 3\}$.
-- **Forbidden Terminal Pruning:** Any execution path that reaches `matchIdx == 4` completed `"hard"`; prune it by returning `INF`.
+**State machine DP:** Replace exponential deletion subsets with four valid prefix-match lengths. `matchIdx == 4` means the forbidden subsequence formed; return `INF`.
 
 ### 2. Framework — how do I recognize it?
 
-- Minimize cost to avoid a fixed target subsequence $\to$ Subsequence prevention DP.
-- Forbidden sequence has small fixed length ($M = 4$) $\to$ $O(N \cdot M)$ states instead of subset search.
-- Subsequence matching $\to$ Non-matching characters are harmless and never reset the match pointer (unlike substring KMP).
+- Fixed four-letter target → only four valid history states → O(4N) DP.
+- Subsequence → gaps preserve progress → mismatches never reset `matchIdx`.
+- Nonnegative deletion costs → deleting a nonmatch cannot improve the state → keep it free.
 
-**Hypothetical company stories:** Uber fraud sequence suppression, Meta content moderation filtering obfuscated profanity, Google query token sanitization in packet filters, Amazon bot review astroturfing prevention.
+**Company analogies, not interview claims:** Uber fraud-event suppression, Meta obfuscated-content filtering, Google query-token sanitization, Amazon bot-review sequence prevention.
 
 ### 3. Form — which reusable solution shape?
 
-**Invariant:** `dp[lvl][matchIdx]` stores the minimum deletion cost for suffix $s[lvl..N-1]$ given that prefix `"hard"[0..matchIdx-1]` has already been retained.
+**Invariant:** `helper(lvl, matchIdx)` returns minimum remaining cost for `s[lvl..N-1]`; `matchIdx` is the longest prefix of `hard` matched by the kept prefix.
 
-1. Allocate `dp[N + 1][4]` initialized to `-1`.
-2. Base cases: If `matchIdx >= 4`, return `INF` (forbidden state formed). If `lvl == N`, return `0` (string safely processed).
-3. Check cache: If `dp[lvl][matchIdx] != -1`, return cached result.
-4. If $s[lvl] == t[matchIdx]$: evaluate two choices:
-   - **Delete:** `helper(lvl + 1, matchIdx) + cost[lvl]` (pay cost, hold state).
-   - **Keep:** `helper(lvl + 1, matchIdx + 1)` (pay 0, advance state).
-   - Set `minCost = min(Delete, Keep)`.
-5. Else ($s[lvl] \ne t[matchIdx]$): character cannot advance the current match stage; keep it for free: `minCost = helper(lvl + 1, matchIdx)`.
-6. Return `dp[lvl][matchIdx] = minCost`.
+1. Reset the actual `dp[100100][4]` to `-1` per test case.
+2. Reject `matchIdx >= 4` **before** returning 0 for `lvl == N`.
+3. Reuse a cached pair when available.
+4. Match: minimize `cost[lvl] + helper(lvl+1, matchIdx)` versus `helper(lvl+1, matchIdx+1)`; otherwise use `helper(lvl+1, matchIdx)`.
+5. Cache and return.
+
+`haaxrd`, costs `[9,2,3,8,7,6]`: deleting both `a`s costs 5. Deleting only the cheapest `a` leaves another `hard` completion.
 
 ### 4. Tactics — what should I reuse elsewhere?
 
-- **Dual-action branch on matching tokens:** Pay cost to freeze progress, or accept token to advance state.
-- **Selective subsequence pass-through:** Irrelevant letters (or letters from earlier/later stages) bypass state changes without resetting history.
-- **Rolling state space reduction:** Since $dp[lvl]$ only depends on $lvl + 1$, tabulation can run in $O(1)$ auxiliary space using 4 scalars tracking min costs to avoid `"h"`, `"ha"`, `"har"`, and `"hard"`.
+- Matching token → pay to hold progress or keep to advance.
+- Same `(lvl, matchIdx)` → reuse suffix cost regardless of earlier payments.
+- Only the next position is needed → optional bottom-up rolling DP removes recursion and uses O(1) space.
 
 ### 5. Mistakes & distinctions — what could go wrong?
 
-- **64-bit integer overflow:** Total deletion cost can reach $N \times \max(cost) = 10^5 \times 10^9 = 10^{14}$. Always use `long long` and `INF = 1e18`. Initializing `minCost = 1e9` without 64-bit precision causes truncation bugs.
-- **Substring vs Subsequence:** Substrings require failure links on mismatch. Subsequences preserve progress across arbitrary intervening characters.
-- **Greedy deletion fallacy:** Greedily removing the cheapest matching letter can fail; a slightly costlier deletion earlier can simultaneously disconnect multiple future completions.
+- No `hard` subsequence → answer 0; deleting one repeated letter may leave another completion.
+- Last character completes `hard` → reject even at `lvl==N`; never index cache column 4.
+- Costs can total $10^{14}$ → use 64-bit values, already provided by this file’s macro. `minCost=1e9` is harmless here: both branches overwrite it.
+- Actual implementation limits: O(N) recursion depth can overflow the stack; `main` expects a leading test count. The cache has 100100 rows.
 
-**Complexity:** $O(N \cdot |t|) = O(N)$ time for $N \times 4$ states with $O(1)$ transitions. $O(N \cdot |t|) = O(N)$ auxiliary space for memoization table (reducible to $O(1)$ iterative space).
+**Complexity:** O(4N) reachable-state work and O(N) stack space. The fixed table occupies 400400 integer slots and is fully reset each case; generalized memo storage is O(4N).
 
-**Round 2 / alternative trade-offs:** Iterative rolling DP: Maintain 4 accumulator variables `h, a, r, d`. On `'h'`, $h += cost[i]$; on `'a'`, $a = \min(a + cost[i], h)$; on `'r'`, $r = \min(r + cost[i], a)$; on `'d'`, $d = \min(d + cost[i], r)$. Final answer is $d$. Multiple forbidden patterns generalize to Aho-Corasick DFA DP.
+**Round 2 / alternative trade-offs (optional):** Initialize `h,a,r,d` to 0: costs to prevent `h`, `ha`, `har`, `hard`. On the corresponding letter update `h += c`, `a=min(a+c,h)`, `r=min(r+c,a)`, or `d=min(d+c,r)`; answer `d`. This is an unimplemented comparison. Multiple forbidden subsequences need combined progress states; Aho–Corasick instead handles forbidden substrings.
 
 **Recall check:**
 <details>
-<summary>🗣️ Interviewer Asks — why non-matching characters don't reset state, and how to reach O(1) space?</summary>
+<summary>🗣️ Interviewer Asks — recognition, invariant, and biggest trap?</summary>
 
 **🧑‍💻 The Real-Talk Pro Answer:**
 
-1. In subsequence matching, characters do not need to be contiguous. Intervening letters cannot destroy an already preserved prefix, so non-matching characters are safely ignored without resetting `matchIdx`.
-2. When $s[lvl] == t[matchIdx]$, we branch: either pay $cost[lvl]$ to eliminate this character and maintain our current match distance, or take it for free and advance one step closer to danger.
-3. Tabulate iteratively: maintaining 4 scalar variables tracking the minimum cost to prevent prefixes `"h"`, `"ha"`, `"har"`, `"hard"` yields $O(1)$ auxiliary memory.
+1. **Why four states?** Only the longest matched prefix matters; gaps cannot erase it.
+2. **What is cached?** Remaining deletion cost, excluding earlier payments.
+3. **Why reject first?** `helper(N,4)` already formed `hard` and must return `INF`.
 </details>
