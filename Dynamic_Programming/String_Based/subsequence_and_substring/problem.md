@@ -24,7 +24,14 @@ next_review:
 
 [Home](../../../Study_Home.md) · [Dynamic Programming](../../../Topics/Dynamic_Programming.md) · [State machine DP](../../../Patterns/state_machine_dp.md) · [Source](./solution.cpp)
 
-**Budgets:** read/trace 3 min · complete review 8 min (includes reading) · first learning 55 min · timed re-solve 35 min. Review: read 3 min, explain states 3 min, recall 2 min.
+**Budgets:** this sheet 3 min · complete review 8 min · first learning 55 min · timed re-solve 35 min. Core review: Pitch/Concept/Mistakes 1 min, main guide including diagrams 4 min, active recall 3 min. Reading is included; comparisons are optional.
+
+| Visual guide | DP time / auxiliary space | Read + trace |
+| --- | --- | --- |
+| [rec4: substring fallback — main](./substring_fallback.md) | O(n) / O(n) | 4 min |
+| [rec1: subsequence recursion — optional](./subsequence_recursion.md) | O(n) / O(n) | 3 min |
+| [rec2: rolling subsequence — optional](./rolling_subsequence.md) | O(n) / O(1) | 3 min |
+| [rec3: bitmask pitfalls — optional](./bitmask_pitfalls.md) | Undefined behavior; see guide | 3 min |
 
 **Problem in plain English:** Given nonnegative `n`, count length-`n` binary strings avoiding `0100`, separately as a subsequence and as a contiguous substring. The file specifies neither input bounds nor an output modulus; its four output lines compare approaches, with a defective third implementation.
 
@@ -44,14 +51,7 @@ next_review:
 
 ### 3. Form — which reusable solution shape?
 
-**State machine DP**, four implementations:
-
-| Function | State / transition | Trade-off |
-| --- | --- | --- |
-| `rec1` | `(level,match)`: remaining completions; stay or advance | Memoized subsequence count |
-| `rec2` | `a,b,c,d`: prefix counts for matches 0–3 | Rolling subsequence count |
-| `rec3` | Last three bits plus length | Intended substring mask; defective |
-| `rec4` | Longest suffix equal to `"",0,01,010` | Memoized substring count |
+**State machine DP:** `rec1`/`rec2` avoid subsequences; `rec3`/`rec4` avoid substrings. The guides trace their different state meanings.
 
 1. Start with one empty prefix in state 0.
 2. Subsequence: exactly one bit advances; the other stays. Reject match 4 before accepting `level==n`.
