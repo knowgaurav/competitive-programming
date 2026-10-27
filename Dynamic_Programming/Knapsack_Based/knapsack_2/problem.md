@@ -28,6 +28,10 @@ next_review:
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 40 min · timed re-solve 25 min.
 
+| Visual guide | DP time / auxiliary space | Read + trace |
+| --- | --- | --- |
+| [Value-state DP: state inversion & feasibility scan — main](./value_state_dp.md) | $\mathcal{O}(N \cdot \sum V)$ / $\mathcal{O}(N \cdot \sum V)$ | 4 min |
+
 **Problem in plain English:** Given $N$ items with weight $w_i$ and value $v_i$, find the maximum total value with total weight at most $W$. Here $W \le 10^9$, while $N \le 100$ and $v_i \le 1000$ (total value $\le 10^5$).
 
 **Quick pitch — 🧑‍💻 The Real-Talk Pro Answer:** “When capacity $W$ is up to $10^9$, standard $O(N \cdot W)$ DP crashes. Because total value is bounded by $10^5$, invert the state: compute the minimum weight needed for each exact value, then pick the largest value requiring weight $\le W$.”
