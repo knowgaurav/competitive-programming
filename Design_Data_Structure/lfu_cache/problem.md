@@ -28,6 +28,10 @@ next_review:
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 45 min · timed re-solve 30 min.
 
+| Visual guide | Time / Space | Read + trace |
+| --- | --- | --- |
+| [Dual-Map DLL — main](./dual_map_dll.md) | $\mathcal{O}(1)$ / $\mathcal{O}(\text{cap})$ | 4 min |
+
 **Problem in plain English:** Design a data structure that implements a Least Frequently Used (LFU) cache with a fixed `capacity`. Support `get(key)` and `put(key, value)` in average $\mathcal{O}(1)$ time. When capacity is reached, invalidate and evict the least frequently accessed key; if frequencies tie, evict the least recently used (LRU) among them.
 
 **Quick pitch — 🧑‍💻 The Real-Talk Pro Answer:** “A single priority queue gives $\mathcal{O}(\log N)$, which fails the $\mathcal{O}(1)$ interview bar. Instead, pair two hash maps: `cache` maps `key` to `{freq, iterator}` for instantaneous node access, while `freqs` maps `freq` to a doubly linked list of `{key, val}` maintaining recency order (`front` is LRU, `back` is MRU). A single scalar `min_freq` tracks the global floor, resetting to 1 on new insertions and incrementing only when a lone bucket empties during promotion.”
@@ -89,3 +93,4 @@ Maintain two tables and a scalar:
 2. **Why does a new `put()` unconditionally set `min_freq = 1`?** Every newly inserted key begins with access count 1. Thus, bucket 1 is guaranteed populated, making 1 the new global minimum frequency regardless of prior state.
 3. **What is the penalty of `unordered_map` bucket fragmentation?** Dynamic node allocation in `std::list` causes pointer chasing and cache misses. In high-performance systems, an intrusive doubly linked list over a pre-allocated contiguous slab array eliminates heap overhead.
 </details>
+
