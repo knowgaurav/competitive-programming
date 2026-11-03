@@ -28,6 +28,10 @@ next_review:
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 40 min · timed re-solve 25 min.
 
+| Visual guide | Time / Space | Read + trace |
+| --- | --- | --- |
+| [Trie Top-3 Cache — main](./trie_top3_cache.md) | $\mathcal{O}(1)$ / $\mathcal{O}(N \cdot L \cdot K)$ | 4 min |
+
 **Problem in plain English:** Return top 3 historical sentences matching active prefix, ordered by frequency descending, then ASCII ascending. Typing `'#'` completes the sentence, increments frequency, and resets the session.
 
 **Quick pitch — 🧑‍💻 The Real-Talk Pro Answer:** “Subtree DFS per keystroke costs $\mathcal{O}(V+E)$, causing typing lag. Maintain a persistent cursor and cache pre-ranked `top_3` lists in Trie nodes. Keystrokes advance the cursor in $\mathcal{O}(1)$ time and return the cache directly. On `'#'`, insert in $\mathcal{O}(L \cdot K \log K)$ time, updating ancestor caches.”
@@ -84,3 +88,4 @@ Maintain TrieNode (children, top_3), freq table, and cursor state (curr_node, cu
 2. **What happens on an unknown prefix?** `curr_node` becomes `nullptr` and returns `{}` immediately. Buffer `curr_s` accumulates until `'#'` inserts the phrase from root.
 3. **How to optimize memory in production?** Replace `vector<string>` with 32-bit integer IDs resolved through a global lookup table.
 </details>
+
