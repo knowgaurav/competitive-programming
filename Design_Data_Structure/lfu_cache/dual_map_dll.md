@@ -77,3 +77,4 @@ The new entry becomes `back` (MRU) in its bucket, safe from immediate eviction.
 | What two maps does LFU cache store? | `cache`: key→{freq, iter}; `freqs`: freq→DLL of {key,val}. |
 | When does `min_freq` increment vs reset? | Increments by 1 when the current min bucket empties during `get`; resets to 1 on every new `put`. |
 | Why is eviction O(1)? | Victim is always `freqs[min_freq].front()` — no search needed. |
+
