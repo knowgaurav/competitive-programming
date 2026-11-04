@@ -29,6 +29,10 @@ next_review:
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 20 min · timed re-solve 15 min.
 
+| Visual guide | Time / Space | Read + trace |
+| --- | --- | --- |
+| [Reverse Offline Processing — main](./reverse_offline_queries.md) | $\mathcal{O}(q)$ / $\mathcal{O}(n)$ | 4 min |
+
 **Problem in plain English:** Given an $n \times n$ zero matrix and $q$ queries $[type, index, val]$ where $type = 0$ sets row $index$ to $val$ and $type = 1$ sets column $index$ to $val$, return the final sum of all elements.
 
 **Quick pitch — 🧑‍💻 The Real-Talk Pro Answer:** “Forward simulation takes $\mathcal{O}(q \cdot n)$ time and TLEs from overwrite churn. Reversing the query sequence reveals each line's final state on first encounter: an unseen row contributes $val$ to $n - \text{seen\_cols}$ cells, while earlier writes to it are dead writes skipped in $\mathcal{O}(1)$. This yields an optimal $\mathcal{O}(q)$ time and $\mathcal{O}(n)$ space solution.”
@@ -92,3 +96,4 @@ Reverse query sweep with dual boolean trackers.
 3. **Where can overflow occur?**
    A single query adds up to $10^9$, but cumulative sum can reach $10^{13}$, requiring `long long`.
 </details>
+
