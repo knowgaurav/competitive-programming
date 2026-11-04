@@ -29,97 +29,100 @@
       <polygon points="0 0, 10 3.5, 0 7" fill="#9ca3af" />
     </marker>
   </defs>
-  <g fill="#1e1e1e" font-size="28" font-weight="700">
+  <g fill="#0f172a" font-size="28" font-weight="700">
     <text x="50" y="63.8">The 2-Core Invariant: Tree Collapse vs. Cycle Resilience</text>
   </g>
-  <g fill="#4b5563" font-size="18" font-weight="700">
-    <text x="50" y="95.3">Why Kahn's leaf-peeling prunes all tree branches but can NEVER enter the cycle</text>
+  <g fill="#475569" font-size="18" font-weight="700">
+    <text x="50" y="95.3">Why Kahn's leaf-peeling completely strips external trees but can never prune a cycle node</text>
   </g>
-  <g fill="#b91c1c" font-size="22" font-weight="700">
-    <text x="60" y="158.7">A. Finite Tree Branch: Inevitable Cascade</text>
+  <path d="M 600 130 L 600 860" fill="none" stroke="#e2e8f0" stroke-width="2"  stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="#b91c1c" font-size="20" font-weight="700">
+    <text x="50" y="147">A. Finite Tree Branch: Domino Leaf Cascade</text>
   </g>
-  <g fill="#64748b" font-size="16" font-weight="500">
-    <text x="60" y="188.6">Every finite branch must terminate at leaves (deg=1)</text>
+  <path d="M 130 250 L 240 340" fill="none" stroke="#ef4444" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 130 490 L 240 370" fill="none" stroke="#ef4444" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 300 370 L 400 490" fill="none" stroke="#ca8a04" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="132" cy="252" rx="32" ry="32" fill="#fee2e2" stroke="#ef4444" stroke-width="3" opacity="1" />
+  <g fill="#ef4444" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="132" y="256.2">5</text>
   </g>
-  <ellipse cx="122" cy="292" rx="32" ry="32" fill="#ffd8a8" stroke="#d97706" stroke-width="3" opacity="1" />
-  <g fill="#d97706" font-size="22" font-weight="600" text-anchor="middle">
-    <text x="122" y="295.84999999999997">5</text>
+  <path d="M 114 234 L 150 270" fill="none" stroke="#dc2626" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 150 234 L 114 270" fill="none" stroke="#dc2626" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="#ef4444" font-size="16" font-weight="500">
+    <text x="85" y="303.6">deg = 1</text>
   </g>
-  <g fill="#d97706" font-size="16" font-weight="500">
-    <text x="75" y="343.6">deg=1</text>
+  <ellipse cx="132" cy="492" rx="32" ry="32" fill="#fee2e2" stroke="#ef4444" stroke-width="3" opacity="1" />
+  <g fill="#ef4444" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="132" y="496.2">6</text>
   </g>
-  <ellipse cx="122" cy="452" rx="32" ry="32" fill="#ffd8a8" stroke="#d97706" stroke-width="3" opacity="1" />
-  <g fill="#d97706" font-size="22" font-weight="600" text-anchor="middle">
-    <text x="122" y="455.84999999999997">6</text>
+  <path d="M 114 474 L 150 510" fill="none" stroke="#dc2626" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 150 474 L 114 510" fill="none" stroke="#dc2626" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="#ef4444" font-size="16" font-weight="500">
+    <text x="85" y="543.6">deg = 1</text>
   </g>
-  <g fill="#d97706" font-size="16" font-weight="500">
-    <text x="75" y="503.6">deg=1</text>
+  <ellipse cx="272" cy="372" rx="32" ry="32" fill="#fee2e2" stroke="#ef4444" stroke-width="3" opacity="1" />
+  <g fill="#ef4444" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="272" y="376.2">4</text>
   </g>
-  <ellipse cx="292" cy="372" rx="32" ry="32" fill="#ffc9c9" stroke="#dc2626" stroke-width="3" opacity="1" />
-  <g fill="#dc2626" font-size="22" font-weight="600" text-anchor="middle">
-    <text x="292" y="375.84999999999997">4</text>
+  <path d="M 254 354 L 290 390" fill="none" stroke="#dc2626" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 290 354 L 254 390" fill="none" stroke="#dc2626" stroke-width="3"  stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="#ef4444" font-size="16" font-weight="500">
+    <text x="225" y="423.6">deg: 3-&gt;1</text>
   </g>
-  <g fill="#dc2626" font-size="16" font-weight="500">
-    <text x="245" y="423.6">deg: 3-&gt;2-&gt;1</text>
-  </g>
-  <ellipse cx="462" cy="512" rx="32" ry="32" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
-  <g fill="#16a34a" font-size="22" font-weight="600" text-anchor="middle">
-    <text x="462" y="515.85">Node</text>
+  <ellipse cx="432" cy="492" rx="32" ry="32" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
+  <g fill="#16a34a" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="432" y="496.2">3</text>
   </g>
   <g fill="#16a34a" font-size="16" font-weight="500">
-    <text x="415" y="563.6">deg: 3-&gt;2</text>
+    <text x="385" y="543.6">deg: 3-&gt;2 (STOPS)</text>
   </g>
   <g fill="#334155" font-size="16" font-weight="500">
-    <text x="60" y="603.6">Step 1: Leaves 5 &amp; 6 pruned (deg=1).</text>
+    <text x="50" y="633.6">1. Leaves 5 &amp; 6 pruned -&gt; Node 4 degree drops 3 -&gt; 1.</text>
   </g>
   <g fill="#334155" font-size="16" font-weight="500">
-    <text x="60" y="633.6">Step 2: Node 4 loses 2 neighbors -&gt; deg becomes 1.</text>
+    <text x="50" y="673.6">2. Node 4 now has deg == 1 -&gt; Enters queue and pruned.</text>
   </g>
   <g fill="#15803d" font-size="16" font-weight="500">
-    <text x="60" y="663.6">Step 3: Node 4 pruned -&gt; Node 3 degree drops to 2 (STOPS!).</text>
+    <text x="50" y="713.6">3. Cycle Node 3 degree drops 3 -&gt; 2 -&gt; CANNOT ENTER QUEUE!</text>
   </g>
-  <g fill="#15803d" font-size="22" font-weight="700">
-    <text x="640" y="158.7">B. Cycle Loop: Degree &gt;= 2 Resilience</text>
+  <g fill="#15803d" font-size="20" font-weight="700">
+    <text x="640" y="147">B. Cycle Loop: Degree &gt;= 2 Resilience Shield</text>
   </g>
-  <g fill="#64748b" font-size="16" font-weight="500">
-    <text x="640" y="188.6">Every node on the loop has 2 internal cycle edges</text>
+  <path d="M 880 270 L 770 440" fill="none" stroke="#16a34a" stroke-width="5"  stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 770 470 L 960 470" fill="none" stroke="#16a34a" stroke-width="5"  stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 960 440 L 880 270" fill="none" stroke="#16a34a" stroke-width="5"  stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="882" cy="272" rx="32" ry="32" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
+  <g fill="#16a34a" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="882" y="276.2">1</text>
   </g>
-  <ellipse cx="886" cy="276" rx="36" ry="36" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
-  <g fill="#16a34a" font-size="26" font-weight="600" text-anchor="middle">
-    <text x="886" y="280.55">1</text>
+  <g fill="#16a34a" font-size="16" font-weight="500">
+    <text x="852" y="323.6">deg = 2</text>
+  </g>
+  <ellipse cx="772" cy="472" rx="32" ry="32" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
+  <g fill="#16a34a" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="772" y="476.2">2</text>
+  </g>
+  <g fill="#16a34a" font-size="16" font-weight="500">
+    <text x="742" y="523.6">deg = 2</text>
+  </g>
+  <ellipse cx="992" cy="472" rx="32" ry="32" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
+  <g fill="#16a34a" font-size="24" font-weight="600" text-anchor="middle">
+    <text x="992" y="476.2">3</text>
+  </g>
+  <g fill="#16a34a" font-size="16" font-weight="500">
+    <text x="962" y="523.6">deg = 2</text>
+  </g>
+  <rect x="640" y="570" width="500" height="160" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
+  <g fill="#15803d" font-size="18" font-weight="700">
+    <text x="665" y="605.3">The Degree Lower Bound Equation:</text>
+  </g>
+  <g fill="#0f172a" font-size="16" font-weight="500">
+    <text x="665" y="638.6">deg(u) = (2 internal cycle edges) + (tree edges &gt;= 0)</text>
   </g>
   <g fill="#15803d" font-size="16" font-weight="500">
-    <text x="830" y="331.6">deg: 2 (internal)</text>
-  </g>
-  <ellipse cx="766" cy="476" rx="36" ry="36" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
-  <g fill="#16a34a" font-size="26" font-weight="600" text-anchor="middle">
-    <text x="766" y="480.55">2</text>
-  </g>
-  <g fill="#15803d" font-size="16" font-weight="500">
-    <text x="710" y="531.6">deg: 2 (internal)</text>
-  </g>
-  <ellipse cx="1006" cy="476" rx="36" ry="36" fill="#b2f2bb" stroke="#16a34a" stroke-width="3" opacity="1" />
-  <g fill="#16a34a" font-size="26" font-weight="600" text-anchor="middle">
-    <text x="1006" y="480.55">3</text>
-  </g>
-  <g fill="#15803d" font-size="16" font-weight="500">
-    <text x="950" y="531.6">deg: 2 (internal)</text>
-  </g>
-  <rect x="640" y="570" width="510" height="110" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#166534" font-size="18" font-weight="700">
-    <text x="660" y="600.3">The Degree Lower Bound Equation:</text>
-  </g>
-  <g fill="#15803d" font-size="16" font-weight="500">
-    <text x="660" y="628.6">deg(u) = (internal cycle edges = 2) + (tree edges &gt;= 0) &gt;= 2</text>
+    <text x="665" y="668.6">Even if all tree edges are pruned: deg(u) = 2 &gt;= 2</text>
   </g>
   <g fill="#166534" font-size="16" font-weight="500">
-    <text x="660" y="658.6">Even when tree edges = 0, deg(u) is exactly 2 -&gt; NEVER enters queue!</text>
-  </g>
-  <rect x="50" y="740" width="1110" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" opacity="1" filter="url(#card-shadow)" />
-  <g fill="#1d4ed8" font-size="18" font-weight="700">
-    <text x="75" y="770.3">Silent Whiteboard Argument: Partitioning Vertices with Zero Guesswork</text>
-  </g>
-  <g fill="#1e40af" font-size="16" font-weight="500">
-    <text x="75" y="798.6">Kahn's degree-peeling is an exact topological separator for undirected graphs: every tree node drops to degree 1 and gets excised; every cycle node preserves degree 2.</text>
+    <text x="665" y="698.6">Conclusion: Cycle nodes NEVER hit deg == 1 -&gt; Immune to peeling!</text>
   </g>
 </svg>

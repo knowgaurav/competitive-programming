@@ -83,3 +83,4 @@ estimate_basis: "Trace 3 Excalidraw diagrams for Kahn leaf-peeling, multi-source
 | **How does Kahn's isolate the cycle?** | Prune degree-1 leaves; branches collapse while cycle nodes retain degree $\ge 2$. |
 | **Why multi-source BFS in $\mathcal{O}(n)$?** | Seeding all cycle nodes at distance 0 visits each edge once. |
 | **Why prefer Kahn's over DFS?** | Iterative and stack-safe; avoids recursion overflow and parent guards. |
+
