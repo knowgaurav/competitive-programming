@@ -39,7 +39,7 @@ next_review:
 
 ### 1. Concept — what knowledge applies?
 
-**Boundary Transformation & Invariant Cancellation:** Internal elements contribute zero cost. Total cost reduces to fixed endpoints plus the sum of $k-1$ adjacent split pairs.
+**Parentheses Regrouping & Boundary Decoupling:** For any split, summing bag endpoints $(w[0] + w[c_1]) + (w[c_1+1] + w[c_2]) + \dots$ regroups into $w[0] + (w[c_1] + w[c_1+1]) + \dots + w[N-1]$. The base bill $(w[0] + w[N-1])$ is fixed; each wall simply adds the price tag of its two touching marbles.
 
 ### 2. Framework — how do I recognize it?
 
@@ -47,7 +47,7 @@ next_review:
 - Segment cost depends only on endpoints $\to$ cut $(i, i+1)$ contributes $weights[i] + weights[i+1]$.
 - Difference between extremes $\to$ base endpoints cancel; select top-$(k-1)$ vs bottom-$(k-1)$ pair sums.
 
-**Analogies:** 🚗 **Uber / Amazon:** Route split across $k$ drivers; transfer fees occur strictly at handover points $(i, i+1)$.
+**Analogies:** 🏷️ **Store Shelf:** The $N-1$ split slots are a shelf of price tags. Making $k$ bags means buying $k-1$ walls. 🚗 **Uber / Amazon:** Route split across $k$ drivers; transfer fees occur strictly at handover points $(i, i+1)$.
 
 ### 3. Form — which reusable solution shape?
 

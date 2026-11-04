@@ -2,7 +2,7 @@
 title: "Put Marbles in Bags — Partition Cut Greedy"
 aliases:
   - "Put Marbles in Bags visual guide"
-  - "Boundary cuts visual trace"
+  - "Store shelf and wall prices visual trace"
 type: approach
 topic: greedy
 patterns:
@@ -14,7 +14,7 @@ tags:
 parent_problem: "[[Greedy/put_marbels_in_the_bag/problem]]"
 approach: partition_cut_greedy
 note_read_min: 4
-estimate_basis: "3 diagrams tracing boundary expansion, greedy extreme selection, and endpoint cancellation on weights=[1,3,5,2,4]"
+estimate_basis: "3 diagrams tracing parentheses regrouping, store shelf wall prices, and base bill cancellation on weights=[2,4,1,6,3,5]"
 ---
 
 # Put Marbles in Bags — Partition Cut Greedy
@@ -27,47 +27,49 @@ estimate_basis: "3 diagrams tracing boundary expansion, greedy extreme selection
 
 ### Recognition
 
-- **Concept:** Boundary transformation — internal subarray elements cancel out.
-- **Framework:** $k$ contiguous bags $\to$ $k-1$ cuts. Cut $(i, i+1)$ adds $w[i] + w[i+1]$.
-- **Form:** Sort adjacent pair sums; take difference of top and bottom $k-1$ cuts.
+- **Concept:** Boundary transformation — internal elements cancel; score reduces to fixed base bill plus chosen wall prices.
+- **Framework:** $k$ contiguous bags $\to$ buy $k-1$ walls. Each wall between $i$ and $i+1$ costs $w[i] + w[i+1]$.
+- **Form:** Form shelf of $N-1$ wall prices, sort, and subtract $k-1$ cheapest from $k-1$ dearest.
 
 ### Visual trace
 
-**Worked example:** $weights = [1, 3, 5, 2, 4]$, $k = 3$ bags ($k-1 = 2$ cuts). Watch contiguous partitioning decouple into independent pair sums.
+**Worked example:** $weights = [2, 4, 1, 6, 3, 5]$, $k = 3$ bags ($k-1 = 2$ walls).
 
-#### 1. Boundary cuts and endpoint expansion
+#### 1. Every split has the exact same structure
 
-![Boundary cuts and pair-sum expansion](./assets/partition_cuts_boundary_expansion.svg)
+![Every split has the exact same structure](./assets/partition_cuts_boundary_expansion.svg)
 
-1. $w[0]=1$ and $w[4]=4$ are fixed endpoints across all partitions.
-2. Cut $(i, i+1)$ ends one bag and starts the next, adding $w[i] + w[i+1]$.
-3. Candidate cut costs: $4, 8, 7, 6$.
+1. For bags $[2, 4], [1, 6], [3, 5]$, add each bag's start and end:
+   $$\text{Total Score} = (2 + 4) + (1 + 6) + (3 + 5)$$
+2. Move parentheses without changing number order:
+   $$\text{Total Score} = 2 + (4 + 1) + (6 + 3) + 5 = (2 + 5) + \text{Wall}_1 + \text{Wall}_2$$
+3. $w[0]=2$ and $w[5]=5$ are fixed outer marbles. Each wall costs the sum of its two touching marbles: $(4 + 1 = 5)$ and $(6 + 3 = 9)$.
 
-**Invariant:** Partitioning into $k$ bags reduces to choosing $k-1$ adjacent pair sums.
+**Invariant:** $\text{Total Bill} = \text{base bill } (w[0] + w[N-1]) + \sum \text{chosen wall prices}$.
 
-#### 2. Min vs Max greedy cut selection
+#### 2. The store shelf: picking 2 largest and 2 smallest
 
-![Greedy extreme cut selection](./assets/partition_min_max_selection.svg)
+![The store shelf: buying k-1 walls](./assets/partition_min_max_selection.svg)
 
-1. Sorted cuts: $[4, 6, 7, 8]$ ($k-1 = 2$ cuts needed).
-2. **Min score:** Pick 2 smallest ($4, 6$) $\to$ bags $[1], [3,5,2], [4]$, cost 15.
-3. **Max score:** Pick 2 largest ($7, 8$) $\to$ bags $[1,3], [5], [2,4]$, cost 20.
+1. The 5 slots form a store shelf with sorted price tags: $[5, 6, 7, 8, 9]$. Base bill is $2 + 5 = 7$.
+2. To make $k = 3$ bags, buy $k - 1 = 2$ walls from the shelf ($k = 4$ requires 3 walls).
+3. **Goal A (Max):** Buy 2 dearest tags ($8, 9$) $\to \text{bill} = 7 + 8 + 9 = 24$.
+4. **Goal B (Min):** Buy 2 cheapest tags ($5, 6$) $\to \text{bill} = 7 + 5 + 6 = 18$.
 
-**Invariant:** Independent cut choices make greedy extreme selection optimal.
+**Invariant:** Independent wall prices make greedy extreme selection optimal.
 
-#### 3. Invariant cancellation and net difference
+#### 3. Goal C: base bill cancels out
 
-![Endpoint cancellation and net difference](./assets/partition_differential_cancellation.svg)
+![Goal C: base bill cancels out](./assets/partition_differential_cancellation.svg)
 
-1. Base endpoints $w[0] + w[4] = 5$ appear in both sums.
-2. In $\max - \min$, base endpoints cancel: $5 - 5 = 0$.
-3. Net difference: $(7 + 8) - (4 + 6) = 15 - 10 = 5$.
+1. $\text{Goal A} - \text{Goal B} = (7 + 8 + 9) - (7 + 5 + 6) = (8 + 9) - (5 + 6) = 6$.
+2. The base bill of 7 cancels out identically; the difference depends strictly on the chosen wall prices.
 
 ### Tactics & mistakes
 
-- **Cancel Baseline Terms:** Fixed endpoints appear in all configurations and drop out in differences.
-- **64-Bit Sums:** Boundary sums exceed 32-bit limits; accumulate in `long long`.
-- **Linear Scaling:** Use `nth_element` to select extreme cuts in $\mathcal{O}(N)$ time.
+- **The Regrouping Trick:** $(a+b)+(c+d) \to a+(b+c)+d$ isolates boundary wall costs.
+- **64-Bit Sums:** Wall prices reach $2 \cdot 10^9$; accumulate in `long long`.
+- **Linear Scaling:** Use `nth_element` to select extreme tags in $\mathcal{O}(N)$ time.
 
 **Cost:** $\mathcal{O}(N \log N)$ time, $\mathcal{O}(N)$ auxiliary space.
 
@@ -75,6 +77,6 @@ estimate_basis: "3 diagrams tracing boundary expansion, greedy extreme selection
 
 | Prompt | Short answer |
 | --- | --- |
-| Why adjacent pairs? | Cut $(i, i+1)$ terminates bag $i$ and starts bag $i+1$. |
-| Why do endpoints vanish? | $w[0] + w[N-1]$ is identical in all partitions and cancels. |
-| Why is greedy valid? | Cuts are independent; adjacent cuts form valid size-1 bags. |
+| What is a "wall price"? | Sum $w[i] + w[i+1]$ of the two marbles touching the cut. |
+| Why does base bill cancel? | $w[0] + w[N-1]$ is identical in all splits and drops out in subtraction. |
+| How many walls for $k$ bags? | Exactly $k - 1$ walls from the shelf of $N - 1$ tags. |
