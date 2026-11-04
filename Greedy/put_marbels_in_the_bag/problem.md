@@ -29,6 +29,10 @@ next_review:
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 25 min · timed re-solve 15 min.
 
+| Visual guide | Time / Space | Read + trace |
+| --- | --- | --- |
+| [Partition Cut Greedy — main](./partition_cut_greedy.md) | $\mathcal{O}(N \log N)$ / $\mathcal{O}(N)$ | 4 min |
+
 **Problem in plain English:** Partition $N$ marbles into $k$ contiguous non-empty bags. Bag $[i, j]$ costs $weights[i] + weights[j]$. Score is the sum of all bag costs. Return $\max(\text{score}) - \min(\text{score})$.
 
 **Quick pitch — 🧑‍💻 The Real-Talk Pro Answer:** “Partitioning into $k$ bags requires choosing $k-1$ cuts. Endpoints `weights[0]` and `weights[N-1]` appear in every valid partition. A cut between $i$ and $i+1$ adds $weights[i] + weights[i+1]$ to the total cost because $i$ ends one bag and $i+1$ starts the next. Because cut choices are mutually independent, baseline endpoints cancel out, and the score difference is simply the sum of the $k-1$ largest adjacent pair sums minus the $k-1$ smallest adjacent pair sums, running in $\mathcal{O}(N \log N)$ time.”
@@ -89,3 +93,4 @@ Greedy pair-sum sorting over boundary transitions.
 3. **How do you achieve $\mathcal{O}(N)$ time?**
    Use `nth_element` twice on pair sums to isolate the $k-1$ extreme elements without full sorting.
 </details>
+
