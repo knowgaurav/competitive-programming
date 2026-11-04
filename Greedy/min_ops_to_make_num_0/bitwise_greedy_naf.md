@@ -75,3 +75,4 @@ estimate_basis: "3 diagrams tracing carry ripple, isolated subtract, and final c
 | When do you add vs subtract? | Add if left neighbor is set (cluster `...11`); subtract if clear (isolated `...01`). |
 | Why does adding help on clusters? | Carry ripple clears $k$ bits and sets 1 higher bit — collapses $k$ subtracts into 1 add + 1 subtract. |
 | What is the biggest trap? | Treating every bit independently (subtract-only = popcount) misses the cluster-collapsing optimization. |
+
