@@ -25,9 +25,13 @@ next_review:
 
 # String Compression
 
-[Home](../../Study_Home.md) · [Two Pointers](../../Topics/Two_Pointers.md) · [Source](./solution.cpp)
+[Home](../../Study_Home.md) · [Two Pointers](../../Topics/Two_Pointers.md) · [Visual guide](./read_write_pointers.md) · [Source](./solution.cpp)
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 20 min · timed re-solve 15 min.
+
+| Visual guide | Time / Space | Read + trace |
+| --- | --- | --- |
+| [Read-Write Pointers — main](./read_write_pointers.md) | $\mathcal{O}(N)$ / $\mathcal{O}(1)$ | 4 min |
 
 **Problem in plain English:** Compress character array `chars` in-place via run-length encoding. For each consecutive group of repeating characters, write the character followed by its count if $> 1$. Return the new length using $\mathcal{O}(1)$ auxiliary space.
 
@@ -94,3 +98,4 @@ Two-pointer read-write scan with chunk jumping.
 3. **What if all characters are unique?**
    Every run has length 1. No counts are added; $res == i$, returning $N$ untouched.
 </details>
+
