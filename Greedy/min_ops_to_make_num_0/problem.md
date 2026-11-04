@@ -29,6 +29,10 @@ next_review:
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 25 min · timed re-solve 15 min.
 
+| Visual guide | Time / Space | Read + trace |
+| --- | --- | --- |
+| [Bitwise Greedy NAF — main](./bitwise_greedy_naf.md) | $\mathcal{O}(\log n)$ / $\mathcal{O}(1)$ | 4 min |
+
 **Problem in plain English:** Given a positive integer $n$, you can add or subtract any power of 2 ($2^i$ where $i \ge 0$) at each step. Return the minimum number of operations to reduce $n$ to 0.
 
 **Quick pitch — 🧑‍💻 The Real-Talk Pro Answer:** “This is the signed binary representation problem known as canonical Non-Adjacent Form (NAF). In binary, a contiguous block of $k$ ones ($k \ge 2$) can be collapsed via a single addition at the lowest set bit: adding $2^i$ triggers a ripple carry that replaces $k$ ones with a single 1 at position $i+k$. If the lowest set bit is isolated, subtracting $2^i$ clears it in one step. Scanning from right to left greedily makes the optimal choice in $\mathcal{O}(\log n)$ time and $\mathcal{O}(1)$ auxiliary space.”
