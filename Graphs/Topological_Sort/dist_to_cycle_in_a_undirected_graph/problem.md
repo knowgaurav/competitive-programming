@@ -30,6 +30,10 @@ next_review:
 
 **Budgets:** this sheet 3 min · complete review 6 min · first learning 35 min · timed re-solve 20 min.
 
+| Implemented approach | Visual guide / reading budget | Code reference | Time / auxiliary space | Mental complexity |
+| :--- | :--- | :--- | :--- | :--- |
+| `Undirected Kahn Peeling + Multi-Source BFS` | [Kahn & Multi-Source BFS guide](./kahn_multisource_bfs.md) · 5 min | [solution.cpp](./solution.cpp) | $\mathcal{O}(n)$ / $\mathcal{O}(n)$ | Moderate — Two-phase topological pruning and wavefront expansion |
+
 **Problem in plain English:** Given a connected undirected graph of $n$ nodes and $n$ edges with exactly one cycle, return the shortest distance from each node to any node on the cycle.
 
 **Quick pitch — 🧑‍💻 The Real-Talk Pro Answer:** “A connected graph with $n$ nodes and $n$ edges is a pseudotree (one cycle with attached trees). Leaves have degree 1, while cycle nodes have degree $\ge 2$. Peeling degree-1 nodes via Kahn's algorithm isolates the cycle. Seeding all cycle nodes at distance 0 in a multi-source BFS queue propagates distances outward in $\mathcal{O}(n)$ time.”
