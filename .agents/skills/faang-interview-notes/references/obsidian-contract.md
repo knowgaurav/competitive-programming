@@ -1,6 +1,6 @@
 # Obsidian navigation and revision contract
 
-Read this when creating or refreshing DSA documentation with faang-interview-notes or visual-notes. The repository root is the vault root. Apply it to the requested problem and necessary navigation entries; ordinary problem work does not authorize a vault-wide update.
+Read this when creating or refreshing DSA documentation with faang-interview-notes or visual-notes. The repository root is the vault root. Apply it to the requested problem and necessary navigation entries; ordinary problem work does not authorize a workspace-wide rewrite.
 
 ## Preserve existing work
 
@@ -16,21 +16,21 @@ Reuse equivalent existing hubs before creating another name for the same concept
 | Path | Purpose |
 | --- | --- |
 | Study_Home.md | Start here: topic/track hubs and revision instructions |
-| Topics/<Topic>.md | Prerequisites, ordered problems, patterns, and topic budget |
-| Patterns/<pattern_slug>.md | A reusable technique, its invariant, and actual examples |
-| Tracks/<Track>.md | Optional course/set index for Minimal, Standard, or Achiever |
+| topics/<kebab-case>/README.md | Prerequisites, ordered problems, patterns, and topic budget |
+| patterns/<kebab-case>.md | A reusable technique, its invariant, and actual examples |
+| practice-sets/<minimal|standard|achiever>/set-01/ | Optional course/set index for Minimal, Standard, or Achiever |
 
-Classify from the statement and code, not just the folder name. Minimal/Set_2/color_sort belongs to the Minimal track, Arrays topic, and three-way-partition pattern.
+Classify from the statement and code, not just the folder name. The kebab-case problem folder under a practice set belongs to that course track; classify its algorithm topic and patterns from the statement and implementation.
 
 For a new problem, create missing home/topic/pattern hubs needed by its links with concise real content. Add a deduplicated problem entry to its topic/pattern hubs and link those hubs from home. A topic hub gives an order and prerequisites; a pattern hub explains when a technique applies and its invariant. Link topic to relevant pattern hubs when useful. Do not pre-create every possible topic.
 
-For a plan-only request, describe the hub network without updating problem notes or creating all hubs.
+For a plan-only request, describe the hub network without moving problem notes or creating all hubs.
 
 ## Reliable links
 
 - Prefer standard Markdown body links with explicit paths relative to the source note and descriptive labels. They work in Obsidian and repository previews. Use forward slashes and URL-encode spaces.
-- Never use bare `[[problem]]`, `[[notes]]`, `[[solution]]`, or basename-only links to repeated filenames. Wikilinks, if used, must specify the full vault-relative path: `[[Linked_List/copy_ll_with_random_pointers/problem|Copy list with random pointers]]`.
-- YAML links must be quoted full vault-relative wikilinks, such as `parent_problem: "[[Linked_List/copy_ll_with_random_pointers/problem]]"`.
+- Never use bare `[[problem]]`, `[[notes]]`, `[[solution]]`, or basename-only links to repeated filenames. Wikilinks, if used, must specify the full vault-relative path: `[[topics/linked-lists/copy-list-with-random-pointers/problem|Copy list with random pointers]]`.
+- YAML links must be quoted full vault-relative wikilinks, such as `parent_problem: "[[topics/linked-lists/copy-list-with-random-pointers/problem]]"`.
 - Link actual files only; create required hubs before linking them. Missing/hypothetical approaches are not link targets.
 - Use problem-qualified aliases on guides, such as "Copy random-pointer list — interweaving". Aliases help discovery; do not promise they rename the core graph's repeated filename labels.
 - Keep SVG embeds relative: `![Meaningful description](./assets/interweaving_diagram1_deep_copy.svg)`. Source links use `[Source implementation](./solution.cpp)`; do not rely on Obsidian rendering C++ as Markdown.
@@ -41,7 +41,7 @@ Near the top of each canonical problem, after frontmatter and heading, include h
 Each approach/support note links to home/topic, its canonical problem, and relevant siblings, and shows its own reading budget. Example for a guide two levels below the root:
 
 ```markdown
-[Study home](../../Study_Home.md) · [Linked lists](../../Topics/Linked_List.md) · [Problem and interview Q&A](./problem.md)
+[Study home](../../Study_Home.md) · [Linked lists](../../topics/linked-lists/README.md) · [Problem and interview Q&A](./problem.md)
 
 **Read and trace:** about 15 minutes. **Optional focused recall:** 5 minutes.
 ```
@@ -62,13 +62,13 @@ title: "Copy list with random pointers"
 aliases:
   - "Copy random-pointer list"
 type: problem
-topic: linked_list
+topic: linked-list
 patterns:
   - interweaving
-  - pointer_rewiring
+  - pointer-rewiring
 tags:
   - dsa/type/problem
-  - dsa/topic/linked_list
+  - dsa/topic/linked-list
   - dsa/pattern/interweaving
 note_read_min: 10
 first_learn_min: 75

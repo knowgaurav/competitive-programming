@@ -1,7 +1,7 @@
 ---
 name: faang-interview-notes
 description: >-
-  Use when a DSA solution is created, updated, or saved, or its interview notes are refreshed. Preserve code, organize the exact-stem problem folder, and write compact problem.md revision sheets covering Concept, Framework, Form, Tactics, and Mistakes. Keep revision under 10 minutes, preserve Obsidian navigation and review properties, and commit only target problem files. Generates ONLY problem.md. Strictly NEVER create notes.md, approach guides, visual assets, SVGs, or diagram files.
+  Use when a DSA solution is created, updated, or saved, or its interview notes are refreshed. Preserve code, organize the kebab-case problem folder, and write compact problem.md revision sheets covering Concept, Framework, Form, Tactics, and Mistakes. Keep revision under 10 minutes, preserve Obsidian navigation and review properties, and commit only target problem files. Generates ONLY problem.md. Strictly NEVER create notes.md, approach guides, visual assets, SVGs, or diagram files.
 ---
 
 # Big Tech Interview Notes & Problem Organizer
@@ -75,7 +75,7 @@ Keep `first_learn_min` and `solve_min` as separate, realistic budgets; they need
 
 ## Directory placement and code preservation
 
-- For a loose solution, create a folder inside its current parent named **exactly after its filename stem**. Example: `Minimal/string_compression.cpp` becomes `Minimal/string_compression/solution.cpp`. Never rename the problem folder.
+- For a loose solution, create a folder inside its current parent named after its filename stem in lowercase kebab-case. Example: `practice-sets/minimal/set-01/string-compression.cpp` becomes `practice-sets/minimal/set-01/string-compression/solution.cpp`. Never rename the problem folder.
 - Move the solution into that directory, then remove the original loose file. Verify the destination contains the preserved code before cleanup. Preserve the language extension for non-C++ solutions.
 - For an already organized `solution.cpp`, update its existing problem directory; never create a nested `solution/` directory. Alternative implementations there belong to the same problem.
 - Never rewrite, replace, or alter the user's solution logic, functions, or structure. Only add helpful comments when necessary; do not add a long explanation block that repeats the notes.

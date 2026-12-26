@@ -107,6 +107,6 @@ The under-10-minute core revision target replaces the contract's longer default 
 
 ## Git scope and final check
 
-For generated problem documentation, stage only the actual changed guide/SVG files, a specifically updated canonical approach index, and any verified updated-guide removal. Never use `git add .`, `git commit -a`, or include unrelated pre-staged changes. Use a path-scoped commit with message `docs(dsa): add <problem_name> visual notes and Excalidraw diagrams`. Shared navigation edits remain unstaged and are reported separately. Skill maintenance does not trigger this automation.
+For generated problem documentation, stage only the actual changed guide/SVG files, a specifically updated canonical approach index, and any verified removal of a superseded guide. Never use `git add .`, `git commit -a`, or include unrelated pre-staged changes. Use a path-scoped commit with message `docs(dsa): add <problem_name> visual notes and Excalidraw diagrams`. Shared navigation edits remain unstaged and are reported separately. Skill maintenance does not trigger this automation.
 
 Before finishing: count guide and selected-path words, check the combined revision budget including diagram tracing, verify the pictured execution, inspect every exported SVG, and confirm code preservation and real links. Cut repeated explanation and redundant panels before cutting correctness details. Report preservation-related budget exceptions plainly.

@@ -18,15 +18,15 @@ status: completed
 
 Build an Obsidian plugin for tracked revision time, estimate comparisons, checkpoints, reading coverage, a GitHub-style heatmap, and problem/topic reports. This is an implementation specification for another agent; no implementation, installation, or tracking has been performed by this document.
 
-Read [the product and vault plan](./OBSIDIAN_PLAN.md), [the note metadata contract](./.agents/skills/faang-interview-notes/references/obsidian-contract.md), and [the repository instructions](./AGENTS.md). This document resolves implementation choices left open by the product plan. Its behavioral rules are product decisions; the linked API references document available building blocks.
+Read [the product and vault plan](./obsidian-plan.md), [the note metadata contract](../.agents/skills/faang-interview-notes/references/obsidian-contract.md), and [the repository instructions](../AGENTS.md). This document resolves implementation choices left open by the product plan. Its behavioral rules are product decisions; the linked API references document available building blocks.
 
 ## 1. Agent entry point and scope
 
 Give the implementing agent this prompt:
 
-> Implement the desktop pilot described in REVISION_TRACKER_IMPLEMENTATION_PLAN.md. Follow tasks T00–T12 in dependency order. Keep the plugin project outside the DSA repository, preserve existing notes and code, and use a disposable test vault first. Record task status, evidence, dependency versions, and unresolved limitations in the plugin project's IMPLEMENTATION_STATUS.md. Do not mark a checkpoint complete without its listed validation. Prepare build artifacts and a local installation guide; installing in my real vault requires that installation be included in my request. Do not publish the plugin.
+> Implement the desktop pilot described in revision-tracker-implementation-plan.md. Follow tasks T00–T12 in dependency order. Keep the plugin project outside the DSA repository, preserve existing notes and code, and use a disposable test vault first. Record task status, evidence, dependency versions, and unresolved limitations in the plugin project's IMPLEMENTATION_STATUS.md. Do not mark a checkpoint complete without its listed validation. Prepare build artifacts and a local installation guide; installing in my real vault requires that installation be included in my request. Do not publish the plugin.
 
-Default source project: sibling folder **../obsidian-dsa-revision-tracker**. If it already exists, inspect it and preserve its work; do not overwrite it with a template. Use a separate git repository there if appropriate. DSA TypeScript solution organization rules apply to DSA solutions; this plugin is application code outside that catalog and must not be converted into solution.cpp/problem folders.
+Keep plugin source in a dedicated project directory chosen by the maintainer. Preserve existing work when preparing a development checkout. DSA TypeScript solution organization rules apply to DSA solutions; this plugin is application code outside that catalog and must not be converted into solution.cpp/problem folders.
 
 Default plugin ID: **dsa-revision-tracker**. Version: **0.1.0**. Name: **DSA Revision Tracker**. Set isDesktopOnly to true. Set minAppVersion to the lowest actual Obsidian release used for the acceptance run; do not claim untested backward compatibility.
 
@@ -36,7 +36,7 @@ The implementer may create plugin source, tests, fixtures, and a disposable vaul
 
 **Deferred:** mobile, popout-window tracking, source/Live Preview coverage, automatic session start, VS Code instrumentation, synchronized multi-device aggregation, sophisticated spaced-repetition scheduling, automatic estimate changes, and public distribution. Timing still works in the main-window source/Live Preview view; coverage is unavailable there. Pause on a popout study view with an explanatory message.
 
-The plugin must work with missing metadata. Full update of all 105 problems is a separate task, not a prerequisite for developing the plugin.
+The plugin must work with missing metadata. Workspace-wide metadata coverage is a separate task, not a prerequisite for developing the plugin.
 
 ## 2. Reference index: verified 5 October 2026
 
@@ -84,13 +84,13 @@ These links document primitives, not a promise that preview DOM selectors remain
 | Clock-jump tolerance | More than 1,000 ms divergence between wall and monotonic deltas |
 | Persistence interval | 10,000 ms plus state transitions |
 | Section dwell | 5,000 ms continuously intersecting while eligible |
-| Report timezone | Asia/Kolkata |
+| Report timezone | UTC |
 | Heatmap week | Monday first |
 | Default heatmap filter | All activities and sources, source breakdown visible |
 | Tracking identity | One running attempt per device |
 | Coverage | Main-window Reading view only |
 | Date updates | Explicit "Record review" action after successful recall/solve; no silent schedule |
-| Data/report roots | Revision/Data and Revision/Reports |
+| Data/report roots | revision/data and .obsidian/dsa-revision-tracker/Reports |
 
 Allow validated user settings for idle cutoff, dwell, timezone, and display filters. Keep the accounting heartbeat/gap policy fixed for the pilot. Reject negative/NaN values and invalid zones without losing existing settings.
 
@@ -186,11 +186,11 @@ Source-of-truth files:
 
 | Path | Meaning |
 | --- | --- |
-| Revision/Data/<device-id>/registry.json | Schema version, canonical-ID/path mappings, confirmed legacy mappings |
-| Revision/Data/<device-id>/sessions/<attempt-id>.json | Versioned attempt snapshot, intervals, checkpoints, coverage, outcome |
-| Revision/Data/<device-id>/recovery/<attempt-id>.json | Latest recoverable running/paused snapshot, never separately aggregated |
-| Revision/Data/<device-id>/amendments/<amendment-id>.json | Audited exclusion/reinclusion of a finalized attempt |
-| Revision/Reports/... | Derived on-demand Markdown reports |
+| .obsidian/dsa-revision-tracker/Data/<device-id>/registry.json | Schema version, canonical-ID/path mappings, confirmed legacy mappings |
+| .obsidian/dsa-revision-tracker/Data/<device-id>/sessions/<attempt-id>.json | Versioned attempt snapshot, intervals, checkpoints, coverage, outcome |
+| .obsidian/dsa-revision-tracker/Data/<device-id>/recovery/<attempt-id>.json | Latest recoverable running/paused snapshot, never separately aggregated |
+| .obsidian/dsa-revision-tracker/Data/<device-id>/amendments/<amendment-id>.json | Audited exclusion/reinclusion of a finalized attempt |
+| .obsidian/dsa-revision-tracker/Reports/... | Derived on-demand Markdown reports |
 
 V1 treats session and attempt as the same logical unit: sessionId equals attemptId. One record spans pauses and resumes. Report loading deduplicates by attemptId; copies/conflicts with the same ID are surfaced, not counted twice. Do not load recovery files as additional study sessions.
 
@@ -208,28 +208,28 @@ Create runtime validators and a documented JSON schema in the plugin project. Th
   "activity": "learn",
   "createdAt": "2026-10-05T13:30:00.000Z",
   "finishedAt": "2026-10-05T13:38:00.000Z",
-  "timezoneAtStart": "Asia/Kolkata",
+  "timezoneAtStart": "UTC",
   "problem": {
     "id": "33333333-3333-4333-8333-333333333333",
-    "pathAtStart": "Linked_List/copy_ll_with_random_pointers/problem.md",
+    "pathAtStart": "topics/linked-lists/copy-list-with-random-pointers/problem.md",
     "titleAtStart": "Copy list with random pointers",
     "topicAtStart": "linked_list",
     "patternsAtStart": ["interweaving", "pointer_rewiring"]
   },
   "budget": {
     "field": "first_learn_min",
-    "ownerPath": "Linked_List/copy_ll_with_random_pointers/problem.md",
+    "ownerPath": "topics/linked-lists/copy-list-with-random-pointers/problem.md",
     "minutes": 75,
     "unavailableReason": null
   },
   "noteBudgets": [{
-    "path": "Linked_List/copy_ll_with_random_pointers/interweaving.md",
+    "path": "topics/linked-lists/copy-list-with-random-pointers/interweaving.md",
     "field": "note_read_min",
     "minutes": 15
   }],
   "intervals": [{
     "id": "44444444-4444-4444-8444-444444444444",
-    "notePath": "Linked_List/copy_ll_with_random_pointers/interweaving.md",
+    "notePath": "topics/linked-lists/copy-list-with-random-pointers/interweaving.md",
     "source": "measured",
     "startUtcMs": 1791207000000,
     "endUtcMs": 1791207480000,
@@ -307,7 +307,7 @@ Embed grammar: optional year integer 1900–2100, topic nonempty slug, problem U
 
 Dashboard tabs: Calendar, Problems, Topics. Add day details and attempt details. Include measured/self-timed/manual breakdown, available budget comparisons, outcome/checkpoints, and missing-metadata warnings.
 
-Export on command to Revision/Reports/Daily/<date>.md, Problems/<problem-id>.md, or Topics/<topic>.md. Put filters/timezone/generated timestamp in report frontmatter and use correct relative Markdown links to the canonical note. Include a plugin-generated marker; do not overwrite an existing unmarked/user-authored file. Choose a new filename on collision. Generated report content is disposable; raw logs are authoritative.
+Export on command to .obsidian/dsa-revision-tracker/Reports/Daily/<date>.md, problems/<problem-id>.md, or topics/<kebab-case>/README.md. Put filters/timezone/generated timestamp in report frontmatter and use correct relative Markdown links to the canonical note. Include a plugin-generated marker; do not overwrite an existing unmarked/user-authored file. Choose a new filename on collision. Generated report content is disposable; raw logs are authoritative.
 
 A "Record review" action appears only after a user-finished Recall/Solve. It asks for an explicit review date and optional next date, defaults review date to the local finish date, and uses processFrontMatter only after the action. Preserve other properties. Do not automatically update status, estimates, or actual_* fields; reports already provide actuals. Advanced scheduling is deferred.
 
@@ -395,7 +395,7 @@ For measured-time tests, generate 1-second heartbeats unless a case explicitly s
 | A18 | Final record and recovery share an attempt ID | One included attempt |
 | A19 | Two identical IDs contain different finalized content | Conflict surfaced; not silently double-counted |
 | A20 | One attempt excluded, later reincluded by amendment | Reports follow latest action, history preserved |
-| A21 | Interval 2026-10-05 23:58 to 2026-10-06 00:03 Asia/Kolkata | 120,000 ms on Oct 5; 180,000 on Oct 6 |
+| A21 | Interval 2026-10-05 23:58 to 2026-10-06 00:03 UTC | 120,000 ms on Oct 5; 180,000 on Oct 6 |
 | A22 | Full local day 2026-03-08 America/New_York | 23 hours; midnight splitting uses calendar dates |
 | A23 | Full local day 2026-11-01 America/New_York | 25 hours; total duration preserved |
 | A24 | Year 2028 heatmap | 366 real date cells; other-year pads disabled |
