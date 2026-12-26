@@ -1,3 +1,4 @@
+import sys
 import random
 import subprocess
 from pathlib import Path
@@ -9,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 build = TemporaryDirectory()
 CXX = os.environ.get('CXX', 'g++')
 OUT = Path(build.name)
+includes = ['-I', str(ROOT / 'tools/compat')] if sys.platform == 'darwin' else []
 
 SOURCES = {
     'max_sum_path': ROOT / 'topics/dynamic-programming/tree-dp/max-sum-path/solution.cpp',
@@ -17,7 +19,7 @@ SOURCES = {
 }
 
 for name, source in SOURCES.items():
-    subprocess.run([CXX, '-std=gnu++17', str(source), '-O2', '-o', str(OUT / name)], check=True)
+    subprocess.run([CXX, *includes, '-std=gnu++17', str(source), '-O2', '-o', str(OUT / name)], check=True)
 
 rng = random.Random(204817)
 

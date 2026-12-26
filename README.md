@@ -35,6 +35,8 @@ g++ -std=gnu++17 -O2 topics/arrays/mirror-array/solution.cpp -o /tmp/mirror-arra
 printf '1\n1 4\n1 2 3 4\n' | /tmp/mirror-array
 ~~~
 
+On macOS with Apple Clang, add `-Itools/compat` to the compile command for examples that include `bits/stdc++.h`. The example checker adds this flag automatically.
+
 With Python 3.10 or later, run the following from the repository root.
 
 - `python3 tools/check_examples.py` checks three examples against brute-force results. It uses GNU g++ by default and accepts a compiler path through `CXX`.
