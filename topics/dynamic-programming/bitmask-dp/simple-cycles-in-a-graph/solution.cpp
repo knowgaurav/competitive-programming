@@ -79,51 +79,48 @@ inline void init() {
 
 int N, M;
 int adjM[20][20];
-int dp[20][(1 << 20)];
+int dp[20][(1<<20)];
 int startNode;
 
-int helper(int node, int mask, int pathLen) {
-  if (dp[node][mask] != -1)
-    return dp[node][mask];
+int helper(int node, int mask, int pathLen){
+    if(dp[node][mask] != -1) return dp[node][mask];
 
-  int res = 0;
+    int res = 0;
 
-  for (int child = startNode; child < N; child++) {
-    if (adjM[node][child] == 1) {
-      if (child == startNode && pathLen > 2) {
-        res += 1;
-      } else if ((mask & (1 << child)) == 0) {
-        res += helper(child, (mask | (1 << child)), pathLen + 1);
-      }
+    for(int child = startNode; child<N; child++){
+        if(adjM[node][child] == 1){
+            if(child == startNode && pathLen>2){
+                res += 1;
+            }else if((mask&(1<<child))==0){
+                res += helper(child, (mask|(1<<child)), pathLen+1);
+            }
+        }
     }
-  }
 
-  return dp[node][mask] = res;
+    return dp[node][mask] = res;
 }
 
 void solve() {
   // enter code here
   cin >> N >> M;
 
-  for (int i = 0; i < M; i++) {
-    int u, v;
-    cin >> u >> v;
-    u--;
-    v--;
+  for(int i=0; i<M; i++){
+    int u, v; cin >> u >> v;
+    u--; v--;
     adjM[u][v] = adjM[v][u] = 1;
   }
 
   int res = 0;
 
-  for (int i = 0; i < N; i++) {
-    int mask = (1 << i);
+  for(int i=0; i<N; i++){
+    int mask = (1<<i);
     startNode = i;
     int pathLen = 1;
     memset(dp, -1, sizeof(dp));
     res += helper(i, mask, pathLen);
   }
 
-  cout << res / 2 << endl;
+  cout << res/2 << endl;
 }
 
 int32_t main() {

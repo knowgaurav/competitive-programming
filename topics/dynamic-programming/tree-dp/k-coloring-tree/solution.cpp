@@ -1,4 +1,4 @@
-// 1. Sorting & Greedy
+// Dynamic Programming
 
 #include <bits/stdc++.h>
 using namespace std;
@@ -79,40 +79,82 @@ inline void init() {
   cout.tie(0);
 }
 
+vector<vector<pair<int, int>>> graph;
+vvi dp;
+int N, K;
+
+/*
+    0 -> parent not included
+    1 -> parent is included
+*/
+
+void dfs(int curr, int parent) {
+  // leaf node
+  dp[curr][0] = dp[curr][1] = 0;
+
+  int currRes = 0;
+  priority_queue<int> pq;
+
+  // call for children
+  for (auto it : graph[curr]) {
+    int child = it.first;
+    int weight = it.second;
+
+    if (child != parent) {
+      dfs(child, curr);
+      currRes += dp[child][0]; // accounting for only child's subtree
+      pq.push(-dp[child][0] + weight + dp[child][1]);
+    }
+  }
+
+  dp[curr][0] = currRes;
+  dp[curr][1] = currRes;
+
+  // merge
+  int childTaken = 0;
+
+  while (!pq.empty()) {
+    int bestChild = pq.top();
+    pq.pop();
+
+    currRes += bestChild;
+    childTaken += 1;
+
+    dp[curr][0] = max(dp[curr][0], currRes);
+
+    if (childTaken < K) {
+      dp[curr][1] = max(dp[curr][1], currRes);
+    }
+
+    if (childTaken >= K)
+      break;
+  }
+}
+
 void solve() {
   // enter code here
-  int N, K;
   cin >> N >> K;
-  vi colorCount(N + 1, 0);
-  priority_queue<vi> pq;
+
+  graph.assign(N + 1, vector<pair<int, int>>());
 
   for (int i = 0; i < N - 1; i++) {
     int u, v, w;
     cin >> u >> v >> w;
-    pq.push({w, u, v});
+    graph[u].pb({v, w});
+    graph[v].pb({u, w});
   }
 
-  int res = 0;
+  dfs(1, 0);
 
-  while (!pq.empty()) {
-    vi curr = pq.top();
-    pq.pop();
-    int u = curr[1], v = curr[2], w = curr[0];
-
-    if (colorCount[u] < K && colorCount[v] < K) {
-      colorCount[u] += 1;
-      colorCount[v] += 1;
-      res += w;
-    }
-  }
-
-  cout << res << endl;
+  cout << max(dp[1][0], dp[1][1]) << endl;
 }
 
 int32_t main() {
   init();
   int t = 1;
   cin >> t;
+
+  dp.assign(1000100, vi(2));
 
   for (int i = 0; i < t; i++) {
     solve();

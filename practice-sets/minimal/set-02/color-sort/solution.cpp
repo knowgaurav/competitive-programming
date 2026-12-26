@@ -1,43 +1,41 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void sort(int a[], int n)
+void sortColors(int arr[], int n) {
+    int l = 0, m = 0, r = n - 1;
 
-{
-  // add code here
-  int i, j, k;
-  i = j = 0;
-  k = n - 1;
-
-  while (j <= k) {
-    if (a[j] == 0) {
-      swap(a[i], a[j]);
-      i++;
-      j++;
-    } else if (a[j] == 1) {
-      j++;
-    } else {
-      swap(a[k], a[j]);
-      k--;
+    while (m <= r) {
+        if (arr[m] == 0) {
+            swap(arr[m], arr[l]);
+            l++;
+            m++;
+        } else if (arr[m] == 1) {
+            m++;
+        } else {
+            swap(arr[m], arr[r]);
+            r--;
+        }
     }
-  }
 }
 
 int main() {
-  ios_base::sync_with_stdio(false);
-  cin.tie(0);
-  cout.tie(0);
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
 
-  int n;
-  cin >> n;
-  int a[n];
-  for (int i = 0; i < n; i++) {
-    cin >> a[i];
-  }
-  sort(a, n);
-  for (int i : a) {
-    cout << i << ' ';
-  }
-  cout << '\n';
-  return 0;
+    int n;
+    if (!(cin >> n)) return 0;
+
+    int a[n];
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+
+    sortColors(a, n);
+
+    for (int i = 0; i < n; i++) {
+        cout << a[i] << (i == n - 1 ? "" : " ");
+    }
+    cout << "\n";
+
+    return 0;
 }

@@ -1,100 +1,50 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-long double PI = acos(-1.0);
-
-#define newl "\n"
-#define MOD 1'000'000'007
-
-typedef long long int ll;
-typedef vector<ll> vl;
-typedef vector<vl> vvl;
-
-void init() {
-  ios_base::sync_with_stdio(0);
-  cin.tie(0);
-  cout.tie(0);
-}
-
-int sp[(int)1e6 + 5]; // smallest prime
-
-void precompute() {
-  int n = (int)1e6 + 5;
-
-  for (int i = 1; i < n; i++) {
-    sp[i] = i;
-  }
-
-  for (int i = 2; i < n; i++) {
-    if (sp[i] == i) {
-      for (int j = 2 * i; j < n; j += i) {
-        if (sp[j] == j) {
-          sp[j] = i;
-        }
-      }
-    }
-  }
-}
-
-void solve() {
-  // actual code for problem solving
-  ll N;
-  cin >> N;
-  unordered_map<int, int> mp;
-  for (int i = 0; i < N; i++) {
-    int X;
-    cin >> X;
-    mp[X]++;
-  }
-
-  int res = 0;
-
-  for (auto &[key, val] : mp) {
-    if (val > 1)
-      continue;
-    if (sp[key] == key)
-      res++;
-    else {
-      int temp = key, multiples = 1;
-      bool flag = true;
-      while (temp > 0) {
-        int smallestPrime = sp[temp];
-
-        if (mp.find(smallestPrime) != mp.end()) {
-          flag = false;
-          break;
-        }
-
-        if (smallestPrime == 1)
-          break;
-
-        while (temp % smallestPrime == 0) {
-          multiples *= smallestPrime;
-          if (multiples < key && mp.find(multiples) != mp.end()) {
-            flag = false;
-            break;
-          }
-          temp /= smallestPrime;
-        }
-      }
-      if (flag)
-        res++;
-    }
-  }
-
-  cout << res << endl;
-}
+const int MAX_A = 1e6 + 1;
 
 int main() {
-  init();
-  int t = 1;
-  // cin >> t;
+  ios_base::sync_with_stdio(false);
+  cin.tie(nullptr);
 
-  precompute();
+  int N;
+  cin >> N;
+  vector<int> A(N);
+  vector<int> freq(MAX_A, 0);
+  int maxVal = 0;
 
-  for (int i = 0; i < t; i++) {
-    solve();
+  for (int i = 0; i < N; ++i) {
+    cin >> A[i];
+    freq[A[i]]++;
+    maxVal = max(maxVal, A[i]);
   }
 
+  vector<bool> isDivisible(MAX_A, false);
+
+  for (int i = 1; i <= maxVal; ++i) {
+    if (freq[i] == 0)
+      continue;
+
+    // If a number appears more than once, it's divisible by another instance
+    if (freq[i] > 1) {
+      isDivisible[i] = true;
+    }
+
+    // Mark all multiples of i as divisible
+    for (int j = 2 * i; j <= maxVal; j += i) {
+      if (freq[j] > 0) {
+        isDivisible[j] = true;
+      }
+    }
+  }
+
+  int result = 0;
+  for (int i = 0; i < N; ++i) {
+    if (!isDivisible[A[i]]) {
+      result++;
+    }
+  }
+
+  cout << result << '\n';
   return 0;
 }

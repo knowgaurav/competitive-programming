@@ -79,9 +79,8 @@ inline void init() {
 
 void solve() {
   // enter code here
-  int X, Y;
-  cin >> X >> Y;
-  cout << X + Y << endl;
+  int _and, _or; cin >> _and >> _or;
+  cout << _and + _or << endl;
 }
 
 int32_t main() {

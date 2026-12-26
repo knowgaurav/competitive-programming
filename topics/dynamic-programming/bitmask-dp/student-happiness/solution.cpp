@@ -80,25 +80,24 @@ inline void init() {
 int N, M;
 vvi happy, dp;
 
-int helper(int st, int status) {
-  if (st >= M) {
-    return 0;
-  }
-
-  if (dp[st][status] != -1)
-    return dp[st][status];
-
-  int currBest = helper(st + 1, status); // not pick
-
-  for (int i = 0; i < N; i++) {
-    if (((1 << i) & status) == 0) { // rank is not assigned
-      status ^= (1 << i);
-      currBest = max(currBest, happy[st][i] + helper(st + 1, status));
-      status ^= (1 << i);
+int helper(int st, int status){
+    if(st>=M){
+        return 0;
     }
-  }
 
-  return dp[st][status] = currBest;
+    if(dp[st][status] != -1) return dp[st][status];
+
+    int currBest = helper(st+1, status); // not pick
+
+    for(int i=0; i<N; i++){
+        if(((1<<i)&status) == 0){ // rank is not assigned
+            status ^= (1<<i);
+            currBest = max(currBest, happy[st][i] + helper(st+1, status));
+            status ^= (1<<i);
+        }
+    }
+
+    return dp[st][status] = currBest;
 }
 
 void solve() {
@@ -106,9 +105,9 @@ void solve() {
   cin >> N >> M;
   happy.assign(M, vi(N));
 
-  for (int i = 0; i < M; i++) {
-    for (int j = 0; j < N; j++) {
-      cin >> happy[i][j];
+  for(int i=0; i<M; i++){
+    for(int j=0; j<N; j++){
+        cin >> happy[i][j];
     }
   }
 
