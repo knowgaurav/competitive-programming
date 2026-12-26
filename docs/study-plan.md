@@ -48,3 +48,14 @@ Try a local choice and look for a counterexample. When decisions depend on earli
 | **Total** | **521** | **968** |
 
 The calendar covers account activity through December 26, 2026. A day can include failed attempts, accepted solutions and repeat submissions. The topic order above is a reading guide.
+
+## Problems I revisited
+
+| Exercise | Accepted submissions on AlgoZenith | What to check |
+| --- | --- | --- |
+| [Rectangle Sum Query](../topics/prefix-sum/rectangle-sum-query/problem.md) | March 21, 2024 · July 12 and 14, 2025 | Derive each of the four rectangle terms and handle the upper and left boundaries. |
+| [Rain Water](../practice-sets/standard/set-01/rain-water/problem.md) | March 30, April 12 and December 12, 2024 | Compare the tallest bars on each side and test a monotone array. |
+
+## Revision
+
+Start with the topic question, solve a small example on paper, then try the implementation from memory. Compare the result with the saved solution and open the diagrams to trace any state changes that were hard to explain.

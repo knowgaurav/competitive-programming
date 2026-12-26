@@ -1,8 +1,8 @@
 # Competitive programming
 
-I started practicing on AlgoZenith in February 2024 and completed AlgoZenith Premium on March 31, 2025. I use this collection to compare C++ implementations, trace algorithms with diagrams and revisit problems from memory.
+I started practicing on AlgoZenith in February 2024 and completed the Premium Day Wise Course on March 31, 2025. This repository covers my course work and continued practice in C++. I use the diagrams to trace algorithms and compare alternative solutions.
 
-[Course certificate](https://maang.in/profile/knowgaurav/certificates/AZ24333911586567) · [AlgoZenith profile](https://maang.in/profile/knowgaurav) · [Study home](Study_Home.md)
+[Study plan](docs/study-plan.md) · [Course certificate](https://maang.in/profile/knowgaurav/certificates/AZ24333911586567) · [AlgoZenith profile](https://maang.in/profile/knowgaurav) · [Study home](Study_Home.md)
 
 ## Start with a problem
 
@@ -24,7 +24,13 @@ The [study index](Study_Home.md) connects **241 problem folders**, 18 topic road
 | [Standard](practice-sets/standard/set-01/rain-water/problem.md) | 34 | 1–5 |
 | [Achiever](practice-sets/achiever/set-01/interleaved-strings/problem.md) | 10 | 1, 3–5 |
 
-My AlgoZenith account recorded **487 problems solved** and **968 submissions** through December 2026. Those figures include exercises outside this repository and multiple attempts at the same problem. For work predating local version control, historical author dates come from matching personal submission records. Git records when those commits were added separately.
+## Practice activity
+
+My [AlgoZenith profile](https://maang.in/profile/knowgaurav) recorded **487 problems solved** and **968 submissions on 521 days** through December 26, 2026. Those totals include repeat attempts and problems outside this collection.
+
+![Maang activity from 2024 to 2026](docs/maang-activity.svg)
+
+[Rectangle Sum Query](topics/prefix-sum/rectangle-sum-query/problem.md) is one problem I kept coming back to. I had an accepted solution in March 2024 and two more in July 2025. The [study plan](docs/study-plan.md) includes the dates and a second example, Rain Water.
 
 ## Run and review
 

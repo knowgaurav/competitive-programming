@@ -15,24 +15,28 @@ estimate_basis: Choose a topic and distinguish learning, recall, and timed solvi
 
 Choose a technique to review, or pick a problem from a practice set. Open its C++ file after tracing an example. Track recall and timed solving separately.
 
+[AlgoZenith study plan](docs/study-plan.md) · Browse the topics, course certificate and practice activity.
+
 ## Topics
 
-- [Arrays](topics/arrays/README.md) · 13
-- [Binary Search](topics/binary-search/README.md) · 1
+- [Arrays](topics/arrays/README.md) · 16
+- [Binary Search](topics/binary-search/README.md) · 8
 - [Bit Manipulation](topics/bit-manipulation/README.md) · 8
 - [Data Structures](topics/data-structures/README.md) · 5
 - [Disjoint Set Union](topics/disjoint-set-union/README.md) · 3
-- [Dynamic Programming](topics/dynamic-programming/README.md) · 63
-- [Graphs](topics/graphs/README.md) · 13
-- [Greedy](topics/greedy/README.md) · 6
+- [Divide and Conquer](topics/divide-and-conquer/README.md) · 3
+- [Dynamic Programming](topics/dynamic-programming/README.md) · 81
+- [Graphs](topics/graphs/README.md) · 30
+- [Greedy](topics/greedy/README.md) · 26
 - [Linked Lists](topics/linked-lists/README.md) · 18
-- [Mathematics](topics/mathematics/README.md) · 41
+- [Mathematics](topics/mathematics/README.md) · 42
 - [Prefix Sum](topics/prefix-sum/README.md) · 13
-- [Recursion](topics/recursion/README.md) · 9
+- [Recursion](topics/recursion/README.md) · 15
+- [Segment Trees](topics/segment-trees/README.md) · 10
 - [Sliding Window](topics/sliding-window/README.md) · 12
 - [Strings](topics/strings/README.md) · 10
-- [Sweep Line](topics/sweep-line/README.md) · 2
-- [Trees](topics/trees/README.md) · 11
+- [Sweep Line](topics/sweep-line/README.md) · 4
+- [Trees](topics/trees/README.md) · 13
 - [Tries](topics/tries/README.md) · 9
 - [Two Pointers](topics/two-pointers/README.md) · 4
 
